@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Verbos</title>
+<meta name="claude:search" content="A Spanish verb practice app for phones that avoids grammar words. You set it up in a few taps, then work through levels for each tense with short lessons, typed and tap-to-choose questions, weak-spot practice, flashcards and a progress page with a weekly goal. Bright tile-blue and sunny yellow look, like a language-learning app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff;--surface:#eef5ff;--ink:#14212e;--muted:#5b6b7c;
+  --cobalt:#1c6dd0;--cobalt-soft:#d6e7fb;--ochre:#e0a800;--ochre-soft:#fff3cf;--sunny:#ffc93c;
+  --olive:#1f9d55;--olive-soft:#dcf5e6;--brick:#e4572e;--brick-soft:#fde3da;--line:#dbe6f3;--shadow:#14539f;
+  --serif:"Nunito",system-ui,sans-serif;--sans:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101c26;--surface:#182a38;--ink:#eef4fa;--muted:#a8b8c8;--cobalt:#5aa2f0;--cobalt-soft:#1d3a57;--ochre:#ffc93c;--ochre-soft:#3d3315;
+  --olive:#4cd38a;--olive-soft:#173a28;--brick:#ff7a52;--brick-soft:#43241b;--line:#2a3f50;--shadow:#0a2a4d}}
+:root[data-theme="dark"]{
+  --bg:#101c26;--surface:#182a38;--ink:#eef4fa;--muted:#a8b8c8;--cobalt:#5aa2f0;--cobalt-soft:#1d3a57;--ochre:#ffc93c;--ochre-soft:#3d3315;
+  --olive:#4cd38a;--olive-soft:#173a28;--brick:#ff7a52;--brick-soft:#43241b;--line:#2a3f50;--shadow:#0a2a4d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;font-weight:600;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+.band{height:14px;background:var(--cobalt);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M14 0c3 3 3 4 0 7c-3-3-3-4 0-7zM14 14c-3-3-3-4 0-7c3 3 3 4 0 7zM7 7c3-3 4-3 7 0c-3 3-4 3-7 0zM21 7c-3 3-4 3-7 0c3-3 4-3 7 0z'/%3E%3Ccircle cx='0' cy='7' r='3'/%3E%3Ccircle cx='28' cy='7' r='3'/%3E%3C/svg%3E") repeat-x;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M14 0c3 3 3 4 0 7c-3-3-3-4 0-7zM14 14c-3-3-3-4 0-7c3 3 3 4 0 7zM7 7c3-3 4-3 7 0c-3 3-4 3-7 0zM21 7c-3 3-4 3-7 0c3-3 4-3 7 0z'/%3E%3Ccircle cx='0' cy='7' r='3'/%3E%3Ccircle cx='28' cy='7' r='3'/%3E%3C/svg%3E") repeat-x}
+.bar{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.bar h1{font-family:var(--serif);font-weight:800;font-size:1.4rem;margin:0;color:var(--cobalt);letter-spacing:.01em}
+nav{display:flex;gap:4px}
+nav{gap:2px}
+nav button{font-size:.95rem;background:none;border:0;padding:8px 6px;border-radius:6px;font-weight:500;color:var(--muted)}
+nav button[aria-current="true"]{background:var(--cobalt);color:var(--bg)}
+
+main{max-width:680px;margin:0 auto;padding:18px 16px 60px}
+h2{font-family:var(--serif);font-weight:700;font-size:1.5rem;line-height:1.2;margin:8px 0 10px}
+h3{font-size:1.05rem;margin:26px 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+.es{font-family:var(--serif);font-weight:700}
+
+/* start */
+.lead{font-size:1.15rem}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 4px;font-family:var(--serif);font-size:1.25rem}
+.sum .piece{padding:2px 10px;border:2px solid var(--cobalt);border-radius:4px;color:var(--cobalt);font-weight:700}
+.sum .end{border-color:var(--ochre);background:var(--ochre-soft);color:var(--ink)}
+.sum .means{font-family:var(--sans);font-size:1rem;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.primary{background:var(--cobalt);color:var(--bg);border:0;border-radius:6px;padding:12px 18px;font-weight:700}
+.ghost{background:none;border:2px solid var(--cobalt);color:var(--cobalt);border-radius:6px;padding:10px 16px;font-weight:700}
+.timelist{margin:8px 0 0;padding:0;list-style:none}
+.timelist li{padding:8px 0;border-bottom:1px solid var(--line)}
+.timelist b{display:inline-block;min-width:96px}
+
+/* verb list */
+.search{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+.search:focus{border-color:var(--cobalt);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:8px}
+.vbtn{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;text-align:left;display:flex;flex-direction:column}
+.vbtn .es{font-size:1.15rem;color:var(--cobalt)}
+.vbtn small{color:var(--muted)}
+.grp-b .vbtn{border-left:4px solid var(--ochre)}
+.grp-m .vbtn{border-left:4px solid var(--ochre-soft)}
+
+/* verb detail */
+.back{background:none;border:0;padding:4px 0;color:var(--cobalt);font-weight:700}
+.vhead{margin:6px 0 12px}
+.vhead .es{font-size:2.6rem;line-height:1;color:var(--cobalt);display:block}
+.vhead .gl{font-size:1.15rem}
+.times{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.times button{flex:0 0 auto;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:500}
+.times button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.explain{background:var(--cobalt-soft);border-radius:6px;padding:12px 14px;margin:4px 0 14px}
+.explain p:last-child{margin:0}
+.explain .ex{font-style:italic}
+.table{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:11px 14px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+.row:last-child{border-bottom:0}
+.who{display:flex;flex-direction:column;min-width:0}
+.who b{font-weight:700}
+.who small{color:var(--muted);font-size:.92rem}
+.tile{font-family:var(--serif);font-weight:700;font-size:1.25rem;padding:4px 12px;border:2px solid var(--cobalt);border-radius:4px;color:var(--cobalt);text-align:right}
+.odd .tile{background:var(--ochre-soft);border-color:var(--ochre);color:var(--ink)}
+.key{display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted);margin:10px 0 0}
+.key i{display:inline-block;width:18px;height:14px;border:2px solid var(--ochre);background:var(--ochre-soft);border-radius:3px}
+.note{border-left:4px solid var(--ochre);padding:6px 12px;margin:14px 0 0}
+
+/* practise */
+details.set{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;margin-bottom:14px}
+details.set summary{cursor:pointer;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.opts button{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.opts button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:var(--bg)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--cobalt-soft);border-radius:4px;padding:2px 8px;font-size:.95rem}
+.prompt{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.15;margin:14px 0 4px}
+.hint{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.ans{width:100%;font-family:var(--serif);font-size:1.5rem;padding:10px 12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ans:focus{border-color:var(--cobalt);outline:none}
+.accents{display:flex;gap:6px;margin:8px 0 14px}
+.accents button{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 0;font-family:var(--serif);font-size:1.2rem}
+.fb{margin-top:14px;border-radius:6px;padding:12px 14px}
+.fb.ok{background:var(--olive-soft)}
+.fb.ok b{color:var(--olive)}
+.fb.no{background:var(--brick-soft)}
+.fb.no b{color:var(--brick)}
+.fb .es{font-size:1.4rem}
+.fb .btns{margin-top:10px}
+.exen{font-style:italic;color:var(--ink);margin:0 0 6px}
+.exes{display:block;font-weight:400;font-style:italic;color:var(--ink)}
+.why{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.why p{margin:0 0 8px}
+.why p:last-child{margin:0}
+.why h4{margin:0 0 6px;font-size:1rem}
+.mine{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin:0 0 12px}
+.mine .opts{margin:6px 0}
+details.set *,details.set *::before,details.set *::after{box-sizing:border-box}
+.mine .search{display:block;width:100%;max-width:100%;margin-top:4px}
+.mine .opts .link{background:none;border:0;padding:0 4px;border-radius:0}
+.mine .opts .chipx{background:var(--cobalt);border:0;color:var(--bg)}
+.mine .opts .addbtn{background:none;border:2px dashed var(--cobalt);color:var(--cobalt)}
+.chipx{display:inline-flex;align-items:center;gap:6px;background:var(--cobalt);color:var(--bg);border:0;border-radius:999px;padding:6px 8px 6px 12px;font-family:var(--serif);font-weight:700}
+.chipx span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);font-family:var(--sans);font-size:.85rem}
+.addbtn{background:none;border:2px dashed var(--cobalt);color:var(--cobalt);border-radius:999px;padding:5px 12px;font-weight:700}
+.addlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.addlist button{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+.addlist small{color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:18px 16px;color:var(--muted)}
+body.prac .top{position:static}
+#prog{scroll-margin-top:6px}
+.steps{display:grid;gap:10px;margin:16px 0 6px}
+.step{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.step>b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--cobalt);color:var(--bg);display:grid;place-items:center;font-family:var(--serif)}
+details.how{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-top:14px}
+details.how summary{cursor:pointer;font-weight:700}
+details.how[open] summary{margin-bottom:10px}
+.prompt.sent{font-size:1.6rem;line-height:1.3}
+.gap{display:inline-block;min-width:3.2em;border-bottom:3px solid var(--cobalt);height:1em;vertical-align:baseline}
+.prog{display:flex;justify-content:space-between;gap:8px;font-size:.95rem;color:var(--muted);margin:0 0 8px}
+.prog b{color:var(--ink)}
+.tick{color:var(--olive);font-weight:800;margin-left:5px;font-family:var(--sans)}
+.times button[aria-pressed="true"] .tick{color:var(--bg)}
+.vbtn .tick{margin:0;font-size:.85rem}
+.vrow{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+.rep h3{font-family:var(--serif);font-size:1.4rem;margin:0 0 6px}
+.rgrp{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.rgrp h4{margin:0 0 6px;font-size:1.05rem}
+.rgrp ul{margin:0 0 8px;padding-left:20px}
+.rgrp li{margin-bottom:4px}
+.tipbox{background:var(--ochre-soft);border-radius:6px;padding:10px 12px;margin:8px 0 0}
+.okchip{display:inline-block;background:var(--olive-soft);border-radius:999px;padding:4px 10px;margin:0 6px 6px 0}
+.main{background:var(--cobalt-soft);border-radius:6px;padding:10px 12px;margin:8px 0}
+.goal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:.95rem}
+.goal .done{color:var(--olive);font-weight:700}
+.gban .btns{margin-top:10px}
+.dots{display:flex;gap:4px}
+.dot{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:.7rem;color:var(--muted);font-weight:700}
+.dot.on{background:var(--olive);color:var(--bg)}
+.dot.now{outline:2px solid var(--ink);outline-offset:1px}
+.goal{align-items:center}
+.tick.refresh{color:var(--muted);opacity:.8}
+.gban{background:var(--olive-soft);border-radius:6px;padding:10px 12px;margin:0 0 10px}
+.streak{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.streak b{font-family:var(--serif);font-size:2.2rem;line-height:1}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:12px 0 4px}
+.days span{aspect-ratio:1;border-radius:4px;background:var(--line);display:block}
+.days span.half{background:var(--olive-soft);box-shadow:inset 0 0 0 2px var(--olive)}
+.days span.full{background:var(--olive)}
+.days span.today{outline:2px solid var(--ink);outline-offset:1px}
+.dlab{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;font-size:.7rem;color:var(--muted);text-align:center}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 18px}
+.stat{flex:1;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.stat b{display:block;font-family:var(--serif);font-size:1.7rem;line-height:1.1}
+.stat span{color:var(--muted);font-size:.9rem}
+.pg{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
+.pg h3{margin:0 0 4px}
+.legend{display:flex;gap:14px;font-size:.9rem;color:var(--muted);margin:4px 0 10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:160px;border-bottom:1px solid var(--line)}
+.col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;background:none;border:0;padding:0 0 1px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:2px;min-height:4px}
+.seg{display:block;min-height:3px}
+.stack .seg:first-child{border-radius:4px 4px 0 0}
+.seg.good{background:var(--olive)}
+.seg.bad{background:var(--brick)}
+.col.sel .stack{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px 4px 0 0}
+.xls{display:flex;gap:6px;margin-top:4px}
+.xls span{flex:1;text-align:center;font-size:.75rem;color:var(--muted);min-width:0;overflow:hidden;white-space:nowrap}
+.wkd{margin:10px 0 0;font-size:.95rem}
+.hrow{display:grid;grid-template-columns:78px 1fr 92px;gap:8px;align-items:center;margin:8px 0;font-size:.95rem}
+.track{height:12px;background:var(--cobalt-soft);border-radius:4px;overflow:hidden}
+.fill{height:100%;background:var(--cobalt);border-radius:0 4px 4px 0}
+.hrow small{color:var(--muted);text-align:right}
+.plist{list-style:none;margin:6px 0 0;padding:0}
+.plist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist small{color:var(--muted);white-space:nowrap}
+.last{min-height:1.5em;margin:0 0 6px;font-weight:700;color:var(--olive)}
+.last.acc{color:var(--ink)}
+.stats{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:.95rem}
+.link{background:none;border:0;color:var(--cobalt);text-decoration:underline;padding:0}
+@media (prefers-reduced-motion:no-preference){.fb{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.98);opacity:.4}}}
+
+/* ---------- new app look ---------- */
+h2,h3,h4,.prompt{font-weight:900}
+.es{font-family:var(--sans);font-weight:900;color:var(--cobalt)}
+main{padding-top:14px}
+body.hasnav main{padding-bottom:110px}
+.primary{border-radius:16px;padding:13px 20px;font-weight:900;box-shadow:0 4px 0 var(--shadow)}
+.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--shadow)}
+.ghost{border:0;background:var(--cobalt-soft);color:var(--cobalt);border-radius:16px;padding:13px 18px;font-weight:900;box-shadow:0 4px 0 var(--line)}
+.card,.pg,details.set,details.how,.step,.goal{border:0;border-radius:20px;background:var(--surface)}
+.vbtn,.row,.table{border-color:var(--line)}
+.vbtn{border-radius:16px;border:0;background:var(--surface)}
+.ans{border-radius:16px;font-family:var(--sans);font-weight:800}
+.accents button{border-radius:12px;font-family:var(--sans);font-weight:800}
+.fb{border-radius:18px}
+.chip{border-radius:99px;font-weight:800}
+.opts button{font-weight:800}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px 0 max(8px,env(safe-area-inset-bottom))}
+.tabbar[hidden]{display:none}
+.tabbar .in{display:flex;max-width:620px;width:100%}
+#nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.8rem;font-weight:800;color:var(--muted);background:none;border:0;border-radius:0}
+#nav button svg{width:28px;height:28px}
+#nav button[aria-current="true"]{color:var(--cobalt);background:none}
+.scr{display:flex;flex-direction:column;gap:16px;min-height:calc(100vh - 60px)}
+.grow{flex:1}
+h1.big,h2.big{font-weight:900;line-height:1.1;margin:0}
+h1.big{font-size:2.1rem}h2.big{font-size:1.75rem}
+.heroimg{border-radius:24px;overflow:hidden}.heroimg.short{max-height:140px}
+.bigbtn{display:block;width:100%;padding:16px 18px;border-radius:18px;font-weight:900;font-size:1.1rem;text-align:center;border:0}
+.bigbtn.pri{background:var(--cobalt);color:#fff;box-shadow:0 4px 0 var(--shadow)}
+.bigbtn.sec{background:var(--surface);color:var(--cobalt);box-shadow:0 4px 0 var(--line)}
+.bigbtn:active{transform:translateY(3px)}
+.bigbtn[disabled]{opacity:.5}
+.bigbtn.cont{display:flex;align-items:center;gap:14px;text-align:left}
+.bigbtn.cont small{font-weight:700;font-size:.9rem;opacity:.9}
+.cic{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sunny);display:grid;place-items:center}.cic svg{width:36px;height:36px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:2px solid var(--line);border-radius:18px;text-align:left;font-weight:800;background:var(--bg)}
+.opt small{display:block;font-weight:600;color:var(--muted)}
+.opt:active{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.note{font-size:.85rem;color:var(--muted);text-align:center;margin:0;border:0;padding:0}
+.ptop{display:flex;align-items:center;gap:10px}
+.xbtn{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:var(--muted);background:none;border:0}
+.pbar{flex:1;height:12px;border-radius:99px;background:var(--line);overflow:hidden}.pbar i{display:block;height:100%;background:var(--sunny);border-radius:99px}
+.okcircle{width:104px;height:104px;margin:0 auto 14px;border-radius:50%;background:var(--olive);display:grid;place-items:center}.okcircle svg{width:62px;height:62px}
+.ncard{background:var(--surface);border-radius:20px;padding:16px}
+.dots .dot{width:30px;height:30px;font-size:.75rem}
+.dots.small .dot{width:22px;height:22px;font-size:.65rem}
+.fix{display:flex;align-items:center;gap:12px;background:var(--brick-soft);border-radius:20px;padding:14px 16px;text-align:left;width:100%;border:0}
+.fix.sunny{background:var(--ochre-soft)}
+.fix svg{flex:none;width:44px;height:44px}
+.badge{background:var(--brick);color:#fff;border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:900}
+.htop{display:flex;align-items:center;gap:10px}
+.toast{background:var(--ochre-soft);border-radius:16px;padding:12px 14px}
+.path{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0}
+.node{display:flex;flex-direction:column;align-items:center;gap:3px;width:170px;background:none;border:0;padding:0}
+.node b{font-size:1rem;text-align:center}.node small{color:var(--muted);font-weight:700;font-size:.8rem;text-align:center;line-height:1.3}
+.ring{position:relative;width:96px;height:96px}.ring svg.r{position:absolute;inset:0}
+.ring .ic{position:absolute;inset:12px;border-radius:50%;display:grid;place-items:center;background:var(--cobalt)}.ring .ic svg{width:44px;height:44px}
+.node.done .ic{background:var(--olive)}.node.lock .ic{background:var(--line)}.node.lock b{color:var(--muted)}.node.cur .ic{background:var(--sunny)}
+@media (prefers-reduced-motion:no-preference){.node.cur{animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translate(var(--x,0),-4px)}}}
+.slide{background:var(--surface);border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;gap:12px;min-height:320px}
+.exrow{display:block;width:100%;text-align:left;background:var(--bg);border:0;border-radius:16px;padding:12px 14px}
+.spk{font-size:.9rem}
+.oddrow{background:var(--ochre-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.sdots{display:flex;gap:6px;justify-content:center}.sdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.sdots i.on{background:var(--cobalt);width:22px;border-radius:99px}
+.mc{display:grid;gap:10px;margin-top:6px}
+.mcopt{padding:15px;border:2px solid var(--line);border-radius:16px;background:var(--bg);font-weight:900;font-size:1.25rem;color:var(--ink)}
+.mcopt:active{border-color:var(--cobalt)}
+.mcopt.good{border-color:var(--olive);background:var(--olive-soft)}.mcopt.bad{border-color:var(--brick);background:var(--brick-soft)}
+.pk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pkt{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:2px solid var(--line);border-radius:18px;background:var(--bg)}
+.pkt .ic{width:56px;height:56px;border-radius:50%;background:var(--cobalt);display:grid;place-items:center}.pkt .ic svg{width:36px;height:36px}
+.pkt.on{border-color:var(--cobalt);background:var(--cobalt-soft)}
+.pkon{position:absolute;top:8px;right:10px;color:var(--cobalt);font-weight:900}
+.flip{perspective:900px}
+.fc{position:relative;display:block;width:100%;height:260px;border:0;padding:0;background:none;transition:transform .5s;transform-style:preserve-3d}
+.fc.f{transform:rotateY(180deg)}
+.fc>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;text-align:center}
+.fc .fr{background:var(--cobalt);color:#fff}.fc .bk{background:var(--sunny);color:#14212e;transform:rotateY(180deg)}
+.fq{font-size:1.8rem;font-weight:900;line-height:1.15}.fsm{font-weight:800;opacity:.85;font-size:.95rem}
+.bigbtn.nope{background:var(--brick-soft);color:var(--brick)}.bigbtn.yep{background:var(--olive-soft);color:var(--olive)}
+.gban{border-radius:16px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" class="tabbar" hidden><div class="in">
+<button data-tab="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H14a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h5.5"/></svg>Path</button>
+<button data-tab="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17"/></svg>Cards</button>
+<button data-tab="verbs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>Verbs</button>
+<button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Progress</button>
+</div></nav>
+
+<script>
+/* ---------- engine ---------- */
+const PRON=['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
+const PEN=['I','you','he / she','we','you plural','they'];
+const TIMES=[
+ {k:'now',label:'Now',what:'Things happening now, or things you do regularly.',ex:['Hablo un poco de español.','I speak a bit of Spanish.']},
+ {k:'doing',label:'Doing now',what:'Something happening right now, at this very moment.',ex:['Estoy cocinando.','I am cooking.']},
+ {k:'did',label:'Did',what:'Something that happened and is finished. Goes with words like ayer (yesterday), el sábado (on Saturday), la semana pasada (last week).',ex:['Ayer comí paella.','Yesterday I ate paella.']},
+ {k:'was',label:'Used to',what:'How things used to be, things you did again and again, or something that was going on in the background. It also covers “was …ing”.',ex:['Cuando era pequeño, jugaba al fútbol.','When I was little, I used to play football.']},
+ {k:'have',label:'Have done',what:'Something you have done. In Spain people use this for anything that happened today or this week.',ex:['Hoy he trabajado mucho.','I have worked a lot today.']},
+ {k:'going',label:'Going to',what:'The easy way to talk about the future. The verb itself never changes, so use this as much as you like.',ex:['Mañana voy a nadar.','Tomorrow I am going to swim.']},
+ {k:'will',label:'Will',what:'The future. Slightly more formal than “going to”, but you will hear it a lot.',ex:['Te llamaré luego.','I will call you later.']},
+ {k:'would',label:'Would',what:'For being polite, and for “if” ideas.',ex:['Me gustaría un café.','I would like a coffee.']}
+];
+const NODOING=['ser','estar','poder','saber','tener','querer','conocer'];
+const TL=Object.fromEntries(TIMES.map(t=>[t.k,t]));
+const E={
+ now:{ar:['o','as','a','amos','áis','an'],er:['o','es','e','emos','éis','en'],ir:['o','es','e','imos','ís','en']},
+ did:{ar:['é','aste','ó','amos','asteis','aron'],er:['í','iste','ió','imos','isteis','ieron']},
+ was:{ar:['aba','abas','aba','ábamos','abais','aban'],er:['ía','ías','ía','íamos','íais','ían']},
+ will:['é','ás','á','emos','éis','án'],
+ would:['ía','ías','ía','íamos','íais','ían'],
+ hab:['he','has','ha','hemos','habéis','han'],
+ ir:['voy','vas','va','vamos','vais','van']
+};
+E.did.ir=E.did.er;E.was.ir=E.was.er;
+const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const ty=v=>plain(v.i.slice(-2));
+const stem=v=>v.i.slice(0,-2);
+const ppOf=(v,reg)=>(!reg&&v.pp)?v.pp:stem(v)+(ty(v)==='ar'?'ado':'ido');
+function forms(v,t,reg){
+ if(!reg&&v[t])return v[t];
+ const T=ty(v),s=stem(v),fs=(!reg&&v.fut)||v.i;
+ switch(t){
+  case 'now':case 'did':case 'was':return E[t][T].map(e=>s+e);
+  case 'will':return E.will.map(e=>fs+e);
+  case 'would':return E.would.map(e=>fs+e);
+  case 'have':{const p=ppOf(v,reg);return E.hab.map(h=>h+' '+p)}
+  case 'going':return E.ir.map(x=>x+' a '+v.i);
+  case 'doing':{const G={ir:'yendo',leer:'leyendo',creer:'creyendo','oír':'oyendo',traer:'trayendo',dormir:'durmiendo',pedir:'pidiendo',seguir:'siguiendo',decir:'diciendo',venir:'viniendo',poder:'pudiendo',sentir:'sintiendo'};const g=(!reg&&G[v.i])||s+(T==='ar'?'ando':'iendo');return ['estoy','estás','está','estamos','estáis','están'].map(e=>e+' '+g)}
+ }
+}
+function s3(b){const [w,...r]=b.split(' ');let x;
+ if(w==='have')x='has';else if(w==='go')x='goes';else if(w==='do')x='does';
+ else if(/(s|sh|ch|x|z|o)$/.test(w))x=w+'es';else if(/[^aeiou]y$/.test(w))x=w.slice(0,-1)+'ies';else x=w+'s';
+ return [x,...r].join(' ')}
+function ing(b){const [w,...r]=b.split(' ');const D={run:1,swim:1,get:1,put:1,sit:1,win:1,stop:1,shop:1,plan:1,travel:1};let x;
+ if(w==='be')x='being';else if(D[w])x=w+w.slice(-1)+'ing';else if(/ie$/.test(w))x=w.slice(0,-2)+'ying';else if(/[^aeiouy]e$/.test(w))x=w.slice(0,-1)+'ing';else x=w+'ing';return [x,...r].join(' ')}
+function eng(v,t,p){
+ const [b,pa,pp]=v.en;const be=b==='be'||b.startsWith('be ');const rest=be?b.slice(2):'';
+ const BE=['am','are','is','are','are','are'];let s;
+ switch(t){
+  case 'now':s=be?BE[p]+rest:(p===2?s3(b):b);break;
+  case 'did':s=be?((p===0||p===2)?'was':'were')+rest:pa;break;
+  case 'was':s='used to '+b;break;
+  case 'have':s=(p===2?'has ':'have ')+(be?'been'+rest:pp);break;
+  case 'going':s=BE[p]+' going to '+b;break;
+  case 'doing':s=BE[p]+' '+ing(b);break;
+  case 'will':s='will '+b;break;
+  case 'would':s='would '+b;break;
+ }
+ return PEN[p]+' '+s;
+}
+const S=x=>x.split(' ');
+const QU='In “I did” the c becomes qu so it keeps its hard sound: ';
+const VERBS=[
+ // break the rules
+ {i:'ser',en:['be'],gl:'be',h:'who or what something is',g:'b',now:S('soy eres es somos sois son'),did:S('fui fuiste fue fuimos fuisteis fueron'),was:S('era eras era éramos erais eran'),pp:'sido',n:'Ser and ir share the same “did” forms, so fui can mean “I was” or “I went”. You can tell which from the sentence.'},
+ {i:'estar',en:['be'],gl:'be',h:'where something is, or how it is right now',g:'b',now:S('estoy estás está estamos estáis están'),did:S('estuve estuviste estuvo estuvimos estuvisteis estuvieron'),n:'Rule of thumb: estar for where and how (estoy cansado, I’m tired), ser for who and what (soy inglés).'},
+ {i:'tener',en:['have','had','had'],g:'b',now:S('tengo tienes tiene tenemos tenéis tienen'),did:S('tuve tuviste tuvo tuvimos tuvisteis tuvieron'),fut:'tendr',n:'Also used for age and feelings: tengo 38 años (I’m 38), tengo hambre (I’m hungry). Tener que = have to.'},
+ {i:'hacer',en:['do','did','done'],gl:'do / make',h:'do or make',g:'b',now:S('hago haces hace hacemos hacéis hacen'),did:S('hice hiciste hizo hicimos hicisteis hicieron'),fut:'har',pp:'hecho',n:'Also used for weather: hace calor (it’s hot), hace frío (it’s cold).'},
+ {i:'ir',en:['go','went','gone'],g:'b',now:S('voy vas va vamos vais van'),did:S('fui fuiste fue fuimos fuisteis fueron'),was:S('iba ibas iba íbamos ibais iban'),n:'Worth learning first: voy, vas, va… is also how you build “going to”.'},
+ {i:'poder',en:['be able to'],gl:'can',g:'b',now:S('puedo puedes puede podemos podéis pueden'),did:S('pude pudiste pudo pudimos pudisteis pudieron'),fut:'podr',n:'¿Puedo…? (Can I…?) and ¿Puedes…? (Can you…?) are two of the most useful phrases there are.'},
+ {i:'decir',en:['say','said','said'],gl:'say / tell',h:'say or tell',g:'b',now:S('digo dices dice decimos decís dicen'),did:S('dije dijiste dijo dijimos dijisteis dijeron'),fut:'dir',pp:'dicho'},
+ {i:'querer',en:['want','wanted','wanted'],g:'b',now:S('quiero quieres quiere queremos queréis quieren'),did:S('quise quisiste quiso quisimos quisisteis quisieron'),fut:'querr',n:'Te quiero also means “I love you”.'},
+ {i:'saber',en:['know','knew','known'],h:'facts, or how to do something',g:'b',now:S('sé sabes sabe sabemos sabéis saben'),did:S('supe supiste supo supimos supisteis supieron'),fut:'sabr',n:'No sé = I don’t know. For knowing people and places, use conocer.'},
+ {i:'ver',en:['see','saw','seen'],g:'b',now:S('veo ves ve vemos veis ven'),did:S('vi viste vio vimos visteis vieron'),was:S('veía veías veía veíamos veíais veían'),pp:'visto'},
+ {i:'dar',en:['give','gave','given'],g:'b',now:S('doy das da damos dais dan'),did:S('di diste dio dimos disteis dieron'),n:'In “did” it uses the -er/-ir endings even though it ends in -ar.'},
+ {i:'venir',en:['come','came','come'],g:'b',now:S('vengo vienes viene venimos venís vienen'),did:S('vine viniste vino vinimos vinisteis vinieron'),fut:'vendr'},
+ {i:'salir',en:['go out','went out','gone out'],h:'go out, or leave',g:'b',now:S('salgo sales sale salimos salís salen'),fut:'saldr',n:'Only “I” is odd in Now (salgo). The past is normal.'},
+ {i:'poner',en:['put','put','put'],g:'b',now:S('pongo pones pone ponemos ponéis ponen'),did:S('puse pusiste puso pusimos pusisteis pusieron'),fut:'pondr',pp:'puesto'},
+ {i:'traer',en:['bring','brought','brought'],g:'b',now:S('traigo traes trae traemos traéis traen'),did:S('traje trajiste trajo trajimos trajisteis trajeron'),pp:'traído',n:'Handy in bars: ¿Me traes la cuenta? (Can you bring me the bill?)'},
+ {i:'oír',en:['hear','heard','heard'],g:'b',now:S('oigo oyes oye oímos oís oyen'),did:S('oí oíste oyó oímos oísteis oyeron'),was:S('oía oías oía oíamos oíais oían'),fut:'oir',pp:'oído'},
+ {i:'conducir',en:['drive','drove','driven'],g:'b',now:S('conduzco conduces conduce conducimos conducís conducen'),did:S('conduje condujiste condujo condujimos condujisteis condujeron'),n:'In Spain it’s conducir. In Latin America you’ll hear manejar.'},
+ {i:'andar',en:['walk','walked','walked'],g:'b',did:S('anduve anduviste anduvo anduvimos anduvisteis anduvieron'),n:'Normal everywhere except “did”.'},
+ // mostly follow the pattern
+ {i:'encontrar',en:['find','found','found'],g:'m',now:S('encuentro encuentras encuentra encontramos encontráis encuentran'),n:'In Now the o becomes ue, except for “we” and “you plural”. Everything else is normal.'},
+ {i:'pensar',en:['think','thought','thought'],h:'think, or plan to',g:'m',now:S('pienso piensas piensa pensamos pensáis piensan'),n:'In Now the e becomes ie, except for “we” and “you plural”.'},
+ {i:'volver',en:['come back','came back','come back'],h:'come back, or go back',g:'m',now:S('vuelvo vuelves vuelve volvemos volvéis vuelven'),pp:'vuelto',n:'o becomes ue in Now (not “we” or “you plural”), and “have done” is he vuelto.'},
+ {i:'dormir',en:['sleep','slept','slept'],g:'m',now:S('duermo duermes duerme dormimos dormís duermen'),did:S('dormí dormiste durmió dormimos dormisteis durmieron'),n:'o becomes ue in Now, and u for “he/she” and “they” in Did (durmió).'},
+ {i:'sentir',en:['feel','felt','felt'],g:'m',now:S('siento sientes siente sentimos sentís sienten'),did:S('sentí sentiste sintió sentimos sentisteis sintieron'),n:'In Now the e becomes ie (not for “we” or “you plural”), and in Did it becomes i for “he/she” and “they”: sintió. Lo siento = I’m sorry. For “I feel better”, Spanish adds me: me siento mejor.'},
+ {i:'pedir',en:['ask for','asked for','asked for'],h:'ask for, or order food',g:'m',now:S('pido pides pide pedimos pedís piden'),did:S('pedí pediste pidió pedimos pedisteis pidieron'),n:'The e becomes i in most forms. Use it to order: pido una caña.'},
+ {i:'seguir',en:['carry on','carried on','carried on'],h:'carry on, or follow',g:'m',now:S('sigo sigues sigue seguimos seguís siguen'),did:S('seguí seguiste siguió seguimos seguisteis siguieron')},
+ {i:'empezar',en:['start','started','started'],g:'m',now:S('empiezo empiezas empieza empezamos empezáis empiezan'),did:S('empecé empezaste empezó empezamos empezasteis empezaron'),n:'e becomes ie in Now. In “I did” the z becomes c: empecé.'},
+ {i:'jugar',en:['play','played','played'],h:'sport or games',g:'m',now:S('juego juegas juega jugamos jugáis juegan'),did:S('jugué jugaste jugó jugamos jugasteis jugaron'),n:'Juego al pádel = I play padel. For music use tocar.'},
+ {i:'cerrar',en:['close','closed','closed'],g:'m',now:S('cierro cierras cierra cerramos cerráis cierran')},
+ {i:'entender',en:['understand','understood','understood'],g:'m',now:S('entiendo entiendes entiende entendemos entendéis entienden'),n:'No entiendo = I don’t understand. Very handy.'},
+ {i:'perder',en:['lose','lost','lost'],g:'m',now:S('pierdo pierdes pierde perdemos perdéis pierden'),n:'Also “miss” a bus or train: he perdido el tren.'},
+ {i:'recordar',en:['remember','remembered','remembered'],g:'m',now:S('recuerdo recuerdas recuerda recordamos recordáis recuerdan')},
+ {i:'conocer',en:['know','knew','known'],h:'people or places',g:'m',now:S('conozco conoces conoce conocemos conocéis conocen'),n:'Only “I” is odd: conozco. In Did it often means “met”: conocí a Ana = I met Ana.'},
+ {i:'leer',en:['read','read','read'],g:'m',did:S('leí leíste leyó leímos leísteis leyeron'),pp:'leído',n:'In Did the i becomes y for “he/she” and “they”: leyó, leyeron.'},
+ {i:'creer',en:['believe','believed','believed'],h:'believe, or think so',g:'m',did:S('creí creíste creyó creímos creísteis creyeron'),pp:'creído',n:'Creo que sí = I think so. Creo que no = I don’t think so.'},
+ {i:'llegar',en:['arrive','arrived','arrived'],g:'m',did:S('llegué llegaste llegó llegamos llegasteis llegaron'),n:'In “I did” it’s llegué. The u keeps the g sounding hard.'},
+ {i:'pagar',en:['pay','paid','paid'],g:'m',did:S('pagué pagaste pagó pagamos pagasteis pagaron'),n:'In “I did” it’s pagué. The u keeps the g sounding hard.'},
+ {i:'buscar',en:['look for','looked for','looked for'],g:'m',did:S('busqué buscaste buscó buscamos buscasteis buscaron'),n:QU+'busqué.'},
+ {i:'aparcar',en:['park','parked','parked'],g:'m',did:S('aparqué aparcaste aparcó aparcamos aparcasteis aparcaron'),n:QU+'aparqué.'},
+ {i:'practicar',en:['practise','practised','practised'],g:'m',did:S('practiqué practicaste practicó practicamos practicasteis practicaron'),n:QU+'practiqué.'},
+ {i:'tocar',en:['touch','touched','touched'],h:'touch, or play music',g:'m',did:S('toqué tocaste tocó tocamos tocasteis tocaron'),n:QU+'toqué.'},
+ {i:'sacar',en:['take out','took out','taken out'],h:'take out, or get (money, tickets)',g:'m',did:S('saqué sacaste sacó sacamos sacasteis sacaron'),n:QU+'saqué.'},
+ {i:'abrir',en:['open','opened','opened'],g:'m',pp:'abierto',n:'Only “have done” is odd: he abierto.'},
+ {i:'escribir',en:['write','wrote','written'],g:'m',pp:'escrito',n:'Only “have done” is odd: he escrito.'},
+ // follow the pattern
+ {i:'hablar',en:['speak','spoke','spoken']},
+ {i:'trabajar',en:['work','worked','worked']},
+ {i:'llamar',en:['call','called','called'],h:'call, or phone'},
+ {i:'tomar',en:['have','had','had'],h:'have a drink or food, or take'},
+ {i:'comprar',en:['buy','bought','bought']},
+ {i:'esperar',en:['wait','waited','waited'],h:'wait, or hope'},
+ {i:'necesitar',en:['need','needed','needed']},
+ {i:'ayudar',en:['help','helped','helped']},
+ {i:'cocinar',en:['cook','cooked','cooked']},
+ {i:'limpiar',en:['clean','cleaned','cleaned']},
+ {i:'nadar',en:['swim','swam','swum']},
+ {i:'viajar',en:['travel','travelled','travelled']},
+ {i:'usar',en:['use','used','used']},
+ {i:'preguntar',en:['ask','asked','asked'],h:'ask a question'},
+ {i:'mirar',en:['look at','looked at','looked at'],h:'look at, or watch'},
+ {i:'escuchar',en:['listen','listened','listened'],h:'listen, or listen to'},
+ {i:'cenar',en:['have dinner','had dinner','had dinner']},
+ {i:'desayunar',en:['have breakfast','had breakfast','had breakfast']},
+ {i:'alquilar',en:['rent','rented','rented']},
+ {i:'olvidar',en:['forget','forgot','forgotten']},
+ {i:'cambiar',en:['change','changed','changed']},
+ {i:'terminar',en:['finish','finished','finished']},
+ {i:'estudiar',en:['study','studied','studied']},
+ {i:'ganar',en:['win','won','won'],h:'win, or earn'},
+ {i:'pasear',en:['go for a walk','went for a walk','gone for a walk'],h:'stroll, or walk the dog'},
+ {i:'llevar',en:['carry','carried','carried'],h:'carry, take with you, or wear'},
+ {i:'comer',en:['eat','ate','eaten']},
+ {i:'beber',en:['drink','drank','drunk']},
+ {i:'aprender',en:['learn','learnt','learnt']},
+ {i:'vender',en:['sell','sold','sold']},
+ {i:'correr',en:['run','ran','run']},
+ {i:'vivir',en:['live','lived','lived']},
+ {i:'compartir',en:['share','shared','shared']},
+ {i:'subir',en:['go up','went up','gone up'],h:'go up, or get on (a bus)'},
+ {i:'decidir',en:['decide','decided','decided']}
+];
+VERBS.forEach(v=>{v.g=v.g||'f';v.gl=v.gl||v.en[0]});
+const LEAD={doing:['Right now,','Ahora mismo,'],now:['Normally','Normalmente'],did:['Yesterday','Ayer'],was:['Years ago,','Hace años,'],have:['Today','Hoy'],going:['Tomorrow','Mañana'],will:['Next year','El año que viene'],would:['With more time,','Con más tiempo,']};
+const EX={ser:['very patient','muy paciente','muy pacientes'],estar:['at home','en casa'],tener:['a lot of work','mucho trabajo'],hacer:['the shopping','la compra'],ir:['to the beach','a la playa'],poder:['swim','nadar'],decir:['the truth','la verdad'],querer:['a coffee','un café'],saber:['the answer','la respuesta'],ver:['the sea','el mar'],dar:['a present','un regalo'],venir:['to the party','a la fiesta'],salir:['with friends','con amigos'],poner:['the keys on the table','las llaves en la mesa'],traer:['the bread','el pan'],'oír':['the music','la música'],conducir:['to Málaga','a Málaga'],andar:['a lot','mucho'],
+encontrar:['the keys','las llaves'],pensar:['about the trip','en el viaje'],volver:['home','a casa'],dormir:['very well','muy bien'],pedir:['a beer','una cerveza'],sentir:['the cold','el frío'],seguir:['working','trabajando'],empezar:['work early','a trabajar temprano'],jugar:['padel','al pádel'],cerrar:['the door','la puerta'],entender:['the question','la pregunta'],perder:['my phone','el móvil'],recordar:['the name','el nombre'],conocer:['the town','el pueblo'],leer:['the newspaper','el periódico'],creer:['the story','la historia'],llegar:['late','tarde'],pagar:['the bill','la cuenta'],buscar:['a flat','un piso'],aparcar:['near the beach','cerca de la playa'],practicar:['Spanish','español'],tocar:['the screen','la pantalla'],sacar:['money','dinero'],abrir:['the window','la ventana'],escribir:['an email','un email'],
+hablar:['with Ana','con Ana'],trabajar:['from home','desde casa'],llamar:['my mum','a mi madre'],tomar:['a coffee','un café'],comprar:['bread','pan'],esperar:['for the bus','el autobús'],necesitar:['help','ayuda'],ayudar:['my friend','a mi amigo'],cocinar:['dinner','la cena'],limpiar:['the kitchen','la cocina'],nadar:['in the sea','en el mar'],viajar:['to London','a Londres'],usar:['the car','el coche'],preguntar:['the price','el precio'],mirar:['the photos','las fotos'],escuchar:['to the radio','la radio'],cenar:['at home','en casa'],desayunar:['early','temprano'],alquilar:['a car','un coche'],olvidar:['the keys','las llaves'],cambiar:['the plan','el plan'],terminar:['work','el trabajo'],estudiar:['Spanish','español'],ganar:['the match','el partido'],pasear:['with the dog','con el perro'],llevar:['the bags','las bolsas'],comer:['paella','paella'],beber:['water','agua'],aprender:['Spanish','español'],vender:['the car','el coche'],correr:['on the beach','por la playa'],vivir:['in Spain','en España'],compartir:['a flat','piso'],subir:['the stairs','las escaleras'],decidir:['quickly','rápido']};
+function exEn(v,t,p){const x=EX[v.i];return LEAD[t][0]+' '+eng(v,t,p)+(x?' '+x[0]:'')+'.'}
+function exEs(v,t,p){const x=EX[v.i];const c=x?((p>=3&&x[2])?x[2]:x[1]):'';return LEAD[t][1]+' '+forms(v,t,false)[p]+(c?' '+c:'')+'.'}
+const GROUPS=[
+ {k:'b',name:'Break the rules',d:'Very common verbs with their own forms. Worth learning by heart. The odd bits are in yellow.'},
+ {k:'m',name:'Mostly follow the pattern',d:'Normal, apart from a letter or two in some forms.'},
+ {k:'f',name:'Follow the pattern',d:'Learn one and you know them all.'}
+];
+/* ---------- end engine ---------- */
+
+/* ---------- storage ---------- */
+const KEY='verbos-v1';
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)return s}catch(e){}return null}
+function save(){try{if(st.log.length>5000)st.log=st.log.slice(-5000);localStorage.setItem(KEY,JSON.stringify({set:st.set,right:st.right,wrong:st.wrong,miss:st.miss,log:st.log,lok:st.lok,sess:st.sess,secs:st.secs,rounds:st.rounds,tests:st.tests,credit:st.credit,mastered:st.mastered,lvl:st.lvl,seen:st.seen,an:st.an,cardsDay:st.cardsDay}))}catch(e){}}
+const saved=load()||{};
+const st={
+ tab:'start',verb:null,time:'now',filter:'',
+ set:Object.assign({times:['now','did','have','going','will'],group:'all',vos:true,mine:[],style:'mix',size:20,weekly:5},saved.set||{}),
+ right:saved.right||0,wrong:saved.wrong||0,miss:saved.miss||{},
+ log:saved.log||[],lok:saved.lok||{},secs:saved.secs||{},rounds:saved.rounds||{},lvl:saved.lvl||{done:{},seen:{}},seen:saved.seen||{},an:saved.an||{},cardsDay:saved.cardsDay||{},tests:saved.tests||{},credit:saved.credit||{},mastered:saved.mastered||{},sess:saved.sess||{mode:'round',items:[]},
+ q:null,res:null,typed:''
+};
+
+/* ---------- speech ---------- */
+function say(t){try{if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';
+ if(!say.v)say.v=speechSynthesis.getVoices().find(x=>x.lang&&x.lang.replace('_','-').startsWith('es-ES'));if(say.v)u.voice=say.v;u.rate=.9;
+ if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- views ---------- */
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function vStart(){
+ const first=!st.log.length;
+ return `
+ <h2>${first?'Welcome to Verbos':'¡Hola de nuevo!'}</h2>
+ ${first?'':goalLine()}
+ <p class="lead">Spanish verbs without the grammar words. Practise in short rounds, and it slowly starts to come naturally.</p>
+ <div class="steps">
+  <div class="step"><b>1</b><div><b>Pick what to practise</b><br><span class="muted">A time, like Now or Did, and which verbs.</span></div></div>
+  <div class="step"><b>2</b><div><b>Do a short round</b><br><span class="muted">10, 20 or 30 questions, you choose. If you slip up, it shows you why, and how to remember it.</span></div></div>
+  <div class="step"><b>3</b><div><b>Fix your weak spots</b><br><span class="muted">The ones you missed come back until you get each one right twice. One round a day, on 5 days a week, keeps your streak going. Missing a day is fine.</span></div></div>
+ </div>
+ <div class="btns">${first?'<button class="primary" data-a="starter">Start with the basics</button><button class="ghost" data-a="tab" data-v="practise">Choose my own</button>':'<button class="primary" data-a="tab" data-v="practise">Carry on practising</button><button class="ghost" data-a="tab" data-v="progress">My progress</button>'}</div>
+ <p class="muted" style="font-size:.92rem;margin-top:10px">${first?'“Start with the basics” gives you 10 of the most useful verbs in Now. You can change it any time.':'Want a fresh start? <button class="link" data-a="starter">Go back to the basics</button> (10 key verbs in Now).'}</p>
+ <details class="how"><summary>How Spanish verbs work (2-minute read)</summary>
+  <p>Every Spanish verb ends in <span class="es">-ar</span>, <span class="es">-er</span> or <span class="es">-ir</span>, like <span class="es">hablar</span> (to speak).</p>
+  <p>To use it, chop off the ending and stick on a new one. The new ending tells you who is doing it, and when.</p>
+  <div class="sum"><span class="piece">habl</span>+<span class="piece end">o</span>=<span class="es">hablo</span><span class="means">I speak</span></div>
+  <div class="sum"><span class="piece">habl</span>+<span class="piece end">amos</span>=<span class="es">hablamos</span><span class="means">we speak</span></div>
+  <div class="sum"><span class="piece">habl</span>+<span class="piece end">é</span>=<span class="es">hablé</span><span class="means">I spoke</span></div>
+  <p style="margin-top:12px">Because the ending already says who, you can usually leave out “I”, “we” and so on. <span class="es">Hablo</span> on its own means “I speak”.</p>
+  <p style="margin:0">Most verbs follow the pattern. A handful of very common ones break it, and the app shows those odd bits in yellow, so you only learn what’s different.</p>
+ </details>
+ <details class="how"><summary>The 7 times, in plain English</summary>
+  <ul class="timelist" style="margin:0">${TIMES.map(t=>`<li><b>${t.label}</b> <span class="es">${t.ex[0]}</span> <span class="muted">${t.ex[1]}</span></li>`).join('')}</ul>
+  <p style="margin:10px 0 0">New to this? Start with <b>Now</b>, <b>Did</b> and <b>Going to</b>. They get you through most conversations.</p>
+ </details>`;
+}
+function vList(){
+ const f=plain(st.filter.toLowerCase().trim());
+ const match=v=>!f||plain(v.i).includes(f)||v.en[0].includes(f)||(v.h||'').includes(f)||v.gl.includes(f);
+ return `
+ <h2>Verbs</h2>
+ <input class="search" id="search" type="search" placeholder="Search in Spanish or English" value="${esc(st.filter)}" autocomplete="off">
+ ${GROUPS.map(g=>{const vs=VERBS.filter(v=>v.g===g.k&&match(v));if(!vs.length)return'';
+  return `<section class="grp-${g.k}"><h3>${g.name}</h3><p class="muted">${g.d}</p><div class="grid">${vs.map(v=>`<button class="vbtn" data-a="verb" data-v="${v.i}"><span class="vrow"><span class="es">${v.i}</span>${verbTicks(v.i)}</span><small>${esc(v.gl)}</small></button>`).join('')}</div></section>`}).join('')||'<p class="muted" style="margin-top:14px">No verbs match that. Try the English word, like “eat”.</p>'}`;
+}
+
+function patternText(v,t){
+ const T=ty(v),s=stem(v);
+ if(t==='now'||t==='did'||t==='was'){
+  return `<p>Take off <span class="es">-${T}</span> to get <span class="es">${s||'(nothing)'}</span>, then add <span class="es">${E[t][T].join(', ')}</span>.</p>`;
+ }
+ if(t==='will'||t==='would'){
+  const base=v.fut?`<span class="es">${v.fut}-</span> instead of the whole verb`:`the whole verb, <span class="es">${v.i}</span>`;
+  return `<p>Keep ${base}, then add <span class="es">${E[t].join(', ')}</span>.${t==='would'?' Same endings as Used to for -er and -ir verbs.':''}</p>`;
+ }
+ if(t==='doing')return `<p>Use <span class="es">estoy, estás, está, estamos, estáis, están</span>, then the verb with <span class="es">-ando</span> (-ar verbs) or <span class="es">-iendo</span> (-er and -ir verbs).</p>`;
+ if(t==='have'){
+  const pp=ppOf(v,false);
+  return `<p>Use <span class="es">he, has, ha, hemos, habéis, han</span>, then <span class="es">${pp}</span>.${v.pp?' This verb has its own special ending here.':' -ar verbs end in -ado, -er and -ir verbs end in -ido.'}</p>`;
+ }
+ return `<p>Use <span class="es">voy, vas, va, vamos, vais, van</span>, then <span class="es">a ${v.i}</span>. The verb itself never changes.</p>`;
+}
+
+function vVerb(){
+ const v=VERBS.find(x=>x.i===st.verb),t=st.time,T=TL[t];
+ const f=forms(v,t,false),r=forms(v,t,true);
+ const anyOdd=f.some((x,i)=>x!==r[i]);
+ return `
+ <button class="back" data-a="tab" data-v="verbs">‹ All verbs</button>
+ <div class="vhead"><span class="es">${v.i}</span><span class="gl">to ${esc(v.en[0]==='be able to'?'be able to (can)':v.en[0])}</span>${v.h?` <span class="muted">(${esc(v.h)})</span>`:''}</div>
+ <div class="times" role="group" aria-label="Choose a time">${TIMES.map(x=>`<button aria-pressed="${x.k===t}" data-a="time" data-v="${x.k}">${x.label}${tickHtml(v.i,x.k)}</button>`).join('')}</div>
+ <div class="explain"><p>${T.what}</p>${patternText(v,t)}<p>For example: <span class="es">${esc(exEs(v,t,0))}</span> <span class="muted">${esc(exEn(v,t,0))}</span></p></div>
+ <div class="table">${f.map((x,i)=>`<button class="row ${x!==r[i]?'odd':''}" data-a="say" data-v="${esc(x)}"><span class="who"><b>${PRON[i]}</b><small>${esc(eng(v,t,i))}</small></span><span class="tile">${esc(x)}</span></button>`).join('')}</div>
+ ${anyOdd?'<p class="key"><i></i>Doesn’t follow the pattern. Learn these ones by heart.</p>':''}
+ ${v.n?`<p class="note">${esc(v.n)}</p>`:''}
+ <div class="btns"><button class="ghost" data-a="drill">Practise ${v.i} only</button><button class="ghost" data-a="mineToggle" data-v="${v.i}">${st.set.mine.includes(v.i)?"Remove from My verbs":"+ Add to My verbs"}</button></div>`;
+}
+
+/* ---------- practise ---------- */
+function persons(){return st.set.vos?[0,1,2,3,4,5]:[0,1,2,3,5]}
+function pick(onlyVerb){return decorate(pick0(onlyVerb))}
+function pick0(onlyVerb){
+ if(st.sess.mode==='test'){const k=st.sess.queue[st.sess.items.length];if(!k)return null;const [vi,t,pp]=k.split('|');return{v:vi,t,p:+pp,k,only:null}}
+ if(st.sess.mode==='weak'){const ks=Object.keys(st.sess.pool);if(!ks.length)return null;let c=ks.length>1&&st.q?ks.filter(k=>k!==st.q.k):ks;const k=c[Math.floor(Math.random()*c.length)];const [vi,t,pp]=k.split('|');return{v:vi,t,p:+pp,k,only:onlyVerb||null}}
+ let vs=onlyVerb?VERBS.filter(v=>v.i===onlyVerb):st.set.group==='mine'?st.set.mine.map(i=>VERBS.find(v=>v.i===i)).filter(Boolean):VERBS.filter(v=>st.set.group==='all'||v.g===st.set.group);
+ let ts=st.set.times.length?st.set.times:['now'];
+ if(st.sess.lv&&!onlyVerb){const I=lvInfo(st.sess.lv);vs=(I.stage===1?I.pv:I.stage===2?I.bv:I.pv.concat(I.bv)).map(V_);ts=[st.sess.lv]}
+ else if(st.sess.times&&st.sess.times.length)ts=st.sess.times;
+ const c=[];let tot=0;
+ for(const v of vs)for(const t of ts)for(const p of persons()){
+  if(t==='doing'&&NODOING.includes(v.i))continue;
+  const k=v.i+'|'+t+'|'+p;if(st.q&&st.q.k===k)continue;
+  const w=1+3*(st.miss[k]||0);tot+=w;c.push([w,v,t,p,k]);
+ }
+ if(!c.length)return st.q&&vs.length?st.q:null;
+ let x=Math.random()*tot;
+ for(const [w,v,t,p,k] of c){x-=w;if(x<=0)return{v:v.i,t,p,k,only:onlyVerb||null}}
+ const l=c[c.length-1];return{v:l[1].i,t:l[2],p:l[3],k:l[4],only:onlyVerb||null};
+}
+function clean(s){s=s.toLowerCase().trim().replace(/[¿?¡!.,]/g,'').replace(/\s+/g,' ');
+ return s.replace(/^(yo|tú|tu|él|ella|usted|nosotros|nosotras|vosotros|vosotras|ellos|ellas|ustedes) /,'')}
+function check(){
+ const q=st.q,v=VERBS.find(x=>x.i===q.v),ans=forms(v,q.t,false)[q.p];
+ const a=clean(st.typed),b=clean(ans);
+ if(!a)return;
+ let r;
+ if(a===b)r='ok';else if(plain(a)===plain(b))r='accent';else r='no';
+ if(r!=='no'){
+  st.right++;st.seen[q.k]=1;if(st.miss[q.k])st.miss[q.k]=Math.max(0,st.miss[q.k]-1);record(q,true,st.typed,null);save();
+  st.last={r,ans,ex:exEs(v,q.t,q.p)};st.typed='';
+  if(sessDone()){finishSess();setTimeout(()=>say(ans),0);return}
+  st.q=pick(q.only);
+  if(st.q&&st.q.tap){render();toQ();setTimeout(()=>say(ans),0);return}
+  const L=document.getElementById('last'),Q=document.getElementById('qtop'),I=document.getElementById('ans'),Sc=document.getElementById('score');
+  L.className='last'+(r==='accent'?' acc':'');L.innerHTML=lastText();Q.innerHTML=cardTop(st.q);Sc.innerHTML=scoreText();boldPlural(Q);const Pg=document.getElementById('prog');if(Pg)Pg.innerHTML=progText();I.value='';I.focus({preventScroll:true});toQ();setTimeout(toQ,200);
+  setTimeout(()=>say(ans),0);return;
+ }
+ const why=diagnose(v,q,st.typed),tip=memoryTip(v,q.t,q.p,why.kind,false);if(tip)why.push('<b>How to remember:</b> '+tip);
+ st.last=null;st.res={r,ans,ex:exEs(v,q.t,q.p),en:exEn(v,q.t,q.p),why,head:'Where it went wrong'};st.wrong++;st.miss[q.k]=(st.miss[q.k]||0)+1;record(q,false,st.typed,why.kind);
+ save();render();setTimeout(()=>say(ans),0);
+ const n=document.getElementById('next');if(n)n.focus();
+}
+function next(){if(sessDone()){finishSess();return}st.q=pick(st.q&&st.q.only);st.res=null;st.typed='';render();focusAns()}
+function toQ(){const e=document.getElementById('prog');if(e&&st.tab==='practise')e.scrollIntoView({block:'start'})}
+function focusAns(){const i=document.getElementById('ans');if(i)i.focus({preventScroll:true});toQ();setTimeout(toQ,350)}
+
+function cardTop(q){const v=VERBS.find(x=>x.i===q.v),T=TL[q.t];
+ if(!q.s){const y=st.set.style||'mix';q.s=y==='mix'?(Math.random()<.5?'sent':'word'):y}
+ if(q.s==='sent'){const x=EX[v.i],c=x?((q.p>=3&&x[2])?x[2]:x[1]):'';
+  return `<div class="meta"><span class="chip"><span class="es">${v.i}</span> (${esc(v.gl)})</span></div>
+  <p class="prompt sent">${esc(LEAD[q.t][1])} <span class="gap" aria-label="gap"></span>${c?' '+esc(c):''}.</p>
+  <p class="exen" style="font-style:normal">${esc(LEAD[q.t][0])} <b>${esc(eng(v,q.t,q.p))}</b>${x?' '+esc(x[0]):''}.</p>
+  <p class="hint">Fill the gap with the right form of <b>${v.i}</b>${v.h?` (${esc(v.h)})`:''}. The English shows you who, and when.</p>`}
+ return `<div class="meta"><span class="chip">${PRON[q.p]}</span><span class="chip"><span class="es">${v.i}</span> (${esc(v.gl)})</span><span class="chip">${T.label}</span></div>
+  <p class="prompt">${esc(eng(v,q.t,q.p))}</p>
+  <p class="exen">For example: ${esc(exEn(v,q.t,q.p))}</p>
+  <p class="hint">${v.h?'Meaning here: '+esc(v.h)+'. ':''}${q.tap?'Pick the Spanish.':'Type it in Spanish. You don’t need the “yo”, “tú” bit.'}</p>`}
+function lastText(){if(!st.last)return'';return (st.last.r==='accent'?'Right, but mind the accents: ':'Right: ')+'<span class="es">'+esc(st.last.ans)+'</span>'+(st.last.ex?'<span class="exes">'+esc(st.last.ex)+'</span>':'')}
+function scoreText(){return `Right: ${st.right}&nbsp;&nbsp; Wrong: ${st.wrong}`}
+/* ---------- where it went wrong ---------- */
+function allForms(v){const o=[];for(const T of TIMES)forms(v,T.k,false).forEach((f,p)=>o.push({t:T.k,p,f}));return o}
+const norm=x=>plain(clean(x));
+function who(p){return `<b>${PRON[p]}</b> (${PEN[p]})`}
+function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let prev=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t}}return d[b.length]}
+function endTip(v,t,p){
+ const ans=forms(v,t,false)[p],reg=forms(v,t,true)[p],T=ty(v);
+ const kind=(t==='did'||t==='was')&&T!=='ar'?'-er and -ir verbs':`-${T} verbs`;
+ if(ans!==reg){
+  if((t==='will'||t==='would')&&v.fut)return `For <b>${TL[t].label}</b>, <b>${v.i}</b> uses <span class="es">${v.fut}-</span> instead of the whole verb, then adds <span class="es">-${E[t][p]}</span> for “${PEN[p]}”: <span class="es">${ans}</span>.`;
+  if(t==='have')return `For <b>Have done</b>, use <span class="es">${E.hab[p]}</span> for “${PEN[p]}”, then <span class="es">${ppOf(v,false)}</span>. <b>${v.i}</b> has its own form here, so learn <span class="es">${ppOf(v,false)}</span> by heart.`;
+  return `<b>${v.i}</b> breaks the rules in <b>${TL[t].label}</b>, so these are worth learning by heart: <span class="es">${forms(v,t,false).join(', ')}</span>. For “${PEN[p]}” it’s <span class="es">${ans}</span>.`;
+ }
+ let tip;
+ if(t==='now'||t==='did'||t==='was')tip=`For <b>${TL[t].label}</b>, “${PEN[p]}” ends in <span class="es">-${E[t][T][p]}</span> on ${kind}: <span class="es">${stem(v)}</span> + <span class="es">${E[t][T][p]}</span>.`;
+ else if(t==='will'||t==='would')tip=`For <b>${TL[t].label}</b>, keep the whole verb and add <span class="es">-${E[t][p]}</span> for “${PEN[p]}”: <span class="es">${v.fut&&ans!==reg?v.fut:v.i}</span> + <span class="es">${E[t][p]}</span>.`;
+ else if(t==='doing')tip=`For <b>Doing now</b>, use <span class="es">${['estoy','estás','está','estamos','estáis','están'][p]}</span> for “${PEN[p]}”, then the verb with <span class="es">-${T==='ar'?'ando':'iendo'}</span>: <span class="es">${ans}</span>.`;
+ else if(t==='have')tip=`For <b>Have done</b>, use <span class="es">${E.hab[p]}</span> for “${PEN[p]}”, then <span class="es">${ppOf(v,false)}</span>.`;
+ else tip=`For <b>Going to</b>, use <span class="es">${E.ir[p]} a</span> for “${PEN[p]}”, then the verb as it is: <span class="es">${v.i}</span>.`;
+ return tip;
+}
+function diagnose(v,q,typed){
+ const a=norm(typed),want=forms(v,q.t,false)[q.p],L=[],T=esc(typed.trim());let kind={c:'other'};
+ const same=allForms(v).filter(x=>norm(x.f)===a);
+ if(a===plain(v.i))kind={c:'base'},L.push(`You wrote the basic form, <span class="es">${v.i}</span>. The ending needs to change to show who did it, and when.`);
+ else if(same.length){
+  const m=same.find(x=>x.p===q.p)||same.find(x=>x.t===q.t)||same[0];kind={c:m.t!==q.t&&m.p!==q.p?'timeperson':m.t!==q.t?'time':'person',mt:m.t,mp:m.p};
+  let s=`<span class="es">${T}</span> means “${esc(eng(v,m.t,m.p))}”. `;
+  if(m.t!==q.t&&m.p!==q.p)s+=`Right verb, but wrong time and wrong person. That’s <b>${TL[m.t].label}</b> for ${who(m.p)}. You needed <b>${TL[q.t].label}</b> for ${who(q.p)}.`;
+  else if(m.t!==q.t)s+=`Right verb and right person, but wrong time. That’s <b>${TL[m.t].label}</b>. You needed <b>${TL[q.t].label}</b>.`;
+  else s+=`Right verb and right time, but wrong person. That’s ${who(m.p)}. You needed ${who(q.p)}.`;
+  L.push(s);
+ } else {
+  const reg=forms(v,q.t,true)[q.p];
+  let other=null;
+  for(const w of VERBS){if(w===v)continue;const f=allForms(w).find(x=>norm(x.f)===a);if(f){other={w,...f};break}}
+  if(!other&&a.length>=4&&lev(a,plain(want))>1)for(const w of VERBS){if(w===v)continue;const f=allForms(w).find(x=>lev(norm(x.f),a)<=1);if(f){other={w,...f,near:true};break}}
+  const regAll=forms(v,q.t,true);
+  if(q.t==='have'&&a.startsWith(plain(E.hab[q.p])+' ')&&a!==plain(want))kind={c:'have2'},L.push(`Good start with <span class="es">${E.hab[q.p]}</span>. The second word is the one that’s off: it should be <span class="es">${ppOf(v,false)}</span>.`);
+  else if(reg!==want&&regAll.some(x=>plain(x)===a))kind={c:'pattern'},L.push(`You followed the normal pattern, which makes sense, but <b>${v.i}</b> breaks the rules here.`);
+  else if(other){kind={c:'verb',ow:other.w.i};
+   L.push(other.near?`That looks like <span class="es">${other.f}</span> (spelt slightly differently), which is from a different verb, <b>${other.w.i}</b> (${esc(other.w.gl)}). It means “${esc(eng(other.w,other.t,other.p))}”. Here you need <b>${v.i}</b>.`:`<span class="es">${T}</span> is from a different verb, <b>${other.w.i}</b> (${esc(other.w.gl)}). It means “${esc(eng(other.w,other.t,other.p))}”. Here you need <b>${v.i}</b>.`);
+  }
+  else if(lev(a,plain(want))<=(want.length>=8?2:1))kind={c:'spell'},L.push(`Very close, just a spelling slip. You wrote <span class="es">${T}</span>, and it’s <span class="es">${want}</span>.`);
+ }
+ L.push(endTip(v,q.t,q.p));
+ L.kind=kind;
+ return L;
+}
+/* ---------- rounds, weak spots, ticks ---------- */
+const DAY=864e5;
+function rsz(){return st.set.size||20}
+function newRound(o,x){st.sess=Object.assign({mode:'round',items:[],only:o||null},x||{});st.q=null;st.res=null;st.last=null;st.typed=''}
+const dayKey=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function addTime(){const now=Date.now();if(st.lastAct){let d=(now-st.lastAct)/1000;if(d>120)d=15;if(d>0){const k=dayKey(now);st.secs[k]=(st.secs[k]||0)+d}}st.lastAct=now}
+function fmtMins(sec){const m=Math.round(sec/60);return m<60?m+' min':Math.floor(m/60)+'h '+(m%60)+'m'}
+function record(q,ok,typed,kind,tap){
+ an(tap?'tap':'typed');
+ addTime();
+ const now=Date.now(),s=st.sess;
+ st.log.push([now,q.k,ok?1:0]);
+ if(!(tap&&ok))st.lok[q.k]=ok?now:0;
+ if(ok&&!tap){const [vi,t]=q.k.split('|');if(t&&tickAge(vi,t)!==null&&!st.mastered[vi+'|'+t])st.mastered[vi+'|'+t]=now}
+ if(q.only)s.only=q.only;
+ if(s.mode==='round'||s.mode==='weak'||s.mode==='test')s.items.push({k:q.k,ok,typed:(typed||'').trim(),kind});
+ if(s.mode==='weak'&&q.k in s.pool){
+  if(ok){s.pool[q.k]++;if(s.pool[q.k]>=2){delete s.pool[q.k];s.cleared.push(q.k)}}
+  else s.pool[q.k]=0;
+ }
+}
+function sessDone(){const s=st.sess;return (s.mode==='test'&&s.items.length>=s.queue.length)||(s.mode==='round'&&s.items.length>=rsz())||(s.mode==='weak'&&!Object.keys(s.pool).length)}
+const wkStart=ts=>{const d=new Date(ts);d.setHours(12,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+const wkKey=ts=>dayKey(wkStart(ts).getTime());
+function wkTarget(){return st.set.weekly||5}
+function todayRounds(){return st.rounds[dayKey(Date.now())]||0}
+function weekDays(ts){const s0=wkStart(ts),o=[];for(let i=0;i<7;i++){const d=new Date(s0);d.setDate(d.getDate()+i);o.push(d)}return o}
+function weekCount(ts){return weekDays(ts).filter(d=>(st.rounds[dayKey(d.getTime())]||0)>=1).length+(st.credit[wkKey(ts)]||0)}
+function weekMet(ts){return weekCount(ts)>=wkTarget()}
+function streakInfo(){
+ const now=Date.now();let cur=0,d=wkStart(now);
+ if(!weekMet(d.getTime()))d.setDate(d.getDate()-7);
+ while(weekMet(d.getTime())){cur++;d.setDate(d.getDate()-7)}
+ const keys=Object.keys(st.rounds);if(!keys.length)return{cur,best:cur};
+ const first=Math.min(...keys.map(k=>{const [y,m,dd]=k.split('-').map(Number);return new Date(y,m-1,dd,12).getTime()}));
+ let best=0,run=0,w=wkStart(first);const end=wkStart(now).getTime();
+ while(w.getTime()<=end){if(weekMet(w.getTime())){run++;best=Math.max(best,run)}else if(w.getTime()<end)run=0;w.setDate(w.getDate()+7)}
+ return{cur,best:Math.max(best,cur)};
+}
+function dots(){const t=dayKey(Date.now());return weekDays(Date.now()).map(d=>{const k=dayKey(d.getTime()),n=st.rounds[k]||0;return `<span class="dot${n?' on':''}${k===t?' now':''}" title="${d.toLocaleDateString('en-GB',{weekday:'long'})}">${'MTWTFSS'[(d.getDay()+6)%7]}</span>`}).join('')}
+function goalLine(){if(testDue()&&!(st.sess.mode==='summary'||st.sess.mode==='weakdone'))return goalLine0()+testPrompt();return goalLine0()}
+function goalLine0(){const c=weekCount(Date.now()),T=wkTarget(),{cur}=streakInfo(),td=todayRounds()>=1;
+ return `<div class="goal"><span class="dots">${dots()}</span><span>${c>=T?`<span class="done">Week done ✓</span>`:`<b>${c} of ${T}</b> days this week`}${td?' · today ✓':''}</span><span>${cur?`<b>${cur}</b> week${cur>1?'s':''} in a row`:'Streak starts this week'}</span></div>`}
+function finishSess(){const S=st.sess;
+ if(S.mode==='test'){S.test=true;if(S.lvcheck){const r=S.items.filter(x=>x.ok).length;S.pass=r>=Math.ceil(S.items.length*.85);if(S.pass)lvState().done[S.lvcheck]=Date.now()}else st.tests[wkKey(Date.now())]=S.items.filter(x=>x.ok).length+'/'+S.items.length}
+ if((S.mode==='round'&&S.items.every(x=>x.ok))||(S.mode==='weak'&&S.fromRound)){
+  const now=Date.now(),k=dayKey(now),before=weekCount(now);st.rounds[k]=(st.rounds[k]||0)+1;S.goalNow=st.rounds[k];S.weekNow=weekCount(now);S.weekJust=before<wkTarget()&&S.weekNow>=wkTarget();
+  const dow=(new Date(now).getDay()+6)%7,lw=new Date(wkStart(now));lw.setDate(lw.getDate()-7);
+  if(st.rounds[k]>=2&&dow<=1&&weekCount(lw.getTime())<wkTarget()&&weekCount(lw.getTime())>0){const lk=wkKey(lw.getTime());st.credit[lk]=(st.credit[lk]||0)+1;S.saved=weekMet(lw.getTime())?'saved':'closer'}
+ }
+ st.sess.mode=(st.sess.mode==='round'||st.sess.mode==='test')?'summary':'weakdone';st.q=null;st.res=null;st.last=null;st.typed='';save();render();window.scrollTo(0,0)}
+function progText(){
+ const s=st.sess;
+ if(s.mode==='test')return `<span><b>Weekly check-up:</b> question ${Math.min(s.items.length+(st.res?0:1),s.queue.length)} of ${s.queue.length}</span><span>${s.items.filter(x=>x.ok).length} right so far</span>`;
+ if(s.mode==='weak'){const n=Object.keys(s.pool).length,cur=st.q&&s.pool[st.q.k];return `<span><b>Weak spots:</b> ${n} left</span><span>${cur===1?'One more right clears this one':'Get each right twice in a row'}</span>`}
+ const n=Math.min(s.items.length+(st.res?0:1),rsz());
+ return `<span>Question <b>${n}</b> of ${rsz()}</span><span>${s.items.filter(x=>x.ok).length} right so far</span>`;
+}
+function tickAge(vi,t){let m=Infinity;for(const p of persons()){const x=st.lok[vi+'|'+t+'|'+p];if(!x)return null;m=Math.min(m,x)}return Date.now()-m}
+function tickOp(age){if(age===null||age>=21*DAY)return 0;return Math.max(.25,1-age/(21*DAY)*.75)}
+function tickHtml(vi,t){const a=tickAge(vi,t),o=tickOp(a);if(!o)return st.mastered&&st.mastered[vi+'|'+t]?'<span class="tick refresh" title="Ready for a refresh">↻</span>':'';const d=Math.floor(a/DAY);return `<span class="tick" style="opacity:${o.toFixed(2)}" title="Mastered ${d?d+(d>1?' days':' day')+' ago':'today'}">✓</span>`}
+function verbTicks(vi){let n=0,best=0;for(const T of TIMES){const o=tickOp(tickAge(vi,T.k));if(o){n++;best=Math.max(best,o)}}return n?`<span class="tick" style="opacity:${best.toFixed(2)}" title="Mastered in ${n} time${n>1?'s':''}">✓${n>1?n:''}</span>`:''}
+
+/* ---------- how to remember ---------- */
+const UV=['estar','tener','andar'],DIDSTEM=['hacer','poner','querer','saber','poder','venir','decir','traer','conducir'],GO=['tener','venir','salir','poner','traer','oír','decir','hacer'],DIDVOWEL=['dormir','pedir','sentir','seguir'],DIDY=['leer','creer','oír'],DIDSPELL=['llegar','pagar','buscar','aparcar','practicar','tocar','sacar','empezar','jugar'],BOOT=['encontrar','pensar','volver','dormir','pedir','seguir','empezar','jugar','cerrar','entender','perder','recordar','sentir','poder','querer','tener','venir'];
+const es=x=>`<span class="es">${x}</span>`;
+function memoryTip(v,t,p,kind,generic){
+ const c=kind&&kind.c,fs=forms(v,t,false),ans=fs[p],irr=ans!==forms(v,t,true)[p];
+ if(c==='verb'){const pr=[v.i,kind.ow];
+  if(pr.includes('estar')&&(pr.includes('ser')||pr.includes('ir')))return `Ask yourself: is it <b>where</b> someone is, or <b>how</b> they are right now? Then it’s <b>estar</b>. <b>Who</b> or <b>what</b> something is takes <b>ser</b>. Quick check: if ${es('en')} (at/in) comes after it, it’s nearly always estar.`;
+  if(pr.includes('saber')&&pr.includes('conocer'))return `<b>Saber</b> is knowing a <b>fact</b>, or how to do something (${es('sé nadar')}). <b>Conocer</b> is knowing a <b>person or place</b> (${es('conozco Málaga')}). Think “conocer = connect”: you connect with people and places.`;
+  if(pr.includes('ser')&&pr.includes('ir'))return `Ser and ir share the same Did forms (${es('fui, fue, fueron')}), so go by the meaning: “went” or “was”.`;
+  return `Check the verb on the question: it wants <b>${v.i}</b> (${esc(v.gl)}), not <b>${kind.ow}</b>.`;
+ }
+ if(c==='time'||c==='timeperson'){const pr=[kind.mt,t];
+  if(pr.includes('did')&&pr.includes('was'))return `<b>Did</b> is one finished thing (${es('ayer')}, ${es('el sábado')}). <b>Used to</b> is a habit or the background, and it’s easy to spot: ${es('-aba')} on -ar verbs, ${es('-ía')} on -er and -ir verbs. If you could say “used to” or “was …ing” in English, use the -aba / -ía form.`;
+  if(pr.includes('will')&&pr.includes('would'))return `<b>Will</b> ends ${es('-é, -ás, -á, -emos, -éis, -án')}. <b>Would</b> always has an í: ${es('-ía, -ías, -ía…')} Think of the “i” in “if”: would goes with ifs.`;
+  if(pr.includes('now')&&pr.includes('did')){
+   if(p===4)return `For “you plural”, <b>Did</b> always ends in ${es('-steis')} (${es('hablasteis, comisteis')}). <b>Now</b> ends in ${es('-áis, -éis')} or ${es('-ís')} (${es('habláis, coméis')}). Think: the extra “st” means it’s done and dusted.`;
+   if(p===1)return `For “you”, <b>Did</b> ends in ${es('-aste')} or ${es('-iste')} (${es('hablaste, comiste')}). <b>Now</b> ends in ${es('-as')} or ${es('-es')} (${es('hablas, comes')}). Same “st” clue: st = finished.`;
+   if(p===5)return `For “they”, <b>Did</b> ends in ${es('-aron')} or ${es('-ieron')} (${es('hablaron, comieron')}). <b>Now</b> is just ${es('-an')} or ${es('-en')} (${es('hablan, comen')}).`;
+   if(p===3)return `For “we”, -ar and -ir verbs look the same in Now and Did (${es('hablamos, vivimos')}), so the time word decides. -er verbs differ: ${es('comemos')} (Now) and ${es('comimos')} (Did).`;
+   return `<b>Did</b> has an accent on the end for “I” and “he/she”: ${es('hablé, habló, comí, comió')}. <b>Now</b> has none: ${es('hablo, habla, como, come')}.`;
+  }
+  if(pr.includes('now')&&pr.includes('was'))return `<b>Used to</b> always has ${es('-aba')} or ${es('-ía')} in the middle: ${es('hablaba, comía')}. <b>Now</b> never does.`;
+  if(pr.includes('doing'))return `<b>Doing now</b> is two words: ${es('estoy, estás, está…')} plus -ando or -iendo (${es('estoy hablando')}). <b>Now</b> is one word (${es('hablo')}).`;
+  if(pr.includes('have'))return `<b>Have done</b> is always two words: ${es('he, has, ha, hemos, habéis, han')} plus the -ado / -ido form. <b>Did</b> is a single word.`;
+  if(pr.includes('going'))return `<b>Going to</b> never changes the verb itself: just ${es('voy, vas, va… + a +')} the basic verb.`;
+  if(pr.includes('will'))return `<b>Will</b> keeps the whole verb and adds the ending: ${es('hablaré, comeré')}. If your answer doesn’t start with the full verb (or a short stem like ${es('tendr-')}), it isn’t Will.`;
+  return `Let the time word steer you: ${es('normalmente')} Now, ${es('ayer')} Did, ${es('hace años')} Used to, ${es('hoy')} Have done, ${es('mañana')} Going to, ${es('el año que viene')} Will, ${es('con más tiempo')} Would.`;
+ }
+ if(c==='person')return p===4?`“You plural” (vosotros) always ends in ${es('-is')}: ${es('-áis, -éis, -ís')}, and ${es('-steis')} in Did.`:`The last letters tell you who: ${es('-o')} I, ${es('-s')} you, nothing extra for he/she, ${es('-mos')} we, ${es('-is')} you plural, ${es('-n')} they. “Tú” nearly always ends in -s, and “ellos” always ends in -n.`;
+ if(c==='base')return `Never leave the -ar, -er or -ir on the end. Swap it for an ending that says who and when.`;
+ if(c==='have2'||t==='have')return irr?`Only seven common verbs have their own form here: ${es('hecho, dicho, puesto, visto, vuelto, abierto, escrito')}. Learn those seven, and everything else is -ado or -ido.`:(generic||c==='have2'?`-ar verbs take ${es('-ado')}, -er and -ir verbs take ${es('-ido')}: ${es('hablado, comido, vivido')}.`:null);
+ if(irr){
+  if(t==='did'&&UV.includes(v.i))return `Estar, tener and andar all go ${es('-uv-')} in Did: ${es('estuve, tuve, anduve')}. The letter V is called “uve” in Spanish, so think of them as the <b>uve verbs</b>.`;
+  if(t==='did'&&(v.i==='ser'||v.i==='ir'))return `Ser and ir share one set in Did: ${es('fui, fuiste, fue, fuimos, fuisteis, fueron')}. One set to learn, two meanings.`;
+  if(t==='did'&&DIDSTEM.includes(v.i))return `Rule-breakers in Did have <b>no accent</b> on the end. “I” ends in ${es('-e')} (${es('hice, puse, pude')}) and “he/she” in ${es('-o')} (${es('hizo, puso, pudo')}). If you’ve put an accent on the end, it’s probably wrong.`+(['decir','traer','conducir'].includes(v.i)?` The ones with a j also drop the i for “they”: ${es('dijeron, trajeron, condujeron')}.`:'');
+  if(t==='did'&&DIDVOWEL.includes(v.i))return `In Did, only “he/she” and “they” change the vowel: ${es(fs[2]+', '+fs[5])}. Everyone else follows the pattern.`;
+  if(t==='did'&&DIDY.includes(v.i))return `When an i would end up between two vowels, it turns into a y: ${es(fs[2]+', '+fs[5])}.`;
+  if(t==='did'&&DIDSPELL.includes(v.i))return `Only “I” changes, just to keep the sound right: c→qu, g→gu, z→c (${es('busqué, llegué, empecé')}). The rest follow the pattern.`;
+  if(t==='now'&&p===0&&GO.includes(v.i))return `This is one of the “go” verbs: ${es('tengo, vengo, pongo, salgo, hago, digo, traigo, oigo')}. Only “I” gets the -go.`;
+  if(t==='now'&&BOOT.includes(v.i)&&p!==3&&p!==4)return `This is a “boot” verb. Write the six forms in two columns and draw a boot shape round the four that change (I, you, he/she, they). “We” and “you plural” stay normal: ${es(fs[3])}.`;
+  if(t==='will'||t==='would')return `A few verbs shorten before the ending: ${es('tendr-, podr-, pondr-, saldr-, vendr-, sabr-, querr-, har-, dir-')}. The endings themselves never change.`;
+  return generic?`This set just has to be learnt by heart: ${es(fs.join(', '))}. Say them out loud a few times, like a little song.`:null;
+ }
+ if(c==='spell')return `Nearly there. Slow down and compare letter by letter before you press Check.`;
+ return generic?endTip(v,t,p):null;
+}
+
+/* ---------- end-of-round report ---------- */
+function dominant(kinds){const c={};let best=kinds[0],bn=0;for(const k of kinds){const key=(k&&k.c)+(k&&k.mt||'')+(k&&k.ow||'');c[key]=(c[key]||0)+1;if(c[key]>bn){bn=c[key];best=k}}return best||{c:'other'}}
+function weekWeakKeys(){
+ const cut=Date.now()-7*DAY,c={};
+ for(const [ts,k,ok] of st.log)if(ts>=cut&&!ok&&k.split('|').length===3)c[k]=(c[k]||0)+1;
+ const ks=Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,30);
+ for(let i=ks.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ks[i],ks[j]]=[ks[j],ks[i]]}
+ return ks;
+}
+function testDue(){return weekMet(Date.now())&&!st.tests[wkKey(Date.now())]&&st.sess.mode!=='test'&&weekWeakKeys().length>0}
+function testPrompt(){if(!testDue())return'';const n=weekWeakKeys().length;return `<div class="gban"><b>Weekly check-up</b> Fancy it? ${n} question${n>1?'s':''} on the things you got wrong this week, each one once. It’s optional, and it doesn’t affect your streak.<div class="btns"><button class="primary" data-a="starttest">Do my weekly check-up</button></div></div>`}
+function goalBanner(left){
+ const S=st.sess,g=S.goalNow,c=streakInfo().cur,T=wkTarget();
+ if(left)return `<div class="gban">Clear your weak spots below to finish this round. Then it counts for today.</div>`;
+ let m='';
+ if(S.saved==='saved')m+=`<div class="gban"><b>Last week saved ✓</b> That extra round topped up last week, so your streak carries on.</div>`;
+ else if(S.saved==='closer')m+=`<div class="gban">That extra round counts towards last week. One more on Monday or Tuesday would save it.</div>`;
+ if(S.weekJust)return m+`<div class="gban"><b>Week done ✓</b> ${T} days this week. That’s ${c} week${c>1?'s':''} in a row. Anything more this week is a bonus.</div>`+testPrompt();
+ if(g===1)return m+`<div class="gban"><b>Today done ✓</b> That’s ${S.weekNow} of ${T} days this week.${S.weekNow>=T?' Your week is already done, so this one’s a bonus.':''}</div>`;
+ if(g>1)return m+`<div class="gban">Bonus round ✓ Today was already done, so this is all extra practice.</div>`;
+ return m;
+}
+function vSummary(){
+ const items=st.sess.items,right=items.filter(x=>x.ok).length,wrong=items.filter(x=>!x.ok);
+ const G={},order=[];
+ for(const x of wrong){const [vi,t,p]=x.k.split('|');const gk=vi+'|'+t;let g=G[gk];if(!g){g=G[gk]={vi,t,per:{},kinds:[],n:0};order.push(gk)}g.n++;const pr=g.per[p]||(g.per[p]={});pr[x.typed]=(pr[x.typed]||0)+1;g.kinds.push(x.kind||{c:'other'})}
+ order.sort((a,b)=>G[b].n-G[a].n);
+ const cat=k=>!k?'other':(k.c==='time'||k.c==='timeperson')?'time':k.c==='person'?'person':k.c==='verb'?'verb':k.c==='pattern'?'rules':k.c==='spell'?'spell':k.c==='skip'?'skip':'other';
+ const CAT={time:'mixing up the times',person:'using the wrong person’s ending',verb:'using a different verb by mistake',rules:'following the normal pattern on rule-breaking verbs',spell:'small spelling slips',skip:'questions you skipped with Show me',other:'answers that weren’t close to the right form'};
+ const cc={};wrong.forEach(x=>{const c=cat(x.kind);cc[c]=(cc[c]||0)+1});
+ const top=Object.entries(cc).sort((a,b)=>b[1]-a[1])[0];
+ const by={};for(const x of items){const gk=x.k.split('|').slice(0,2).join('|');const b=by[gk]||(by[gk]={n:0,r:0});b.n++;if(x.ok)b.r++}
+ const strong=Object.entries(by).filter(([,b])=>b.r===b.n&&b.n>=2).map(([k])=>k);
+ const groups=order.map(gk=>{
+  const g=G[gk],v=VERBS.find(x=>x.i===g.vi),fs=forms(v,g.t,false);
+  const lines=Object.entries(g.per).map(([p,ty])=>{
+   const typed=Object.entries(ty).filter(([w])=>w),sk=ty['']||0,act=[];
+   if(typed.length===1&&typed[0][1]>1)act.push(`kept putting ${es(esc(typed[0][0]))} (${typed[0][1]} times)`);
+   else if(typed.length)act.push('put '+typed.map(([w,n])=>es(esc(w))+(n>1?` (${n} times)`:'')).join(' and '));
+   if(sk)act.push('tapped Show me'+(sk>1?` (${sk} times)`:''));
+   return `<li>For “${PEN[p]}” you ${act.join(' and ')}, but it’s ${es(fs[p])}.</li>`}).join('');
+  const tip=memoryTip(v,g.t,+Object.keys(g.per)[0],dominant(g.kinds),true);
+  return `<div class="rgrp"><h4>${es(g.vi)} in ${TL[g.t].label}${g.n>1?` <small class="muted">(${g.n} mistakes)</small>`:''}</h4><ul>${lines}</ul>${tip?`<div class="tipbox"><b>How to remember:</b> ${tip}</div>`:''}</div>`});
+ return `<div class="card rep">
+  <h3>${st.sess.lvcheck?'Level check':st.sess.test?'Weekly check-up':'Round done'}: ${right} of ${items.length} right</h3>
+  ${st.sess.lvcheck?lvBanner(right,items.length):st.sess.test?`<div class="gban">Every one of these was a mistake earlier this week. You’ve now got <b>${right} of ${items.length}</b> right.${wrong.length?' Practise the rest to lock them in.':' All fixed.'}</div>`:goalBanner(wrong.length)}
+  ${readyBanner()}
+  ${!wrong.length?'<p>A perfect round. Nothing to fix.</p>':`<div class="main">Your main trouble ${st.sess.lvcheck?'in the check':st.sess.test?'in the check-up':'this round'}: <b>${CAT[top[0]]}</b> (${top[1]} of ${wrong.length} mistake${wrong.length>1?'s':''}).</div>`}
+  ${strong.length?`<p style="margin:12px 0 6px"><b>Strong:</b> you got all of these right</p><div>${strong.map(k=>{const [vi,t]=k.split('|');return `<span class="okchip">✓ ${es(vi)} ${TL[t].label}</span>`}).join('')}</div>`:''}
+  ${wrong.length?'<p style="margin:14px 0 0"><b>Weak spots</b></p>'+groups.join(''):''}
+  <div class="btns">${wrong.length?'<button class="primary" data-a="weakgo">Practise my weak spots</button>':''}<button class="${wrong.length?'ghost':'primary'}" data-a="newround">${st.sess.lvcheck?'Practise this level':'New round of '+rsz()}</button><button class="ghost" data-a="exit">Back to my path</button></div>
+ </div>`;
+}
+function vWeakDone(){
+ const cl=[...new Set(st.sess.cleared)];
+ return `<div class="card rep"><h3>All weak spots cleared ✓</h3>${st.sess.fromRound?goalBanner(0):''}<p>You got each one right twice in a row.</p>
+ <ul class="plist">${cl.map(k=>{const [vi,t,p]=k.split('|'),v=VERBS.find(x=>x.i===vi);return v?`<li><span>${es(forms(v,t,false)[+p])} <span class="muted">${esc(eng(v,t,+p))}</span></span><small>${TL[t].label}</small></li>`:''}).join('')}</ul>
+ <div class="btns"><button class="primary" data-a="newround">New round of ${rsz()}</button><button class="ghost" data-a="exit">Back to my path</button></div></div>`;
+}
+
+/* ---------- progress page ---------- */
+function comboStats(){
+ const cut=Date.now()-14*DAY,C={};
+ for(const [ts,k,ok] of st.log){const [vi,t]=k.split('|');if(!t||!TL[t])continue;const c=vi+'|'+t;const x=C[c]||(C[c]={c,vi,t,n:0,r:0,rn:0,rr:0,on:0,or:0,last:[]});x.n++;x.r+=ok;if(ts>=cut){x.rn++;x.rr+=ok}else{x.on++;x.or+=ok}x.last.push(ok);if(x.last.length>12)x.last.shift()}
+ return Object.values(C);
+}
+const accL=x=>x.last.reduce((a,b)=>a+b,0)/x.last.length;
+function weakCombos(){return comboStats().filter(x=>x.last.length>=3&&accL(x)<.8).sort((a,b)=>accL(a)-accL(b)||b.n-a.n).slice(0,8)}
+function streakBox(){
+ const {cur,best}=streakInfo(),c=weekCount(Date.now()),T=wkTarget(),hist=[];
+ for(let i=7;i>=0;i--){const d=wkStart(Date.now());d.setDate(d.getDate()-7*i);const n=weekCount(d.getTime());hist.push(`<span class="${n>=T?'full':n?'half':''}${i===0?' today':''}" title="Week of ${d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}: ${n} of ${T} days"></span>`)}
+ return `<section class="pg"><h3>Weekly goal: ${T} days</h3><p class="muted" style="font-size:.9rem;margin:0 0 6px">A day counts once you’ve finished one round and its weak spots. Missing a day is fine.</p>
+ <div class="streak"><b>${cur}</b><span>week${cur===1?'':'s'} in a row</span><span class="muted">Best: ${best}</span></div>
+ <p style="margin:10px 0 6px">This week: ${c>=T?`<span style="color:var(--olive);font-weight:700">done ✓</span>`:`<b>${c} of ${T}</b> days`}</p>
+ <div class="goal" style="margin:0;border:0;padding:0;background:none"><span class="dots">${dots()}</span></div>
+ <p class="muted" style="font-size:.85rem;margin:12px 0 4px">Last 8 weeks</p>
+ <div class="days" style="grid-template-columns:repeat(8,1fr)">${hist.join('')}</div>
+ <div class="legend" style="margin-top:8px"><span><i style="background:var(--olive)"></i>Week done</span><span><i style="background:var(--olive-soft);box-shadow:inset 0 0 0 2px var(--olive)"></i>Some days</span></div>
+ <p class="muted" style="font-size:.85rem;margin:6px 0 0">Fell short last week? An extra round on Monday or Tuesday tops it up.</p></section>`;
+}
+function vProgress(){
+ const L=st.log;
+ if(!L.length)return `<h2>Progress</h2>${streakBox()}<div class="empty">Nothing here yet. Do some practice and your progress will build up here.</div>`;
+ const right=L.reduce((a,x)=>a+x[2],0),pct=Math.round(100*right/L.length);
+ let mastered=0;for(const v of VERBS)for(const T of TIMES)if(tickOp(tickAge(v.i,T.k)))mastered++;
+ const refresh=Object.keys(st.mastered).filter(c=>{const [vi,t]=c.split('|');return !tickOp(tickAge(vi,t))}).length;
+ const wk=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+ const weeks=[],base=wk(Date.now());
+ for(let i=7;i>=0;i--){const d=new Date(base);d.setDate(d.getDate()-7*i);weeks.push({s:d.getTime(),r:0,w:0})}
+ for(const [ts,,ok] of L){const w=weeks.find(y=>y.s===wk(ts));if(w){if(ok)w.r++;else w.w++}}
+ for(const [k,v] of Object.entries(st.secs)){const [y,m,d]=k.split('-').map(Number);const w=weeks.find(x=>x.s===wk(new Date(y,m-1,d).getTime()));if(w)w.sec=(w.sec||0)+v}
+ const totSec=Object.values(st.secs).reduce((a,b)=>a+b,0);
+ const mx=Math.max(1,...weeks.map(w=>w.r+w.w)),sel=st.wk==null?7:st.wk,sw=weeks[sel];
+ const lab=ts=>new Date(ts).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),sl=ts=>{const d=new Date(ts);return d.getDate()+'/'+(d.getMonth()+1)};
+ const chart=`<div class="chart">${weeks.map((w,i)=>{const n=w.r+w.w;return `<button class="col${i===sel?' sel':''}" data-a="wk" data-v="${i}" aria-label="Week of ${lab(w.s)}: ${w.r} right, ${w.w} wrong">${n?`<span class="stack" style="height:${(n/mx*100).toFixed(1)}%">${w.w?`<span class="seg bad" style="flex:${w.w}"></span>`:''}${w.r?`<span class="seg good" style="flex:${w.r}"></span>`:''}</span>`:''}</button>`}).join('')}</div><div class="xls">${weeks.map(w=>`<span>${sl(w.s)}</span>`).join('')}</div>`;
+ const swn=sw.r+sw.w;
+ const det=`<p class="wkd"><b>Week of ${lab(sw.s)}:</b> ${swn?`${swn} answers, ${sw.r} right, ${sw.w} wrong (${Math.round(100*sw.r/swn)}% right)${sw.sec?`, ${fmtMins(sw.sec)} practised`:''}`:'no practice that week'}</p>`;
+ const rows=TIMES.map(T=>{let n=0,r=0;for(const [,k,ok] of L){if(k.split('|')[1]===T.k){n++;r+=ok}}return{T,n,r}}).filter(x=>x.n).map(x=>{const p=Math.round(100*x.r/x.n);return `<div class="hrow"><span>${x.T.label}</span><span class="track"><span class="fill" style="display:block;width:${p}%"></span></span><small>${p}% of ${x.n}</small></div>`}).join('');
+ const C=comboStats();
+ const strong=C.filter(x=>x.last.length>=5&&accL(x)>=.9).sort((a,b)=>accL(b)-accL(a)||b.n-a.n).slice(0,12);
+ const weak=weakCombos();
+ const gain=x=>x.rr/x.rn-x.or/x.on;
+ const imp=C.filter(x=>x.rn>=3&&x.on>=3&&gain(x)>=.15).sort((a,b)=>gain(b)-gain(a)).slice(0,5);
+ const nm=x=>`<span>${es(x.vi)} in ${TL[x.t].label}${tickHtml(x.vi,x.t)}</span>`;
+ return `<h2>Progress</h2>
+ ${streakBox()}
+ <div class="stat" style="margin-bottom:8px"><b>${Object.keys(st.mastered).length}</b><span>verb + time pairs you know, like <i>tener</i> in Did. This number never goes down.${refresh?` ${refresh} ${refresh>1?"are":"is"} ready for a refresh.`:""}</span></div>
+ <div class="hero"><div class="stat"><b>${L.length}</b><span>answers</span></div><div class="stat"><b>${pct}%</b><span>right</span></div><div class="stat"><b>${fmtMins(totSec)}</b><span>practised</span></div><div class="stat"><b>${mastered}</b><span>fresh ticks</span></div></div>
+ <section class="pg"><h3>Answers each week</h3><div class="legend"><span><i style="background:var(--olive)"></i>Right</span><span><i style="background:var(--brick)"></i>Wrong</span></div>${chart}${det}<p class="muted" style="margin:4px 0 0;font-size:.85rem">Tap a week to see its numbers. Tracking since ${lab(L[0][0])}.</p></section>
+ <section class="pg"><h3>How you do in each time</h3>${rows}</section>
+ <section class="pg"><h3>Improved lately</h3><p class="muted" style="font-size:.9rem;margin:0">The last two weeks compared with before.</p>${imp.length?`<ul class="plist">${imp.map(x=>`<li>${nm(x)}<small>${Math.round(100*x.or/x.on)}% → ${Math.round(100*x.rr/x.rn)}%</small></li>`).join('')}</ul>`:'<p class="muted" style="margin:8px 0 0">Nothing to show yet. This fills in once you’ve practised over a couple of weeks.</p>'}</section>
+ <section class="pg"><h3>Strong areas</h3>${strong.length?`<ul class="plist">${strong.map(x=>`<li>${nm(x)}<small>${Math.round(100*accL(x))}% lately</small></li>`).join('')}</ul>`:'<p class="muted" style="margin:6px 0 0">Not enough practice yet. A verb and time shows here once you’re getting 9 out of 10 right.</p>'}</section>
+ <section class="pg"><h3>Weak areas</h3>${weak.length?`<ul class="plist">${weak.map(x=>`<li>${nm(x)}<small>${Math.round(100*accL(x))}% lately</small></li>`).join('')}</ul><div class="btns" style="margin-top:12px"><button class="primary" data-a="weakfrom">Practise these</button></div>`:'<p class="muted" style="margin:6px 0 0">No weak areas right now.</p>'}</section>
+ <section class="pg"><h3>How you practise</h3><p style="margin:6px 0 0">${st.an.typed||0} typed · ${st.an.tap||0} tapped · ${st.an.cards||0} flashcards</p><p class="muted" style="font-size:.85rem;margin:4px 0 0">Levels done: ${Object.keys(lvState().done).length} of ${LEVELS.filter(l=>!l.soon).length}. All of this stays on your phone.</p></section>
+ <p class="muted" style="font-size:.85rem">Ticks fade over three weeks to remind you to come back. A faded one is just ready for a refresh: practise it again and it’s bright again.</p>`;
+}
+
+function mineBox(){
+ const m=st.set.mine,f=plain((st.addFilter||'').toLowerCase().trim());
+ const avail=VERBS.filter(v=>!m.includes(v.i)&&(!f||plain(v.i).includes(f)||v.gl.includes(f)||v.en[0].includes(f))).sort((a,b)=>{const r=v=>!f?0:plain(v.i)===f||v.en[0]===f?0:plain(v.i).startsWith(f)||v.en[0].startsWith(f)?1:2;return r(a)-r(b)||plain(a.i).localeCompare(plain(b.i))});
+ return `<div class="mine">
+  <p style="margin:0" class="muted">${m.length?'Your verbs. Tap ✕ to remove one.':'No verbs yet. Tap “Add a verb” to start your list.'}</p>
+  <div class="opts">${m.map(i=>`<button class="chipx" data-a="rm" data-v="${i}" aria-label="Remove ${i}">${i}<span>✕</span></button>`).join('')}
+   <button class="addbtn" data-a="addopen">${st.adding?'Done adding':'+ Add a verb'}</button>
+   ${m.length?'<button class="link" data-a="clearmine">Clear all</button>':''}</div>
+  ${st.adding?`<input class="search" id="addsearch" type="search" placeholder="Type a verb, in Spanish or English" value="${esc(st.addFilter||'')}" autocomplete="off">
+  <p class="muted" style="margin:6px 0 0;font-size:.92rem">${f?`${avail.length} matching`:`All ${avail.length} verbs you haven’t added yet, A to Z`}</p>
+  <div class="addlist">${avail.map(v=>`<button data-a="add" data-v="${v.i}"><b class="es">${v.i}</b> <small>${esc(v.gl)}</small></button>`).join('')||'<p class="muted" style="margin:0">No match. Try the English word, like “feel”.</p>'}</div>`:''}
+ </div>`;
+}
+function vPractise(){
+ if(st.sess.mode==='summary')return topBar()+vSummary();
+ if(st.sess.mode==='weakdone')return topBar()+vWeakDone();
+ if(!st.q)st.q=pick(null);
+ if(!st.q)st.openSet=true;
+ const q=st.q||{},res=st.res;
+ const setting=`
+ <details class="set"${st.openSet?' open':''}>
+  <summary>Choose what to practise</summary>
+  <p style="margin:10px 0 0" class="muted">Times</p>
+  <div class="opts">${TIMES.map(t=>`<button aria-pressed="${st.set.times.includes(t.k)}" data-a="stime" data-v="${t.k}">${t.label}</button>`).join('')}</div>
+  <p style="margin:0" class="muted">Verbs</p>
+  <div class="opts">${[['mine','My verbs'],['all','All of them'],['b','Break the rules'],['m','Mostly follow'],['f','Follow the pattern']].map(([k,l])=>`<button aria-pressed="${st.set.group===k}" data-a="sgroup" data-v="${k}">${l}</button>`).join('')}</div>
+  ${st.set.group==='mine'?mineBox():''}
+  <p style="margin:0" class="muted">Round size</p>
+  <div class="opts">${[[10,'Quick (10)'],[20,'Normal (20)'],[30,'Long (30)']].map(([k,l])=>`<button aria-pressed="${rsz()===k}" data-a="ssize" data-v="${k}">${l}</button>`).join('')}</div>
+  <p style="margin:0" class="muted">My weekly goal</p>
+  <div class="opts">${[3,5,7].map(k=>`<button aria-pressed="${wkTarget()===k}" data-a="sweekly" data-v="${k}">${k} days a week</button>`).join('')}</div>
+  <p style="margin:0" class="muted">Questions</p>
+  <div class="opts">${[['mix','Mix'],['sent','In a sentence'],['word','Just the verb']].map(([k,l])=>`<button aria-pressed="${st.set.style===k}" data-a="sstyle" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="opts"><button aria-pressed="${st.set.vos}" data-a="svos">Include vosotros (you plural)</button></div>
+ </details>`;
+ let fb='';
+ if(res){
+  const head=res.r==='ok'?'<b>Right.</b>':res.r==='accent'?'<b>Right</b>, but mind the accents:':'<b>Not quite.</b> It’s';
+  fb=`<div class="fb ${res.r==='no'?'no':'ok'}" role="status"><p style="margin:0">${head} <span class="es">${esc(res.ans)}</span></p>
+   ${res.ex?`<p style="margin:6px 0 0"><span class="es">${esc(res.ex)}</span><br><span class="muted">${esc(res.en)}</span></p>`:''}
+   ${res.why?`<div class="why"><h4>${res.head}</h4>${res.why.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+   <div class="btns"><button class="primary" id="next" data-a="next">Next</button><button class="ghost" data-a="say" data-v="${esc(res.ans)}">Hear it</button><button class="link" data-a="see">See all forms</button></div></div>`;
+ }
+ return `
+ ${topBar()}
+ ${q.only?`<p class="muted">Just ${q.only} for now. <button class="link" data-a="unonly">Go back to all verbs</button></p>`:st.sess.free?setting:''}
+ ${st.q?`<p class="prog" id="prog">${progText()}</p>`:''}
+ ${!st.q?'<div class="empty">Add at least one verb to “My verbs” above, then practice will start here.</div>':`<div class="card">
+  <p class="last${st.last&&st.last.r==='accent'?' acc':''}" id="last" aria-live="polite">${lastText()}</p>
+  <div id="qtop">${cardTop(q)}</div>
+  ${q.tap?mcHtml(q,res):`<input class="ans" id="ans" value="${esc(st.typed)}" autocomplete="off" autocapitalize="none" lang="es" inputmode="text" aria-label="Your answer" ${res?'readonly':''}>
+  ${res?'':`<div class="accents">${['á','é','í','ó','ú','ñ'].map(c=>`<button data-a="acc" data-v="${c}" aria-label="Type ${c}">${c}</button>`).join('')}</div>
+  <div class="btns" style="margin-top:0"><button class="primary" data-a="check">Check</button><button class="ghost" data-a="skip">Show me</button></div>`}`}
+  ${fb}
+ </div>`}
+ <div class="stats" style="${st.sess.free?'':'display:none'}"><span id="score">${scoreText()}</span><button class="link" data-a="reset">Reset score</button></div>`;
+}
+
+/* ---------- drawings ---------- */
+const PIC={
+cup:`<svg viewBox="0 0 48 48"><rect x="9" y="18" width="24" height="20" rx="5" fill="#fff"/><path d="M33 22h3a5 5 0 0 1 0 10h-3" stroke="#fff" stroke-width="3" fill="none"/><path d="M16 8c-2 3 2 4 0 7M23 8c-2 3 2 4 0 7" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="6" y="38" width="30" height="3" rx="1.5" fill="#fff"/></svg>`,
+train:`<svg viewBox="0 0 48 48"><rect x="11" y="7" width="26" height="28" rx="7" fill="#fff"/><rect x="15" y="12" width="18" height="9" rx="2" fill="#1c6dd0"/><circle cx="18" cy="28" r="2.5" fill="#1c6dd0"/><circle cx="30" cy="28" r="2.5" fill="#1c6dd0"/><path d="M15 35l-4 7M33 35l4 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+bag:`<svg viewBox="0 0 48 48"><rect x="8" y="16" width="32" height="24" rx="5" fill="#fff"/><path d="M18 16v-5h12v5" stroke="#fff" stroke-width="3" fill="none"/><rect x="8" y="24" width="32" height="3" fill="#1c6dd0"/></svg>`,
+pan:`<svg viewBox="0 0 48 48"><ellipse cx="20" cy="27" rx="14" ry="10" fill="#fff"/><path d="M33 25l11-4" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="27" r="4.5" fill="#ffc93c"/></svg>`,
+flag:`<svg viewBox="0 0 48 48"><path d="M12 42V6" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M13 8h22l-5 7 5 7H13z" fill="#fff"/></svg>`,
+photo:`<svg viewBox="0 0 48 48"><rect x="7" y="13" width="34" height="25" rx="5" fill="#fff"/><circle cx="24" cy="25" r="7" fill="#1c6dd0"/><rect x="16" y="9" width="10" height="5" rx="2" fill="#fff"/></svg>`,
+sun:`<svg viewBox="0 0 48 48"><circle cx="24" cy="28" r="9" fill="#fff"/><path d="M24 9v5M10 15l4 3M38 15l-4 3M6 28h5M37 28h5M8 40h32" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>`,
+cloud:`<svg viewBox="0 0 48 48"><path d="M14 34a8 8 0 0 1 1-16 11 11 0 0 1 21 3 6.5 6.5 0 0 1-1 13z" fill="#fff"/></svg>`,
+dog:`<svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="13" fill="#fff"/><ellipse cx="12" cy="18" rx="5" ry="9" fill="#fff" transform="rotate(-20 12 18)"/><ellipse cx="36" cy="18" rx="5" ry="9" fill="#fff" transform="rotate(20 36 18)"/><circle cx="19" cy="23" r="2" fill="#14212e"/><circle cx="29" cy="23" r="2" fill="#14212e"/><ellipse cx="24" cy="30" rx="3.5" ry="2.5" fill="#14212e"/></svg>`,
+star:`<svg viewBox="0 0 48 48"><path d="M24 7l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/></svg>`,
+lock:`<svg viewBox="0 0 48 48"><rect x="12" y="21" width="24" height="19" rx="5" fill="#fff"/><path d="M17 21v-5a7 7 0 0 1 14 0v5" stroke="#fff" stroke-width="3.5" fill="none"/></svg>`,
+tick:`<svg viewBox="0 0 48 48"><path d="M12 25l8 8 16-17" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+bandage:`<svg viewBox="0 0 48 48"><rect x="6" y="17" width="36" height="14" rx="7" fill="#e4572e" transform="rotate(-30 24 24)"/><rect x="18" y="17" width="12" height="14" fill="#fde3da" transform="rotate(-30 24 24)"/></svg>`,
+check:`<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="#ffc93c"/><path d="M16 25l6 6 11-12" stroke="#14212e" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+};
+const HERO=`<svg viewBox="0 0 320 200" role="img" aria-label="A sunny Spanish street with an orange tree" style="width:100%;height:auto;display:block">
+<rect width="320" height="200" fill="#1c6dd0"/><circle cx="262" cy="52" r="28" fill="#ffc93c"/>
+<g fill="#fff" opacity=".18">${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${i*40}" y="150" width="34" height="34" rx="4"/>`).join('')}</g>
+<rect x="30" y="62" width="120" height="96" rx="6" fill="#fff"/><rect x="48" y="80" width="26" height="34" rx="13" fill="#e4572e"/><rect x="104" y="80" width="26" height="34" rx="13" fill="#e4572e"/><rect x="72" y="122" width="36" height="36" rx="4" fill="#1c6dd0"/>
+<rect x="190" y="110" width="10" height="50" fill="#8a5a2b"/><circle cx="195" cy="98" r="30" fill="#1f9d55"/>${[[183,90],[205,86],[196,108],[178,106],[210,102]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="#ff9f1c"/>`).join('')}
+<rect x="0" y="184" width="320" height="16" fill="#e4572e"/></svg>`;
+const ring=(pct,col)=>{const r=44,c=2*Math.PI*r;return `<svg class="r" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="48" cy="48" r="${r}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c*pct/100} ${c}" transform="rotate(-90 48 48)"/></svg>`};
+const firstName=()=>esc((st.set.prof&&st.set.prof.name)||'');
+
+/* ---------- levels ---------- */
+const LEVELS=[{k:'now',ic:'cup'},{k:'going',ic:'train'},{k:'did',ic:'bag'},{k:'doing',ic:'pan'},{k:'have',ic:'flag'},{k:'was',ic:'photo'},{k:'will',ic:'sun'},{k:'would',ic:'cloud'},{k:'cmd',ic:'dog',soon:'Commands',ex:'¡Ven aquí!'},{k:'wish',ic:'star',soon:'Wish form',ex:'Espero que vengas'}];
+const PATV=['hablar','trabajar','comprar','cocinar','comer','beber','aprender','vivir'];
+const COMMON=['ser','estar','tener','ir','hacer','poder','querer','decir','venir','saber','poner','salir','ver','dar','dormir','pedir','volver','pensar','leer','traer','oír','conducir'];
+const V_=i=>VERBS.find(v=>v.i===i);
+const isIrr=(v,t)=>{const a=forms(v,t,false),b=forms(v,t,true);return a.some((x,i)=>x!==b[i])};
+const lvName=k=>{const L=LEVELS.find(l=>l.k===k);return L&&L.soon?L.soon:TL[k].label};
+const lvNum=k=>LEVELS.findIndex(l=>l.k===k)+1;
+function lvVerbs(k){const ok=v=>!(k==='doing'&&NODOING.includes(v.i));
+ return{pv:PATV.map(V_).filter(v=>v&&ok(v)&&!isIrr(v,k)).map(v=>v.i),bv:COMMON.map(V_).filter(v=>v&&ok(v)&&isIrr(v,k)).slice(0,8).map(v=>v.i)}}
+function lvState(){if(!st.lvl)st.lvl={done:{},seen:{}};return st.lvl}
+function lvIndex(){const L=lvState();for(let i=0;i<LEVELS.length;i++){if(LEVELS[i].soon||!L.done[LEVELS[i].k])return i}return LEVELS.length-1}
+function curLv(){return LEVELS[lvIndex()]}
+function lvInfo(k){const {pv,bv}=lvVerbs(k),m=v=>!!st.mastered[v+'|'+k],a=pv.filter(m).length,b=bv.filter(m).length,done=!!lvState().done[k];
+ const s1=a>=pv.length,s2=b>=bv.length;
+ let sc=0,nk=0;for(const v of pv.concat(bv))for(const p of persons()){const x=v+'|'+k+'|'+p;nk++;if(st.lok[x]>0)sc+=1;else if(st.seen[x])sc+=.3}
+ return{pv,bv,a,b,s1,s2,done,pct:done?100:Math.min(80,Math.round(sc/Math.max(1,nk)*80)),stage:done?4:!s1?1:!s2?2:3}}
+function unlocked(){const i=lvIndex();return LEVELS.slice(0,i+1).filter(l=>!l.soon).map(l=>l.k)}
+function stageText(I){return I.stage===1?`Step 1 of 3 · verbs that follow the pattern`:I.stage===2?`Step 2 of 3 · the rule-breakers`:I.stage===3?`Step 3 of 3 · ready for the level check`:'Done'}
+function startLvRound(k){newRound(null,{lv:k});st.q=pick(null);save();go('practise')}
+function startLvCheck(k){const {pv,bv}=lvVerbs(k),all=[];for(const v of pv.concat(bv))for(const p of persons())all.push(v+'|'+k+'|'+p);
+ for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+ st.sess={mode:'test',queue:all.slice(0,20),items:[],lvcheck:k,lv:k};st.q=null;st.res=null;st.last=null;st.typed='';st.q=pick(null);save();go('practise')}
+function openLv(k){const I=lvInfo(k);if(!lvState().seen[k]){st.lesson={k,slide:0};go('lesson');return}if(I.stage===3)startLvCheck(k);else startLvRound(k)}
+function lvBanner(right,n){const S=st.sess,k=S.lvcheck,need=Math.ceil(n*.85);
+ if(S.pass){const nx=curLv();return `<div class="gban"><b>Level ${lvNum(k)} done ✓</b> You got ${right} of ${n}.${nx&&!nx.soon&&nx.k!==k?` Level ${lvNum(nx.k)} · ${lvName(nx.k)} is unlocked.`:''}${nx&&!nx.soon&&nx.k!==k?`<div class="btns"><button class="primary" data-a="openlv" data-v="${nx.k}">Start level ${lvNum(nx.k)}</button></div>`:''}</div>`}
+ return `<div class="gban">So close: ${right} of ${n}. You need ${need} to pass. Practise a bit more, then try again.<div class="btns"><button class="primary" data-a="lvround" data-v="${k}">Practise this level</button><button class="ghost" data-a="lvcheck" data-v="${k}">Try the check again</button></div></div>`}
+function readyBanner(){const k=st.sess.lv;if(!k||st.sess.lvcheck)return'';const I=lvInfo(k);if(I.stage!==3)return'';return `<div class="gban"><b>Ready for the level check</b> You’ve got every verb in this level. Pass a 20-question check to unlock the next one.<div class="btns"><button class="primary" data-a="lvcheck" data-v="${k}">Take the level check</button></div></div>`}
+
+/* ---------- choose-from-3 ---------- */
+function decorate(q){if(!q)return q;const m=st.sess.mode;
+ if(m==='test'||m==='weak')q.tap=false;else if(q.tap===undefined)q.tap=!(st.seen[q.k]||q.k in st.lok)||Math.random()<.25;
+ if(q.tap&&!q.opts)q.opts=mcOpts(q);return q}
+function mcOpts(q){const v=V_(q.v),ans=forms(v,q.t,false)[q.p],c=[ans];
+ const near={did:'was',was:'did',now:'did',will:'would',would:'will',have:'did',going:'will',doing:'now'};
+ const add=x=>{if(x&&c.length<3&&!c.some(y=>plain(y)===plain(x)))c.push(x)};
+ add(forms(v,q.t,true)[q.p]);add(forms(v,near[q.t]||'now',false)[q.p]);
+ const ps=[0,1,2,3,5].filter(p=>p!==q.p);while(c.length<3&&ps.length)add(forms(v,q.t,false)[ps.splice(Math.floor(Math.random()*ps.length),1)[0]]);
+ for(const t of ['did','was','will','now','have'])for(const p of [q.p,0,1,2,3,5])add(forms(v,t,false)[p]);
+ return c.sort(()=>Math.random()-.5)}
+function mcHtml(q,res){return `<div class="mc">${q.opts.map((o,i)=>`<button class="mcopt${res&&res.picked===i?' bad':''}${res&&o===res.ans?' good':''}" data-a="pick" data-v="${i}" ${res?'disabled':''}>${esc(o)}</button>`).join('')}</div>${res?'':'<p class="muted" style="font-size:.9rem;margin:8px 0 0">Tap the right one. New ones start as a choice; next time you’ll type it.</p>'}`}
+function pickAns(i){const q=st.q,v=V_(q.v),ans=forms(v,q.t,false)[q.p],ch=q.opts[i];
+ if(ch===ans){st.seen[q.k]=1;st.right++;record(q,true,ch,null,true);st.last={r:'ok',ans,ex:exEs(v,q.t,q.p)};save();
+  if(sessDone()){finishSess();setTimeout(()=>say(ans),0);return}
+  st.q=pick(q.only);st.res=null;st.typed='';render();focusAns();setTimeout(()=>say(ans),0);return}
+ const why=diagnose(v,q,ch),tip=memoryTip(v,q.t,q.p,why.kind,false);if(tip)why.push('<b>How to remember:</b> '+tip);
+ st.last=null;st.res={r:'no',ans,ex:exEs(v,q.t,q.p),en:exEn(v,q.t,q.p),why,head:'Where it went wrong',picked:i};st.wrong++;st.miss[q.k]=(st.miss[q.k]||0)+1;record(q,false,ch,why.kind,true);save();render();setTimeout(()=>say(ans),0);const n=document.getElementById('next');if(n)n.focus()}
+function weakPool(){return Object.keys(st.lok).filter(k=>{const [vi,t]=k.split('|');return st.lok[k]===0&&V_(vi)&&TL[t]}).sort((a,b)=>(st.miss[b]||0)-(st.miss[a]||0)).slice(0,15)}
+function sessTitle(){const S=st.sess;if(S.lvcheck)return `Level check · ${lvName(S.lvcheck)}`;if(S.mode==='test')return 'Weekly check-up';if(S.mode==='weak')return 'Weak spots';if(S.lv)return `Level ${lvNum(S.lv)} · ${lvName(S.lv)}`;if(st.q&&st.q.only)return `Practising ${st.q.only}`;return 'Free practice'}
+function topBar(){return `<div class="ptop"><button class="xbtn" data-a="exit" aria-label="Close">✕</button><b>${sessTitle()}</b></div>`}
+
+/* ---------- getting started ---------- */
+function obBar(n){return `<div class="ptop"><button class="xbtn" data-a="obback" aria-label="Back">‹</button><div class="pbar"><i style="width:${n*20}%"></i></div></div>`}
+function vOnb(){const n=st.ob||0,o=st.obd||(st.obd={name:'',know:'some'});
+ const opt=(k,v,t,s)=>`<button class="opt" data-a="obset" data-k="${k}" data-v="${v}"><span>${t}<small>${s}</small></span></button>`;
+ if(n===0)return `<div class="scr"><div class="heroimg">${HERO}</div><h1 class="big">Spanish verbs, the easy way</h1><p class="muted" style="margin:0">No grammar words. Short goes. Real Spanish you’ll use every day.</p><div class="grow"></div><button class="bigbtn pri" data-a="obnext">Let’s go</button></div>`;
+ if(n===1)return `<div class="scr">${obBar(1)}<h2 class="big">What should we call you?</h2><input class="ans" id="obname" placeholder="Your first name" value="${esc(o.name)}" autocomplete="given-name"><div class="grow"></div><button class="bigbtn pri" data-a="obnext">Next</button><p class="note">Your name stays on this phone.</p></div>`;
+ const nm=esc(o.name||'there');
+ if(n===2)return `<div class="scr">${obBar(2)}<h2 class="big">How much Spanish do you know, ${nm}?</h2>${opt('know','new','Brand new','I’m starting from scratch')}${opt('know','some','A bit','I know hablo, tengo, quiero…')}${opt('know','lots','Quite a lot','I chat in Spanish but mix up verbs')}</div>`;
+ if(n===3)return `<div class="scr">${obBar(3)}<h2 class="big">How many days a week would you like to practise?</h2>${opt('weekly',3,'3 days','A gentle start')}${opt('weekly',5,'5 days','Most people pick this')}${opt('weekly',7,'Every day','I’m keen')}<p class="note">Missing a day is fine. Your streak counts weeks, not days.</p></div>`;
+ if(n===4)return `<div class="scr">${obBar(4)}<h2 class="big">How long is a go?</h2>${opt('size',10,'Quick','10 questions, about 3 minutes')}${opt('size',20,'Normal','20 questions, about 6 minutes')}${opt('size',30,'Long','30 questions, about 10 minutes')}<p class="note">You can always do more.</p></div>`;
+ const cl=curLv();
+ return `<div class="scr">${obBar(5)}<div style="text-align:center;padding:16px 0"><div class="okcircle">${PIC.tick}</div><h2 class="big">You’re all set, ${nm}!</h2><p class="muted">${wkTarget()} days a week · ${rsz()} questions a go</p></div><div class="ncard"><b>First up: Level ${lvNum(cl.k)} · ${lvName(cl.k)}</b><p class="muted" style="margin:4px 0 0">${o.know==='lots'?'Already know it? You can skip ahead by taking a level’s check.':'A quick look at how it works, then your first questions.'}</p></div><div class="grow"></div><button class="bigbtn pri" data-a="obdone">Start</button></div>`}
+
+/* ---------- welcome back ---------- */
+function vHome(){const c=weekCount(Date.now()),T=wkTarget(),{cur}=streakInfo(),cl=curLv(),I=cl.soon?null:lvInfo(cl.k),wp=weakPool();
+ let pri='';
+ if(testDue())pri=`<button class="fix sunny" data-a="starttest">${PIC.star.replace('#fff','#e0a800')}<span><b>Let’s start with your weekly check-up</b><br><span class="muted">${weekWeakKeys().length} question${weekWeakKeys().length>1?'s':''} on this week’s slip-ups · optional</span></span></button>`;
+ else if(wp.length)pri=`<button class="fix" data-a="fixups">${PIC.bandage}<span><b>Let’s start with your ${wp.length} weak spot${wp.length>1?'s':''}</b><br><span class="muted">About ${Math.max(1,Math.round(wp.length/5))} minute${wp.length>7?'s':''}. Then carry on with your level.</span></span></button>`;
+ return `<div class="scr"><div class="heroimg short">${HERO}</div>
+ <div><h1 class="big">¡Hola${firstName()?', '+firstName():''}!</h1><p class="muted" style="margin:2px 0 0">${c>=T?'Week done ✓':`${c} of ${T} days this week`}${cur?` · ${cur} week${cur>1?'s':''} in a row`:''}</p></div><div class="dots">${dots()}</div>
+ ${pri}
+ ${I?`<button class="bigbtn pri cont" data-a="openlv" data-v="${cl.k}"><span class="cic">${PIC[cl.ic].replace(/#fff/g,'#1c6dd0')}</span><span>Continue my path<br><small>Level ${lvNum(cl.k)} · ${lvName(cl.k)} · ${I.pct}% done</small></span></button>`:`<button class="bigbtn pri" data-a="free">Practise my tenses</button>`}
+ <div class="two"><button class="bigbtn sec" data-a="tab" data-v="cards">Flashcards</button><button class="bigbtn sec" data-a="tab" data-v="path">Main menu</button></div></div>`}
+
+/* ---------- path ---------- */
+function vPath(){const ci=lvIndex(),wp=weakPool(),t=st.toast;st.toast='';
+ return `<div class="scr"><div class="htop"><h2 class="big" style="flex:1">Your path</h2><div class="dots small">${dots()}</div></div>
+ ${t?`<div class="toast">${t}</div>`:''}
+ ${wp.length?`<button class="fix" data-a="fixups">${PIC.bandage}<span style="flex:1"><b>Weak spots</b><br><span class="muted">${wp.length} to fix · a couple of minutes</span></span><span class="badge">${wp.length}</span></button>`:''}
+ <div class="path">${LEVELS.map((l,i)=>{const I=l.soon?null:lvInfo(l.k),st_=l.soon?'lock':I.done?'done':i===ci?'cur':'lock';const off=[0,58,0,-58][i%4];
+  const sub=l.soon?'Coming soon':st_==='done'?'Done · tap to practise':st_==='cur'?(lvState().seen[l.k]?stageText(I):'Start here'):esc(TL[l.k].ex[0]);
+  return `<button class="node ${st_}" style="--x:${off}px;transform:translateX(var(--x))" data-a="${l.soon?'soon':st_==='done'?'lvround':st_==='cur'?'openlv':'locked'}" data-v="${l.k}" aria-label="Level ${i+1}: ${lvName(l.k)}"><span class="ring">${st_==='lock'?'':ring(I.pct,st_==='done'?'var(--olive)':'var(--sunny)')}<span class="ic">${st_==='done'?PIC.tick:st_==='lock'?PIC.lock:PIC[l.ic]}</span></span><b>${i+1} · ${lvName(l.k)}</b><small>${sub}</small></button>`}).join('')}</div>
+ ${unlocked().length>1||lvInfo('now').done?'<button class="bigbtn sec" data-a="free">Practise my unlocked tenses</button>':''}
+ <button class="link" style="align-self:center" data-a="lesinfo" data-v="${curLv().soon?'now':curLv().k}">How does level ${lvNum(curLv().soon?'now':curLv().k)} work?</button>
+ <details class="how"><summary>How Spanish verbs work (2-minute read)</summary>
+  <p>Every Spanish verb ends in <span class="es">-ar</span>, <span class="es">-er</span> or <span class="es">-ir</span>, like <span class="es">hablar</span> (to speak). To use it, chop off the ending and stick on a new one. The new ending tells you who is doing it, and when.</p>
+  <div class="sum"><span class="piece">habl</span>+<span class="piece end">o</span>=<span class="es">hablo</span><span class="means">I speak</span></div>
+  <div class="sum"><span class="piece">habl</span>+<span class="piece end">é</span>=<span class="es">hablé</span><span class="means">I spoke</span></div>
+  <p style="margin:10px 0 0">Because the ending already says who, you can usually leave out “I”, “we” and so on. Most verbs follow the pattern; the few that don’t are shown in yellow.</p>
+ </details></div>`}
+
+/* ---------- level lessons ---------- */
+const LES={
+now:{t:'What’s happening now, or what you usually do',ex:[['Hablo un poco de español.','I speak a bit of Spanish.'],['Vivo en Fuengirola.','I live in Fuengirola.'],['¿Trabajas hoy?','Are you working today?'],['Comemos tarde en España.','We eat late in Spain.']],p:[['habl','o','hablo','I speak'],['com','o','como','I eat'],['viv','o','vivo','I live']],pn:'The ending changes for each person: hablo, hablas, habla, hablamos, habláis, hablan.'},
+going:{t:'What you’re going to do',ex:[['Voy a nadar.','I’m going to swim.'],['Mañana vamos a comer fuera.','Tomorrow we’re going to eat out.'],['¿Vas a venir?','Are you going to come?'],['Va a llover.','It’s going to rain.']],p:[['voy a','hablar','voy a hablar','I’m going to speak'],['vas a','comer','vas a comer','you’re going to eat']],pn:'Just voy, vas, va, vamos, vais, van, then a, then the verb as it is. The verb never changes.'},
+did:{t:'Something that happened and is finished',ex:[['Ayer comí paella.','Yesterday I ate paella.'],['El sábado hablé con Ana.','On Saturday I spoke with Ana.'],['¿Viviste en Granada?','Did you live in Granada?'],['Llegamos tarde.','We arrived late.']],p:[['habl','é','hablé','I spoke'],['com','í','comí','I ate'],['viv','í','viví','I lived']],pn:'Look out for the accent on the end: hablé is “I spoke”, habló is “he spoke”.'},
+doing:{t:'What’s happening right this minute',ex:[['Estoy cocinando.','I’m cooking.'],['¿Qué estás haciendo?','What are you doing?'],['Está lloviendo.','It’s raining.'],['Estamos comiendo.','We’re eating.']],p:[['estoy','habl+ando','estoy hablando','I’m speaking'],['estoy','com+iendo','estoy comiendo','I’m eating']],pn:'Estoy, estás, está, estamos, estáis, están, then the verb with -ando (-ar verbs) or -iendo (-er and -ir verbs).'},
+have:{t:'What you’ve done (in Spain, anything from today or this week)',ex:[['Hoy he trabajado mucho.','Today I’ve worked a lot.'],['¿Has comido?','Have you eaten?'],['Hemos terminado.','We’ve finished.'],['Esta semana he ido al gimnasio.','This week I’ve been to the gym.']],p:[['he','habl+ado','he hablado','I’ve spoken'],['he','com+ido','he comido','I’ve eaten']],pn:'He, has, ha, hemos, habéis, han, then -ado (-ar verbs) or -ido (-er and -ir verbs).'},
+was:{t:'How things used to be, or what you did again and again',ex:[['Vivía en Manchester.','I used to live in Manchester.'],['Siempre comíamos tarde.','We always used to eat late.'],['Llovía mucho.','It was raining a lot.'],['Cuando era pequeño, jugaba al fútbol.','When I was little, I used to play football.']],p:[['habl','aba','hablaba','I used to speak'],['com','ía','comía','I used to eat'],['ten','ía','tenía','I used to have']],pn:'-ar verbs take -aba. -er and -ir verbs take -ía.'},
+will:{t:'What will happen',ex:[['Te llamaré luego.','I’ll call you later.'],['Mañana lloverá.','It will rain tomorrow.'],['¿Vendrás?','Will you come?'],['Viajaremos en verano.','We’ll travel in the summer.']],p:[['hablar','é','hablaré','I will speak'],['comer','é','comeré','I will eat']],pn:'Keep the whole verb and add -é, -ás, -á, -emos, -éis, -án.'},
+would:{t:'What you would do, and being polite',ex:[['Me gustaría un café.','I’d like a coffee.'],['¿Podrías ayudarme?','Could you help me?'],['Yo no haría eso.','I wouldn’t do that.'],['Viviríamos en la playa.','We would live by the beach.']],p:[['hablar','ía','hablaría','I would speak'],['comer','ía','comería','I would eat']],pn:'Keep the whole verb and add -ía, -ías, -ía, -íamos, -íais, -ían.'}};
+function vLesson(){const L=st.lesson||{k:'now',slide:0},k=L.k,d=LES[k],{bv}=lvVerbs(k),n=L.slide;
+ const ex=(a,b)=>`<button class="exrow" data-a="say" data-v="${esc(a)}"><span class="es">${esc(a)}</span> <span class="spk" aria-hidden="true">🔊</span><br><span class="muted">${esc(b)}</span></button>`;
+ const sl=[
+  `<span class="chip">Level ${lvNum(k)} · ${lvName(k)}</span><h2 class="big">${esc(d.t)}</h2>${ex(...d.ex[0])}`,
+  `<h2 class="big">The pattern</h2>${d.p.map(([a,b,c,m])=>`<div class="sum"><span class="piece">${a}</span>+<span class="piece end">${b}</span>=<span class="es">${c}</span><span class="means">${m}</span></div>`).join('')}<p style="margin:6px 0 0">${esc(d.pn)}</p>`,
+  bv.length?`<h2 class="big">${bv.length<=4?`Good news: only ${bv.length} break the rules`:'The rule-breakers'}</h2>${bv.map(i=>{const v=V_(i);return `<div class="oddrow"><span class="es">${i}</span> → <b>${esc(forms(v,k,false)[0])}</b> <span class="muted">(${esc(eng(v,k,0))})</span></div>`}).join('')}<p class="muted" style="margin:4px 0 0">${bv.length<=4?'Everything else follows the pattern.':'These common verbs have odd bits. The app shows them in yellow.'}</p>`:`<h2 class="big">Good news: no rule-breakers</h2><p>Every verb works the same way in this one. That makes it a quick win.</p>`,
+  `<h2 class="big">You’ll hear it like this</h2>${d.ex.slice(1).map(x=>ex(...x)).join('')}`];
+ return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="exit" aria-label="Close">✕</button><div class="pbar"><i style="width:${(n+1)*25}%"></i></div></div><div class="slide">${sl[n]}</div><div class="sdots">${sl.map((_,i)=>`<i class="${i===n?'on':''}"></i>`).join('')}</div>
+ ${n<3?'<button class="bigbtn pri" data-a="lesnext">Next</button>':`<button class="bigbtn pri" data-a="lesstart">${lvState().done[k]?'Practise this level':'Start the level'}</button>${lvState().done[k]?'':'<button class="link" style="align-self:center" data-a="lestest">I know this already: take the level check</button>'}`}</div>`}
+
+/* ---------- free practice picker ---------- */
+function vPicker(){const u=unlocked(),sel=st.set.pick||[];
+ return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="exit" aria-label="Close">✕</button><b>Free practice</b></div><h2 class="big">What would you like to practise?</h2>
+ <button class="bigbtn pri" data-a="pkall">Mix them all</button><p class="muted" style="margin:0">Or pick one or more:</p>
+ <div class="pk">${u.map(k=>{const l=LEVELS.find(x=>x.k===k),on=sel.includes(k);return `<button class="pkt${on?' on':''}" data-a="pk" data-v="${k}" aria-pressed="${on}"><span class="ic">${PIC[l.ic]}</span><b>${lvName(k)}</b>${on?'<span class="pkon">✓</span>':''}</button>`}).join('')}</div>
+ <button class="bigbtn sec" data-a="pkgo" ${sel.length?'':'disabled'}>${sel.length?`Start with ${sel.length} tense${sel.length>1?'s':''}`:'Pick a tense above'}</button><p class="note">Once you start, “Choose what to practise” lets you pick verbs too.</p></div>`}
+function startFree(times){newRound(null,{free:true,times});st.set.times=times.slice();st.q=pick(null);save();go('practise')}
+
+/* ---------- flashcards ---------- */
+function newCard(){const u=unlocked(),ks=[];for(const k of u){const {pv,bv}=lvVerbs(k);for(const v of pv.concat(bv))for(const p of persons())ks.push(v+'|'+k+'|'+p)}
+ const k=ks[Math.floor(Math.random()*ks.length)];st.cd={k,flip:false};return st.cd}
+function vCards(){const cd=st.cd||newCard(),[vi,t,p]=cd.k.split('|'),v=V_(vi),n=(st.cardsDay||{})[dayKey(Date.now())]||0;
+ return `<div class="scr"><div class="htop"><h2 class="big" style="flex:1">Flashcards</h2><span class="chip">${n} today</span></div><p class="muted" style="margin:0">Quick practice for the bus or a queue. Say it in your head, flip it, and be honest.</p>
+ <div class="flip"><button class="fc${cd.flip?' f':''}" data-a="flip" aria-label="Flip the card"><span class="fr"><span class="fsm">${esc(TL[t].label)} · say it in Spanish</span><span class="fq">${esc(eng(v,t,+p))}</span><span class="fsm">Tap to flip</span></span><span class="bk"><span class="fq">${esc(forms(v,t,false)[+p])}</span><span class="fsm">Did you get it?</span></span></button></div>
+ ${cd.flip?`<div class="two"><button class="bigbtn nope" data-a="card" data-v="0">Not yet</button><button class="bigbtn yep" data-a="card" data-v="1">Got it</button></div>`:''}
+ ${n>=20?`<div class="gban">That’s ${n} cards today ✓ It counts towards your week.</div>`:`<p class="note">${20-n} more today and it counts towards your week. To move up a level, type your answers in your path.</p>`}</div>`}
+function cardAnswer(ok){const k=dayKey(Date.now());st.cardsDay=st.cardsDay||{};st.cardsDay[k]=(st.cardsDay[k]||0)+1;an('cards');if(ok)an('cardsok');
+ if(st.cardsDay[k]===20&&!(st.rounds[k]>=1))st.rounds[k]=1;newCard();save();render()}
+
+/* ---------- simple analytics, kept on this phone ---------- */
+function an(key){st.an=st.an||{};st.an[key]=(st.an[key]||0)+1}
+
+function boldPlural(root){
+ const w=document.createTreeWalker(root||app,NodeFilter.SHOW_TEXT,{acceptNode:n=>/plural/.test(n.nodeValue)&&!(n.parentNode&&n.parentNode.closest&&n.parentNode.closest('b.pl,input,textarea,script,style'))?1:3}),ns=[];
+ while(w.nextNode())ns.push(w.currentNode);
+ for(const n of ns){const parts=n.nodeValue.split(/(plural)/i);if(parts.length<2)continue;const f=document.createDocumentFragment();parts.forEach((x,i)=>{if(i%2){const b=document.createElement('b');b.className='pl';b.textContent=x;f.appendChild(b)}else if(x)f.appendChild(document.createTextNode(x))});n.parentNode.replaceChild(f,n)}
+}
+function render(){
+ document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===st.tab||(st.tab==='verb'&&b.dataset.tab==='verbs')));
+ document.body.classList.toggle('prac',st.tab==='practise');
+ const NAV=['path','cards','verbs','verb','progress'].includes(st.tab);document.getElementById('nav').hidden=!NAV;document.body.classList.toggle('hasnav',NAV);
+ const VW={progress:vProgress,verbs:vList,verb:vVerb,practise:vPractise,path:vPath,cards:vCards,home:vHome,ob:vOnb,lesson:vLesson,picker:vPicker};
+ app.innerHTML=(VW[st.tab]||vPath)();
+ boldPlural(app);
+}
+
+/* ---------- events ---------- */
+document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;go(b.dataset.tab)});
+function go(tab){st.tab=tab;an('v_'+tab);if(tab==='practise')st.lastAct=Date.now();render();window.scrollTo(0,0);if(tab==='practise')focusAns()}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,val=b.dataset.v;
+ if(a==='tab')go(val);
+ else if(a==='verb'){st.verb=val;st.tab='verb';render();window.scrollTo(0,0)}
+ else if(a==='time'){st.time=val;render()}
+ else if(a==='say')say(val);
+ else if(a==='drill'){newRound();st.q=pick(st.verb);st.res=null;st.typed='';go('practise')}
+ else if(a==='unonly'){newRound();st.q=pick(null);st.res=null;st.typed='';render()}
+ else if(a==='check')check();
+ else if(a==='skip'){st.typed='';st.last=null;const q=st.q,v=VERBS.find(x=>x.i===q.v),ans=forms(v,q.t,false)[q.p];const tp=memoryTip(v,q.t,q.p,{c:'skip'},false);st.res={r:'no',ans,ex:exEs(v,q.t,q.p),en:exEn(v,q.t,q.p),why:[endTip(v,q.t,q.p)].concat(tp?['<b>How to remember:</b> '+tp]:[]),head:'How it’s made'};st.wrong++;st.miss[q.k]=(st.miss[q.k]||0)+1;record(q,false,'',{c:'skip'});save();render();say(ans);const n=document.getElementById('next');if(n)n.focus()}
+ else if(a==='next')next();
+ else if(a==='see'){st.verb=st.q.v;st.time=st.q.t;st.tab='verb';render();window.scrollTo(0,0)}
+ else if(a==='acc'){const i=document.getElementById('ans');const s=i.selectionStart??i.value.length,en=i.selectionEnd??s;i.value=i.value.slice(0,s)+val+i.value.slice(en);st.typed=i.value;i.focus();i.setSelectionRange(s+1,s+1)}
+ else if(a==='stime'){const t=st.set.times;const ix=t.indexOf(val);if(ix>-1){if(t.length>1)t.splice(ix,1)}else t.push(val);st.openSet=true;newRound();st.q=pick(null);st.res=null;st.typed='';save();render()}
+ else if(a==='sgroup'){st.set.group=val;st.openSet=true;newRound();st.q=pick(null);st.res=null;st.typed='';save();render()}
+ else if(a==='svos'){st.set.vos=!st.set.vos;st.openSet=true;newRound();st.q=pick(null);st.res=null;st.typed='';save();render()}
+ else if(a==='rm'){st.set.mine=st.set.mine.filter(x=>x!==val);mineChanged()}
+ else if(a==='add'){if(!st.set.mine.includes(val))st.set.mine.push(val);st.addFilter='';mineChanged();const i=document.getElementById('addsearch');if(i)i.focus({preventScroll:true})}
+ else if(a==='addopen'){st.adding=!st.adding;st.addFilter='';st.openSet=true;render();const i=document.getElementById('addsearch');if(i)i.focus({preventScroll:true})}
+ else if(a==='clearmine'){st.set.mine=[];mineChanged()}
+ else if(a==='mineToggle'){const m=st.set.mine;if(m.includes(val))st.set.mine=m.filter(x=>x!==val);else m.push(val);save();render()}
+ else if(a==='ssize'){st.set.size=+val;st.openSet=true;newRound();st.q=pick(null);save();render()}
+ else if(a==='sweekly'){st.set.weekly=+val;st.openSet=true;save();render()}
+ else if(a==='sstyle'){st.set.style=val;st.openSet=true;newRound();st.q=pick(null);save();render()}
+ else if(a==='starter'){st.set.mine=['ser','estar','tener','ir','hacer','poder','querer','hablar','comer','vivir'];st.set.group='mine';st.set.times=['now'];newRound();st.q=pick(null);save();go('practise')}
+ else if(a==='weakgo'){const pool={},S0=st.sess;for(const x of S0.items)if(!x.ok)pool[x.k]=0;st.sess={mode:'weak',pool,items:[],cleared:[],only:S0.only||null,fromRound:!S0.test,lv:S0.lv||S0.lvcheck||null,times:S0.times||null,free:S0.free||false};st.q=null;st.q=pick(null);save();render();window.scrollTo(0,0);focusAns()}
+ else if(a==='newround'){const S0=st.sess,o=S0.only||null;newRound(o,{lv:S0.lv||S0.lvcheck||null,times:S0.times||null,free:S0.free||false});st.q=pick(o);save();render();window.scrollTo(0,0);focusAns()}
+ else if(a==='starttest'){const ks=weekWeakKeys();if(ks.length){st.sess={mode:'test',queue:ks,items:[]};st.q=null;st.res=null;st.last=null;st.typed='';st.q=pick(null);save();go('practise')}}
+ else if(a==='wk'){st.wk=+val;render()}
+ else if(a==='weakfrom'){const pool={};for(const c of weakCombos()){const [vi,t]=c.c.split('|');let ks=persons().map(p=>vi+'|'+t+'|'+p).filter(k=>st.lok[k]===0);if(!ks.length)ks=persons().map(p=>vi+'|'+t+'|'+p);ks.forEach(k=>pool[k]=0)}if(Object.keys(pool).length){st.sess={mode:'weak',pool,items:[],cleared:[]};st.q=null;st.res=null;st.last=null;st.q=pick(null);save();go('practise')}}
+ else if(a==='pick')pickAns(+val);
+ else if(a==='exit'){st.q=null;st.res=null;go('path')}
+ else if(a==='openlv')openLv(val);
+ else if(a==='lvround')startLvRound(val);
+ else if(a==='lvcheck')startLvCheck(val);
+ else if(a==='locked'){const c=curLv();st.toast=`Finish level ${lvNum(c.k)} · ${lvName(c.k)} first. Already know it? <button class="link" data-a="lvcheck" data-v="${c.k}">Take its level check</button> to skip ahead.`;render()}
+ else if(a==='soon'){st.toast='This level is coming soon.';render()}
+ else if(a==='lesinfo'){st.lesson={k:val,slide:0};go('lesson')}
+ else if(a==='lesnext'){st.lesson.slide++;render();window.scrollTo(0,0)}
+ else if(a==='lesstart'){lvState().seen[st.lesson.k]=1;startLvRound(st.lesson.k)}
+ else if(a==='lestest'){lvState().seen[st.lesson.k]=1;startLvCheck(st.lesson.k)}
+ else if(a==='free')go('picker');
+ else if(a==='pk'){const p=st.set.pick=st.set.pick||[];const i=p.indexOf(val);if(i>-1)p.splice(i,1);else p.push(val);save();render()}
+ else if(a==='pkall')startFree(unlocked());
+ else if(a==='pkgo'){const p=(st.set.pick||[]).filter(k=>unlocked().includes(k));if(p.length)startFree(p)}
+ else if(a==='fixups'){const pool={};weakPool().forEach(k=>pool[k]=0);st.sess={mode:'weak',pool,items:[],cleared:[],fromRound:false};st.q=null;st.res=null;st.last=null;st.q=pick(null);save();go('practise')}
+ else if(a==='flip'){st.cd.flip=!st.cd.flip;render()}
+ else if(a==='card')cardAnswer(val==='1');
+ else if(a==='obnext'){if(st.ob===1){const i=document.getElementById('obname');st.obd.name=(i?i.value:'').trim().slice(0,30)}st.ob=(st.ob||0)+1;render();window.scrollTo(0,0)}
+ else if(a==='obback'){st.ob=Math.max(0,(st.ob||0)-1);render()}
+ else if(a==='obset'){const k=b.dataset.k;if(k==='know')st.obd.know=val;else st.set[k]=+val;st.ob++;render();window.scrollTo(0,0)}
+ else if(a==='obdone'){st.set.prof={name:st.obd.name,know:st.obd.know,at:Date.now()};save();openLv(curLv().k)}
+ else if(a==='reset'){st.right=0;st.wrong=0;st.miss={};save();render()}
+});
+function mineChanged(){st.openSet=true;newRound();st.q=pick(null);save();render()}
+app.addEventListener('mousedown',e=>{if(e.target.closest('[data-a="check"],[data-a="acc"]'))e.preventDefault()});
+app.addEventListener('input',e=>{
+ if(e.target.id==='search'){st.filter=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById('search');s.focus();s.setSelectionRange(pos,pos)}
+ if(e.target.id==='ans')st.typed=e.target.value;
+ if(e.target.id==='addsearch'){st.addFilter=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById('addsearch');s.focus();s.setSelectionRange(pos,pos)}
+});
+app.addEventListener('toggle',e=>{if(e.target.matches('details.set'))st.openSet=e.target.open},true);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target&&e.target.id==='obname'){e.preventDefault();document.querySelector('[data-a="obnext"]').click();return}
+ if(e.key!=='Enter'||st.tab!=='practise')return;
+ if(e.target.id==='addsearch'){e.preventDefault();const b=document.querySelector('.addlist button');if(b)b.click();return}
+ if(!st.q)return;
+ if(e.target.closest&&e.target.closest('button'))return;
+ e.preventDefault();if(st.res)next();else check();
+});
+try{const k=dayKey(Date.now());if(k==='2026-12-18'&&!st.set.fix1218){st.rounds[k]=Math.max(st.rounds[k]||0,1);st.set.fix1218=1;save()}}catch(e){}
+try{for(const v of VERBS)for(const T of TIMES){const c=v.i+'|'+T.k;if(!st.mastered[c]&&tickAge(v.i,T.k)!==null)st.mastered[c]=Date.now()}save()}catch(e){}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.tab==='practise')st.lastAct=Date.now();else if(document.visibilityState==='hidden'){if(st.tab==='practise'&&st.lastAct){addTime();save()}st.lastAct=0}});
+st.tab=st.set.prof?'home':'ob';st.ob=0;st.obd={name:'',know:'some'};
+if('speechSynthesis' in window){try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}}
+render();
+</script>
+</body>
+</html>
