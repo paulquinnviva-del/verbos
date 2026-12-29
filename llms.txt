@@ -1,0 +1,13 @@
+# Verbiesta
+
+> A web app for learning Spanish verbs without grammar words. Short lessons, real sentences, conversations and audio. Spanish from Spain. Currently free, no sign-up needed. Works in any browser and can be added to a phone’s home screen.
+
+## App
+- [Open Verbiesta](https://verbiesta.com/app.html)
+
+## Guides
+- [How Spanish verbs work](https://verbiesta.com/spanish-verb-endings.html)
+- [Ser or estar?](https://verbiesta.com/ser-or-estar.html)
+- [Talking about the past in Spanish](https://verbiesta.com/talking-about-the-past-in-spanish.html)
+- [How to say “I like” in Spanish](https://verbiesta.com/me-gusta.html)
+- [50 Spanish verbs to learn first](https://verbiesta.com/50-spanish-verbs-to-learn-first.html)
