@@ -2154,7 +2154,7 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30f';
+const APPVER='2026-12-30g';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
  if(q.has('from')&&(localStorage.getItem('verbiesta-acct')||!/verbiesta\.com$/.test(location.hostname))){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
@@ -2191,7 +2191,7 @@ function acKeep(x){AC=x;try{x?localStorage.setItem(AK,JSON.stringify(x)):localSt
 async function acReq(path,o){o=o||{};const h={apikey:SB_KEY,'Content-Type':'application/json'};if(o.auth)h.Authorization='Bearer '+await acToken();if(o.prefer)h.Prefer=o.prefer;
  const r=await fetch(SB_URL+path,{method:o.m||'POST',headers:h,body:o.b===undefined?undefined:JSON.stringify(o.b),keepalive:!!o.last&&JSON.stringify(o.b||'').length<60000}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const e=new Error((j&&(j.error_code||j.code||j.msg||j.message))||'http '+r.status);e.status=r.status;throw e}return j}
-function acSet(j){acKeep({t:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,e:(j.user&&j.user.email)||(AC&&AC.e)||'',id:(j.user&&j.user.id)||(AC&&AC.id)||'',from:(AC&&AC.from)||undefined,at:(AC&&AC.at)||0,u:(AC&&AC.u)||'',d:(AC&&AC.d)||0,news:AC?AC.news:undefined,rem:AC?AC.rem:undefined,remD:AC?AC.remD:undefined})}
+function acSet(j){acKeep({t:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,e:(j.user&&j.user.email)||(AC&&AC.e)||'',id:(j.user&&j.user.id)||(AC&&AC.id)||'',from:(AC&&AC.from)||undefined,at:(AC&&AC.at)||0,u:(AC&&AC.u)||'',d:(AC&&AC.d)||0,news:AC?AC.news:undefined,rem:AC?AC.rem:undefined,remD:AC?AC.remD:undefined,remSeen:AC?AC.remSeen:undefined})}
 let acRef=null;async function acToken(){if(AC.x-Date.now()>60000)return AC.t;
  if(!acRef)acRef=acReq('/auth/v1/token?grant_type=refresh_token',{b:{refresh_token:AC.r}}).then(acSet).catch(e=>{if(e.status===400||e.status===401||e.status===403){acKeep(null);st.ac={msg:'You’ve been signed out. Sign in again to keep saving.'}}throw e}).finally(()=>{acRef=null});
  await acRef;return AC.t}
@@ -2219,12 +2219,13 @@ async function acSync(last){if(!acIn()||acBusy||!acOn())return false;acBusy=true
 const remVal=()=>acOn()?(acIn()?AC.rem:undefined):st.set.rem;
 function setRem(on){if(acOn()){if(!acIn())return;AC.rem=on;AC.remD=1;acKeep(AC);remSync()}else{st.set.rem=on;save()}}
 async function remSync(){if(!acOn()||!acIn())return;try{if(AC.remD){const v=!!AC.rem;await acReq('/rest/v1/rpc/set_reminder',{auth:1,b:{p_on:v}});if(AC&&!!AC.rem===v){AC.remD=0;acKeep(AC)}}
-  else{const r=await acReq('/rest/v1/reminders?select=wants',{m:'GET',auth:1});if(AC&&!AC.remD){const v=r&&r[0]?r[0].wants:null;if(v!==AC.rem){AC.rem=v;acKeep(AC);if(st.tab==='settings'||st.tab==='home')render()}}}}catch(e){}}
+  else{const r=await acReq('/rest/v1/reminders?select=wants',{m:'GET',auth:1});if(AC&&!AC.remD){const v=r&&r[0]?r[0].wants:null;if(v!==AC.rem){AC.rem=v;acKeep(AC);if(st.tab==='settings'||st.tab==='home')render()}if(v===null&&!AC.remSeen&&st.tab==='home'&&st.set.prof)go('hack')}}}catch(e){}}
 const REMTXT='One quick trick by email each week to help you speak sooner, plus a reminder of your next step.';
 const HACK1='<div class="ncard"><b>Here’s one now</b><p style="margin:6px 0 10px">Most English words ending in “-tion” end in <b>-ción</b> in Spanish.</p>'+[['information','información'],['conversation','conversación'],['celebration','celebración']].map(([a,b])=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--line)"><span>${a}</span><b class="es">${b}</b></div>`).join('')+'</div>';
 const remBtns=w=>`<div class="two eq"><button class="bigbtn sec" data-a="remno" data-v="${w}">No thanks</button><button class="bigbtn sec" data-a="remyes" data-v="${w}">Yes, email me</button></div>`;
 const remAsk=()=>remVal()===null&&(!statsReady()||st.set.stats)?`<div class="ncard"><b>Would you like a Spanish hack every week?</b><p class="muted" style="margin:4px 0 10px">${REMTXT} For example, most words ending in “-tion” end in “-ción”: information, información. You can turn it off in Settings.</p>${remBtns('home')}</div>`:'';
 function remBox(){if(acOn()&&!acIn())return '';const on=remVal()===true;return `<div class="pg"><h3>Weekly Spanish hack</h3><p class="muted" style="margin:4px 0 0">${REMTXT}</p><div class="seg3"><button data-a="remyes" data-v="set" aria-pressed="${on}">On</button><button data-a="remno" data-v="set" aria-pressed="${!on}">Off</button></div></div>`}
+function vHack(){if(AC&&!AC.remSeen){AC.remSeen=1;acKeep(AC)}return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="hackx" aria-label="Close">✕</button><b>New</b></div><h2 class="big">Would you like a Spanish hack every week?</h2><p style="margin:0">${REMTXT}</p>${HACK1}<p class="muted" style="margin:0">You can turn it off in Settings whenever you like.</p><div class="grow"></div>${remBtns('hack')}</div>`}
 function acSoon(){if(!acIn()||acQuiet)return;if(!AC.d){AC.d=1;acKeep(AC)}clearTimeout(acT);acT=setTimeout(()=>acSync(),8000)}
 document.addEventListener('visibilitychange',()=>{if(!acIn())return;if(document.visibilityState==='hidden'){if(AC.d){clearTimeout(acT);acSync(true)}}else if(Date.now()-(AC.at||0)>600000)acSync()});
 const LK='verbiesta-last';
@@ -2762,7 +2763,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===st.tab||(st.tab==='verb'&&b.dataset.tab==='verbs')||(st.tab==='cards'&&b.dataset.tab==='hub')));
  document.body.classList.toggle('prac',st.tab==='practise');
  const NAV=['home','path','hub','cards','verbs','verb','progress'].includes(st.tab);document.getElementById('nav').hidden=!NAV;document.body.classList.toggle('hasnav',NAV);
- const VW={progress:vProgress,verbs:vList,verb:vVerb,practise:vPractise,path:vPath,cards:vCards,home:vHome,ob:vOnb,lesson:vLesson,picker:vPicker,privacy:vPrivacy,settings:vSettings,real:vReal,packs:vPacks,talk:vTalk,me:vMe,mini:vMini,hub:vHub,listen:vListen,speed:vSpeed,account:vAccount,pol:vPol};
+ const VW={progress:vProgress,verbs:vList,verb:vVerb,practise:vPractise,path:vPath,cards:vCards,home:vHome,ob:vOnb,lesson:vLesson,picker:vPicker,privacy:vPrivacy,settings:vSettings,real:vReal,packs:vPacks,talk:vTalk,me:vMe,mini:vMini,hub:vHub,listen:vListen,speed:vSpeed,account:vAccount,pol:vPol,hack:vHack};
  app.innerHTML=(VW[st.tab]||vPath)();
  boldPlural(app);if(st.tab==='account')acG();const tc=document.querySelector('.times button[aria-pressed=true]');if(tc)tc.parentNode.scrollLeft=tc.offsetLeft-tc.parentNode.offsetLeft-40;
 }
@@ -2870,6 +2871,7 @@ app.addEventListener('click',e=>{
  else if(a==='pick')pickAns(+val);
  else if(a==='pol')go('pol');
  else if(a==='polback')go('hub');
+ else if(a==='hackx')go('home');
  else if(a==='exit'&&st.tab==='mini'&&st.mn&&MINI[st.mn.id].pol)go('pol');
  else if(a==='exit'){if(st.tab==='practise'&&['round','test','weak'].includes(st.sess.mode)&&st.q)track('left_midway',{step:st.sess.step||st.sess.lvcheck||null,mode:st.sess.mode,answered:st.sess.items.length});st.q=null;st.res=null;go('path')}
  else if(a==='openlv')openLv(val);
@@ -2913,7 +2915,7 @@ app.addEventListener('click',e=>{
  else if(a==='obnext'&&!st.ob&&acMust()){st.ac={};go('account')}
  else if(a==='obnext'){if(st.ob===1){const i=document.getElementById('obname');st.obd.name=(i?i.value:'').trim().slice(0,30)}st.ob=(st.ob||0)+1;if(st.ob===2)st.ob=3;if(st.ob===5&&!statsReady())st.ob=6;render();window.scrollTo(0,0)}
  else if(a==='obback'){st.ob=obPrev();render()}
- else if(a==='remyes'||a==='remno'){setRem(a==='remyes');if(val==='ob')st.ob=4;render();if(val==='ob')window.scrollTo(0,0)}
+ else if(a==='remyes'||a==='remno'){setRem(a==='remyes');if(val==='hack'){go('home');return}if(val==='ob')st.ob=4;render();if(val==='ob')window.scrollTo(0,0)}
  else if(a==='obset'){const k=b.dataset.k;if(k==='know')st.obd.know=val;else st.set[k]=+val;st.ob=k==='weekly'?7:st.ob+1;render();window.scrollTo(0,0)}
  else if(a==='skipask'){st.skipAsk=1;render();const n=document.querySelector('[data-a=skipyes]');if(n)n.scrollIntoView({block:'nearest'})}
  else if(a==='skipno'){st.skipAsk=0;render()}
@@ -2924,7 +2926,7 @@ app.addEventListener('click',e=>{
 });
 function mineChanged(){st.openSet=true;newRound(null,{free:true});st.q=pick(null);save();render()}
 app.addEventListener('change',e=>{if(e.target.id==='rsfile'&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>readBackup(String(fr.result));fr.readAsText(e.target.files[0])}});
-for(const el of [app,document.getElementById('nav')])el.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if(!b)return;if(['qback','lesback','obback','exit','blive','setback','mback','miniback','privback','acback','polback'].includes(b.dataset.a)){lastKey=scrKey();return}pushScr()});
+for(const el of [app,document.getElementById('nav')])el.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if(!b)return;if(['qback','lesback','obback','exit','blive','setback','mback','miniback','privback','acback','polback','hackx'].includes(b.dataset.a)){lastKey=scrKey();return}pushScr()});
 app.addEventListener('mousedown',e=>{if(e.target.closest('[data-a="check"],[data-a="acc"]'))e.preventDefault()});
 app.addEventListener('input',e=>{
  if(e.target.id==='setname'){st.set.prof=Object.assign({},st.set.prof,{name:e.target.value.trim().slice(0,30)});save()}
