@@ -2154,7 +2154,7 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30j';
+const APPVER='2026-12-30k';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
  if(q.has('from')&&(localStorage.getItem('verbiesta-acct')||!/verbiesta\.com$/.test(location.hostname))){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
@@ -2178,7 +2178,7 @@ function vPrivacy(){const own=OWNER||'[your name]',c=CONTACT||'[contact email]';
  <div class="pg"><h3>Usage stats, if you say yes</h3><p>When you open the app, which lessons you do and how they go, which verb forms you get wrong, how many days a week you chose, and which website or link first brought you here. They’re linked to a random code, not to your name. We use them to improve Verbiesta, and you can turn them off in Settings.</p></div>
  <div class="pg"><h3>Who stores it</h3><p>Supabase stores accounts and PostHog stores usage stats, both on servers in Germany. Resend sends our emails, and Google handles sign-in if you choose it. The website is hosted by GitHub, which sees your internet address when you visit. Feedback goes through a Google form. These are US companies.</p></div>
  <div class="pg"><h3>How long, and how to delete it</h3><p>We keep your account until you delete it. You can do that in Settings, and it takes effect straight away. We keep usage stats for up to a year. If you ask us to delete them in Settings, we do it within 30 days.</p></div>
- <div class="pg"><h3>Your rights</h3><p>You can ask for a copy of what we hold about you, or ask us to correct or delete it, at <b>${esc(c)}</b>. You can also complain to your data protection authority. In Spain that’s the AEPD (aepd.es). If you’re under 16, please ask a parent before you sign up.</p><p class="muted">Verbiesta is run by ${esc(own)}.</p></div></div>`}
+ <div class="pg"><h3>Your rights</h3><p>You can ask for a copy of what we hold about you, or ask us to correct or delete it, at <b>${esc(c)}</b>. You can also complain to your data protection authority. In Spain that’s the AEPD (aepd.es). If you’re under 16, please ask a parent before you sign up.</p><p class="muted">Verbiesta is run by ${esc(own)}.</p><p style="margin:0"><a class="link" href="https://verbiesta.com/terms.html" target="_blank" rel="noopener">Terms</a> &nbsp; <a class="link" href="https://verbiesta.com/credits.html" target="_blank" rel="noopener">Credits</a></p></div></div>`}
 
 /* ---------- accounts: optional. An email and a code, no password. Progress is saved to the person's own row. ---------- */
 const SB_URL='https://chjtfcdreaculosfwhno.supabase.co',SB_KEY='sb_publishable_I0JAw4Bh9gF_JK7UvFcc7A_AYrVTL7l',AK='verbiesta-acct';
@@ -2267,7 +2267,7 @@ function vAccount(){const s=st.ac||(st.ac={}),top=`<div class="ptop">${acMust()&
   <input class="ans" id="acmail" type="email" autocomplete="email" autocapitalize="none" placeholder="Your email" value="${esc(s.mail||'')}" aria-label="Your email">
   <button class="bigbtn pri" data-a="acsend" ${s.wait?'disabled':''}>${s.wait?'One moment…':'Send me a code'}</button>
   <label style="display:flex;gap:12px;align-items:flex-start"><input type="checkbox" id="acnews" ${s.news?'checked':''} style="width:22px;height:22px;flex:none;margin-top:2px"><span>Email me now and then about new things in Verbiesta. <span class="muted">(optional)</span></span></label>
-  <p class="note">There’s no password: we email you a code. If you’re under 16, please ask a parent first. <button class="link" data-a="privacy">Privacy</button></p></div>`}
+  <p class="note">There’s no password: we email you a code. If you’re under 16, please ask a parent first. By signing up, you agree to our <a class="link" href="https://verbiesta.com/terms.html" target="_blank" rel="noopener">terms</a>. <button class="link" data-a="privacy">Privacy</button></p></div>`}
 
 
 function acBox(){return acOn()?`<section class="pg"><h3>Your account</h3><p class="muted" style="margin:6px 0 0">${acIn()?`Signed in as ${esc(AC.e)}. Your progress is saved.`:'Save your progress with your email. No password. Then you can continue from any phone or computer.'}</p><div class="btns" style="margin-top:12px"><button class="${acIn()?'ghost':'primary'}" data-a="acopen">${acIn()?'Manage':'Save my progress'}</button></div></section>`:''}
