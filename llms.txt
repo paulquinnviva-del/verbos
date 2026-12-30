@@ -1,6 +1,6 @@
 # Verbiesta
 
-> A web app for learning Spanish verbs without grammar words. Short lessons, real sentences, conversations and audio. Spanish from Spain. Currently free, no sign-up needed. Works in any browser and can be added to a phone’s home screen.
+> A web app for learning Spanish verbs without grammar words. Short lessons, real sentences, conversations and audio. Spanish from Spain. Free. People sign up with Google or an email address. Works in any browser and can be added to a phone’s home screen.
 
 ## App
 - [Open Verbiesta](https://verbiesta.com/app.html)

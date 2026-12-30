@@ -2150,7 +2150,7 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30b';
+const APPVER='2026-12-30c';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
  if(q.has('from')){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
@@ -2169,11 +2169,12 @@ function privBox(){if(!statsReady())return '';const on=statsOn();
  <div class="btns" style="margin-top:12px">${on?'<button class="ghost" data-a="stoff">Turn off</button><button class="ghost" data-a="stdel">Turn off and delete my stats</button>':'<button class="ghost" data-a="styes" data-v="prog">Turn on</button>'}<button class="link" data-a="privacy">What we collect</button></div></section>`}
 function vPrivacy(){const own=OWNER||'[your name]',c=CONTACT||'[contact email]';
  return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="privback" aria-label="Back">‹</button><b>Privacy</b></div>
- <div class="pg"><h3>The short version</h3><p>Your name, answers and progress are saved on this phone. They’re only sent to us if you choose to make an account. Anything you add in “Make it yours”, like your town, always stays on this phone. If you say yes to usage stats, we see how the app is used, but not who you are. You can change your mind whenever you like.</p></div>
- <div class="pg"><h3>If you make an account</h3><p>It’s up to you. We keep your email address, your first name, your answers, your progress and your settings, so you can continue from any device. We use your email to sign you in, and only send you news if you ask for it.</p><p>Accounts are stored by Supabase on servers in Germany, and the sign-in emails are sent by Resend. Both are US companies. We keep your account until you delete it. You can do that in Settings, and it takes effect straight away. If you’re under 16, please ask a parent first.</p></div>
- <div class="pg"><h3>If you say yes to usage stats, we collect</h3><ul><li>when you open the app</li><li>which website or link first brought you here, like Google or Reddit</li><li>how many days a week you chose</li><li>which lessons, steps, mixes and checks you start, leave, pass or don’t pass, and the score</li><li>which verb forms you get wrong and the kind of mistake, but not what you typed</li></ul><p>It’s linked to a random code made on your phone, so we can tell that the same phone came back. The code doesn’t say who you are, but the law still treats it as personal data, so we look after it that way.</p></div>
- <div class="pg"><h3>Where it goes</h3><p>The stats are stored by PostHog, a US company, on its servers in Germany. We only use them to improve Verbiesta, and we keep them for up to a year. If you send us feedback, that goes through a Google form, which doesn’t ask who you are. The website itself is hosted by GitHub, which sees your internet address when you visit, like any website host.</p></div>
- <div class="pg"><h3>Your choices</h3><p>We only collect stats with your permission. You can turn them off or ask us to delete them in Settings. We’ll delete them within 30 days. The app works the same either way. If you’re under 16, please choose “No thanks”.</p><p>You can also ask for a copy of your stats, or ask any question, at <b>${esc(c)}</b>. If you’re unhappy with how we handle your data, you can complain to your data protection authority. In Spain that’s the AEPD (aepd.es).</p><p class="muted">Verbiesta is run by ${esc(own)}.</p></div></div>`}
+ <div class="pg"><h3>What we keep</h3><p>Your email address, first name, answers, progress and settings. We need them to sign you in and save your place on any device. If you sign in with Google, we also get your full name and a link to your profile picture. We only email you news if you ask for it.</p></div>
+ <div class="pg"><h3>What stays on your device</h3><p>Anything you add in “Make it yours”, like your town.</p></div>
+ <div class="pg"><h3>Usage stats, if you say yes</h3><p>When you open the app, which lessons you do and how they go, which verb forms you get wrong, how many days a week you chose, and which website or link first brought you here. They’re linked to a random code, not to your name. We use them to improve Verbiesta, and you can turn them off in Settings.</p></div>
+ <div class="pg"><h3>Who stores it</h3><p>Supabase stores accounts and PostHog stores usage stats, both on servers in Germany. Resend sends the sign-in emails, and Google handles sign-in if you choose it. The website is hosted by GitHub, which sees your internet address when you visit. Feedback goes through a Google form. These are US companies.</p></div>
+ <div class="pg"><h3>How long, and how to delete it</h3><p>We keep your account until you delete it. You can do that in Settings, and it takes effect straight away. We keep usage stats for up to a year. If you ask us to delete them in Settings, we do it within 30 days.</p></div>
+ <div class="pg"><h3>Your rights</h3><p>You can ask for a copy of what we hold about you, or ask us to correct or delete it, at <b>${esc(c)}</b>. You can also complain to your data protection authority. In Spain that’s the AEPD (aepd.es). If you’re under 16, please ask a parent before you sign up.</p><p class="muted">Verbiesta is run by ${esc(own)}.</p></div></div>`}
 
 /* ---------- accounts: optional. An email and a code, no password. Progress is saved to the person's own row. ---------- */
 const SB_URL='https://chjtfcdreaculosfwhno.supabase.co',SB_KEY='sb_publishable_I0JAw4Bh9gF_JK7UvFcc7A_AYrVTL7l',AK='verbiesta-acct';
@@ -2181,7 +2182,7 @@ let AC=null,acT=0,acBusy=false;try{AC=JSON.parse(localStorage.getItem(AK)||'null
 /* only on the website: inside Claude there is no way to reach the server */
 const AC_LIVE=true; /* false: only for people who open app.html?accounts=try. true: everyone */
 try{if(/[?&]accounts=try/.test(location.search))localStorage.setItem('verbiesta-try','1')}catch(e){}
-const acTry=()=>{try{return localStorage.getItem('verbiesta-try')==='1'}catch(e){return false}},acOn=()=>/(^|\.)verbiesta\.com$/.test(location.hostname)&&(AC_LIVE||acTry());const acIn=()=>!!(AC&&AC.r);
+const acTry=()=>{try{return localStorage.getItem('verbiesta-try')==='1'}catch(e){return false}},acOn=()=>/(^|\.)verbiesta\.com$/.test(location.hostname)&&(AC_LIVE||acTry());const acIn=()=>!!(AC&&AC.r),acMust=()=>acOn()&&!acIn();
 function acKeep(x){AC=x;try{x?localStorage.setItem(AK,JSON.stringify(x)):localStorage.removeItem(AK)}catch(e){}}
 async function acReq(path,o){o=o||{};const h={apikey:SB_KEY,'Content-Type':'application/json'};if(o.auth)h.Authorization='Bearer '+await acToken();if(o.prefer)h.Prefer=o.prefer;
  const r=await fetch(SB_URL+path,{method:o.m||'POST',headers:h,body:o.b===undefined?undefined:JSON.stringify(o.b),keepalive:!!o.last&&JSON.stringify(o.b||'').length<60000}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
@@ -2210,10 +2211,25 @@ async function acSync(last){if(!acIn()||acBusy||!acOn())return false;acBusy=true
   if(!row||AC.d){AC.d=0;const b={user_id:AC.id,data:acData(),updated_at:new Date().toISOString()};if(AC.news!==undefined&&(!row||AC.news!==row.news)){b.news=!!AC.news;b.news_at=AC.news?b.updated_at:null}
    try{const w=await acReq('/rest/v1/progress?on_conflict=user_id&select=updated_at',{auth:1,last,prefer:'resolution=merge-duplicates,return=representation',b});AC.u=w&&w[0]?w[0].updated_at:''}catch(e){if(AC)AC.d=1;throw e}}
   AC.at=Date.now();ok=true}catch(e){}
- if(AC)acKeep(AC);acBusy=false;if(st.tab==='account'||st.tab==='home')render();return ok}
+ if(AC)acKeep(AC);acBusy=false;if(ok&&st.tab==='ob'&&st.set.prof)go('home');else if(st.tab==='account'||st.tab==='home')render();return ok}
 function acSoon(){if(!acIn()||acQuiet)return;if(!AC.d){AC.d=1;acKeep(AC)}clearTimeout(acT);acT=setTimeout(()=>acSync(),8000)}
 document.addEventListener('visibilitychange',()=>{if(!acIn())return;if(document.visibilityState==='hidden'){if(AC.d){clearTimeout(acT);acSync(true)}}else if(Date.now()-(AC.at||0)>600000)acSync()});
-async function acMeet(){AC.u='';AC.d=1;const ok=await acSync();st.ac=ok?{step:'ok'}:{step:'ok',msg:'You’re signed in, but we couldn’t reach your saved progress. We’ll try again shortly.'};go('account')}
+const LK='verbiesta-last';
+async function acMeet(){AC.u='';AC.d=1;let l='';try{l=localStorage.getItem(LK)||'';localStorage.removeItem(LK)}catch(e){}
+ /* someone else signed out here with everything saved: their progress must not land in this account */
+ if(l&&l!==AC.id){acKeep(AC);st.tab='';st.lastAct=0;try{localStorage.removeItem(KEY)}catch(e){}location.reload();return}
+ await acSync();st.ac=null;if(st.set.prof)go('home');else{st.ob=1;go('ob')}}
+/* Google: their own button, loaded only on this screen. Their sign-in refuses to run inside other apps' built-in browsers, so it's hidden there. */
+const GCID='685648583185-82c0otkj3id3hng3nkgojjele1lueiik.apps.googleusercontent.com',gOK=()=>/\.apps\.googleusercontent\.com$/.test(GCID)&&!/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|; wv\)/i.test(navigator.userAgent);
+let gP=null,gN='';
+function acG(){const el=document.getElementById('gbtn');if(!el||!gOK())return;
+ if(!gP)gP=(async()=>{await new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://accounts.google.com/gsi/client';x.async=true;x.onload=ok;x.onerror=no;document.head.appendChild(x)});
+  gN=newId()+newId();const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(gN)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  google.accounts.id.initialize({client_id:GCID,callback:acGoogle,nonce:h,auto_select:false,ux_mode:'popup'})})();
+ gP.then(()=>{const e=document.getElementById('gbtn');if(e)google.accounts.id.renderButton(e,{type:'standard',theme:'outline',size:'large',text:'continue_with',shape:'rectangular',logo_alignment:'center',locale:'en',width:Math.min(400,Math.max(200,e.clientWidth||320))})}).catch(()=>{gP=null;const e=document.getElementById('gwrap');if(e)e.hidden=true})}
+async function acGoogle(r){st.ac=st.ac||{};st.ac.wait=1;st.ac.msg='';render();
+ try{const j=await acReq('/auth/v1/token?grant_type=id_token',{b:{provider:'google',id_token:r.credential,nonce:gN}});const m=(j.user&&j.user.user_metadata)||{},n=String(m.given_name||m.full_name||m.name||'').trim().split(/\s+/)[0].slice(0,30);acSet(j);if(st.ac.news){AC.news=true;acKeep(AC)}if(n&&!st.set.prof)st.obd=Object.assign({name:'',know:'new'},st.obd,{name:n});track('account_signed_in',{how:'google'});await acMeet()}
+ catch(x){st.ac=st.ac||{};st.ac.wait=0;st.ac.msg='Google sign-in didn’t work. Try again, or use your email instead.';render()}}
 async function acSend(){const i=document.getElementById('acmail'),e=(i?i.value:st.ac.mail||'').trim().toLowerCase(),n=document.getElementById('acnews');if(n)st.ac.news=n.checked;
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(e)){st.ac.mail=e;st.ac.msg='Check your email address. Something doesn’t look right.';render();return}
  st.ac=Object.assign(st.ac||{},{mail:e,msg:'',wait:1});render();
@@ -2221,23 +2237,27 @@ async function acSend(){const i=document.getElementById('acmail'),e=(i?i.value:s
  st.ac.wait=0;render();const c=document.getElementById('accode');if(c)c.focus()}
 async function acCheck(){const c=(document.getElementById('accode')||{}).value||'',k=c.replace(/\D/g,'');if(k.length<6){st.ac.msg='Type the whole code from the email.';render();return}
  st.ac.wait=1;st.ac.msg='';render();
- try{const j=await acReq('/auth/v1/verify',{b:{type:'email',email:st.ac.mail,token:k}});acSet(j);if(st.ac.news){AC.news=true;acKeep(AC)}track('account_signed_in');await acMeet()}
+ try{const j=await acReq('/auth/v1/verify',{b:{type:'email',email:st.ac.mail,token:k}});acSet(j);if(st.ac.news){AC.news=true;acKeep(AC)}track('account_signed_in',{how:'email'});await acMeet()}
  catch(x){st.ac.wait=0;st.ac.msg=x.status===429?'That’s a lot of tries. Wait a minute, then try again.':x.status?'That code isn’t right, or it’s too old. Check it, or ask for a new one.':'We couldn’t connect. Check your internet and try again.';render()}}
-async function acOut(){if(AC.d)await acSync();try{await acReq('/auth/v1/logout',{auth:1})}catch(e){}acKeep(null);st.ac={msg:'Signed out. Your progress is still on this device.'};render()}
+async function acOut(){if(AC.d)await acSync();if(AC&&!AC.d)try{localStorage.setItem(LK,AC.id)}catch(e){}try{await acReq('/auth/v1/logout',{auth:1})}catch(e){}acKeep(null);st.ac={msg:'Signed out. Your progress is still on this device.'};render()}
 async function acDelete(){st.ac.wait=1;render();try{await acReq('/rest/v1/rpc/delete_my_account',{auth:1,b:{}});acKeep(null);st.ac={msg:'Your account and everything saved with it have been deleted. Your progress is still on this device.'}}catch(e){st.ac={step:'ok',msg:'Sorry, that didn’t work. Try again, or email '+CONTACT+'.'}}render()}
 const acAgo=t=>{const m=Math.round((Date.now()-t)/60000);return !t?'not yet':m<1?'just now':m<60?m+' minute'+(m>1?'s':'')+' ago':m<1440?Math.round(m/60)+' hour'+(m>89?'s':'')+' ago':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
-function vAccount(){const s=st.ac||(st.ac={}),top=`<div class="ptop"><button class="xbtn" data-a="acback" aria-label="Back">‹</button><b>Your account</b></div>`,msg=s.msg?`<div class="toast" role="status">${s.msg}</div>`:'';
+function vAccount(){const s=st.ac||(st.ac={}),top=`<div class="ptop">${acMust()&&st.set.prof?'':'<button class="xbtn" data-a="acback" aria-label="Back">‹</button>'}<b>${acIn()?'Your account':'verbiesta'}</b></div>`,msg=s.msg?`<div class="toast" role="status">${s.msg}</div>`:'';
  if(acIn())return `<div class="scr">${top}<h2 class="big">${s.step==='ok'?'Your progress is saved':'You’re signed in'}</h2>${msg}<p style="margin:0">Signed in as <b>${esc(AC.e)}</b>. Sign in with the same email on another phone or computer and your progress comes with you.</p><p class="muted" style="margin:0">Last saved: ${acAgo(AC.at)}.</p>${s.step==='ok'?'<button class="bigbtn pri" data-a="acback">Continue</button>':''}
   <label class="pg" style="display:flex;gap:12px;align-items:flex-start"><input type="checkbox" id="acnews2" ${AC.news?'checked':''} style="width:22px;height:22px;flex:none;margin-top:2px"><span>Email me now and then about new things in Verbiesta. You can stop whenever you like.</span></label>
   <button class="bigbtn sec" data-a="acout">Sign out</button>
   ${s.del?`<div class="toast"><b>Delete your account?</b> Your email and saved progress will be removed from our system for good. What’s on this device stays.<div class="btns" style="margin-top:10px"><button class="ghost" data-a="acdelno">Keep my account</button><button class="link" data-a="acdelyes" style="padding:10px">${s.wait?'Deleting…':'Yes, delete it'}</button></div></div>`:'<button class="link" style="align-self:center" data-a="acdel">Delete my account</button>'}</div>`;
  if(s.step==='code')return `<div class="scr">${top}<h2 class="big">Check your email</h2><p style="margin:0">We’ve sent a code to <b>${esc(s.mail)}</b>. It can take a minute. If you can’t see it, look in your spam folder.</p>${msg}<input class="ans" id="accode" inputmode="numeric" autocomplete="one-time-code" maxlength="12" placeholder="Your code" aria-label="Code from the email"><button class="bigbtn pri" data-a="accheck" ${s.wait?'disabled':''}>${s.wait?'Checking…':'Continue'}</button><button class="link" style="align-self:center;padding:10px" data-a="acagain">Use a different email or get a new code</button></div>`;
- return `<div class="scr">${top}<h2 class="big">Save your progress</h2><p style="margin:0">Type your email and we’ll send you a code. There’s no password. Your progress will be safe if you lose your phone, and you can continue from any device.</p>${msg}<input class="ans" id="acmail" type="email" autocomplete="email" autocapitalize="none" placeholder="Your email" value="${esc(s.mail||'')}" aria-label="Your email">
+ return `<div class="scr">${top}<h2 class="big">${st.set.prof?'Sign in to continue':'Sign up or sign in'}</h2><p style="margin:0">${st.set.prof?'The progress on this device will be saved to your account.':'It’s free. We’ll save your progress, so you can continue on any device.'}</p>${msg}
+  ${gOK()?'<div id="gwrap"><div id="gbtn" style="min-height:44px;display:flex;justify-content:center"></div><p class="muted" style="text-align:center;margin:14px 0 0">or use your email</p></div>':''}
+  <input class="ans" id="acmail" type="email" autocomplete="email" autocapitalize="none" placeholder="Your email" value="${esc(s.mail||'')}" aria-label="Your email">
+  <button class="bigbtn pri" data-a="acsend" ${s.wait?'disabled':''}>${s.wait?'One moment…':'Send me a code'}</button>
   <label style="display:flex;gap:12px;align-items:flex-start"><input type="checkbox" id="acnews" ${s.news?'checked':''} style="width:22px;height:22px;flex:none;margin-top:2px"><span>Email me now and then about new things in Verbiesta. <span class="muted">(optional)</span></span></label>
-  <button class="bigbtn pri" data-a="acsend" ${s.wait?'disabled':''}>${s.wait?'Sending…':'Send me a code'}</button><p class="note">We use your email to sign you in, and only email you news if you tick the box. If you’re under 16, please ask a parent first. <a href="https://verbiesta.com/privacy.html" target="_blank" rel="noopener" style="color:inherit">Privacy</a></p></div>`}
+  <p class="note">There’s no password: we email you a code. If you’re under 16, please ask a parent first. <button class="link" data-a="privacy">Privacy</button></p></div>`}
+
 
 function acBox(){return acOn()?`<section class="pg"><h3>Your account</h3><p class="muted" style="margin:6px 0 0">${acIn()?`Signed in as ${esc(AC.e)}. Your progress is saved.`:'Save your progress with your email. No password. Then you can continue from any phone or computer.'}</p><div class="btns" style="margin-top:12px"><button class="${acIn()?'ghost':'primary'}" data-a="acopen">${acIn()?'Manage':'Save my progress'}</button></div></section>`:''}
-function acLeave(){const f=st.acfrom;st.ac=null;go(!st.set.prof?'ob':f&&f!=='ob'?f:'home')}
+function acLeave(){const f=st.acfrom;st.ac=null;if(!st.set.prof){st.ob=0;go('ob')}else go(f&&f!=='ob'?f:'home')}
 app.addEventListener('change',e=>{if(e.target.id==='acnews2'&&acIn()){AC.news=e.target.checked;AC.d=1;acKeep(AC);acSync()}if(e.target.id==='acnews'&&st.ac)st.ac.news=e.target.checked});
 app.addEventListener('input',e=>{if(e.target.id==='acmail'&&st.ac)st.ac.mail=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&(e.target.id==='acmail'||e.target.id==='accode')){e.preventDefault();e.target.id==='acmail'?acSend():acCheck()}});
@@ -2293,8 +2313,8 @@ function topBar(){const x='<button class="xbtn" data-a="exit" aria-label="Close"
 function obBar(n){return `<div class="ptop"><button class="xbtn" data-a="obback" aria-label="Back">‹</button><div class="pbar"><i style="width:${Math.round(n*100/5)}%"></i></div></div>`}
 function vOnb(){const n=st.ob||0,o=st.obd||(st.obd={name:'',know:'new'});
  const opt=(k,v,t,s)=>`<button class="opt" data-a="obset" data-k="${k}" data-v="${v}"><span>${t}<small>${s}</small></span></button>`;
- if(n===0)return `<div class="scr">${heroTop('Spanish verbs, the easy way',{tall:1})}<p style="margin:0;font-size:1.15rem">No grammar words. Five minutes at a time. Real Spanish you’ll use every day.</p><div class="grow"></div><button class="bigbtn pri" data-a="obnext">Let’s go</button>${acOn()?'<button class="link" style="align-self:center;padding:10px" data-a="acopen">Already have an account? Sign in</button>':''}</div>`;
- if(n===1)return `<div class="scr">${obBar(1)}<h2 class="big">What should we call you?</h2><input class="ans" id="obname" placeholder="Your first name" value="${esc(o.name)}" autocomplete="given-name"><div class="grow"></div><button class="bigbtn pri" data-a="obnext">Next</button><p class="note">${acOn()?'It stays on this phone unless you make an account.':'Your name stays on this phone.'}</p></div>`;
+ if(n===0)return `<div class="scr">${heroTop('Spanish verbs, the easy way',{tall:1})}<p style="margin:0;font-size:1.15rem">No grammar words. Five minutes at a time. Real Spanish you’ll use every day.</p><div class="grow"></div><button class="bigbtn pri" data-a="obnext">Let’s go</button>${acMust()?'<button class="link" style="align-self:center;padding:10px" data-a="obnext">I already have an account</button>':''}</div>`;
+ if(n===1)return `<div class="scr">${obBar(1)}<h2 class="big">What should we call you?</h2><input class="ans" id="obname" placeholder="Your first name" value="${esc(o.name)}" autocomplete="given-name"><div class="grow"></div><button class="bigbtn pri" data-a="obnext">Next</button><p class="note">${acOn()?'You can change it later.':'Your name stays on this phone.'}</p></div>`;
  const nm=esc(o.name||'there');
  if(n===3)return `<div class="scr">${obBar(2)}<h2 class="big">How many days a week would you like to practise?</h2>${opt('weekly',3,'3 days','A gentle start')}${opt('weekly',5,'5 days','Most people pick this')}${opt('weekly',7,'Every day','I want to go faster')}<p class="note">Missing a day is fine. Your streak counts weeks, not days.</p></div>`;
  if(n===4)return `<div class="scr">${obBar(3)}<h2 class="big">What do you want your Spanish for?</h2><p class="muted" style="margin:0">Your example sentences will lean that way. Pick any you like.</p>${topicBtns()}<div class="grow"></div><button class="bigbtn pri" data-a="obnext">${(st.set.topics||[]).length?'Next':'Skip'}</button></div>`;
@@ -2690,7 +2710,7 @@ function fbAsk(){const S=st.sess;if(!S.askFb)return '';
 function extras(){const b=st.bk||'';
  const idea=FORM_URL?`<a class="ghost btnlink" href="${formLink()}" target="_blank" rel="noopener">Suggest a feature</a>`:`<button class="ghost" data-a="fbidea">Suggest a feature</button>`;
  return `<section class="pg"><h3>Ideas or problems?</h3><p class="muted" style="margin:6px 0 0">Tell us what would make Verbiesta better. It takes a minute.</p><div class="btns" style="margin-top:12px">${idea}</div>${st.fbmsg?`<p class="muted" style="margin:8px 0 0">${st.fbmsg}</p>`:''}</section>
- ${acOn()&&!st.bkOpen&&!b?'<button class="link" style="align-self:center;padding:10px" data-a="bkopen">Save or restore a backup file</button>':`<section class="pg" id="bkbox"><h3>${acOn()?'Save a copy yourself':'Keep your progress safe'}</h3><p class="muted" style="margin:6px 0 0">${acOn()?'If you’d rather not make an account, you can save your progress as a file.':'Your progress is only saved on this phone. Save a backup to keep it safe, or to move it to another phone.'}</p>
+ ${acOn()&&!st.bkOpen&&!b?'<button class="link" style="align-self:center;padding:10px" data-a="bkopen">Save or restore a backup file</button>':`<section class="pg" id="bkbox"><h3>${acOn()?'Save a copy yourself':'Keep your progress safe'}</h3><p class="muted" style="margin:6px 0 0">${acOn()?'You can also keep a copy of your progress as a file.':'Your progress is only saved on this phone. Save a backup to keep it safe, or to move it to another phone.'}</p>
  ${b==='text'?`<p style="margin:10px 0 4px">Copy all of this and keep it somewhere safe, like an email to yourself:</p><textarea class="bktxt" readonly>${backupText().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea><div class="btns" style="margin-top:8px"><button class="ghost" data-a="bkcopy">Copy</button><button class="link" data-a="bkclose">Done</button></div>`
  :b==='paste'?`<p style="margin:10px 0 4px">Paste your backup here:</p><textarea class="bktxt" id="rstxt" placeholder="Paste here"></textarea><div class="btns" style="margin-top:8px"><button class="primary" data-a="rspaste">Restore</button><button class="link" data-a="bkclose">Cancel</button></div>`
  :b==='confirm'?`<div class="toast" style="margin-top:10px"><b>Replace the progress on this phone?</b> The backup is from ${st.rsDate}. Whatever is on this phone now will be replaced.<div class="btns" style="margin-top:10px"><button class="primary" data-a="rsgo">Yes, restore it</button><button class="link" data-a="bkclose">Cancel</button></div></div>`
@@ -2711,13 +2731,14 @@ function boldPlural(root){
 }
 function look(){document.documentElement.style.fontSize={big:'112.5%',huge:'125%'}[st.set.fs]||'';document.body.classList.toggle('nosnd',snd()==='off');document.documentElement.dataset.skin=skin();document.body.classList.toggle('pos',POSTER.includes(st.tab));const m=document.querySelector('meta[name=theme-color]');if(m)m.content={feria:st.tab==='home'?'#f23a8a':POSTER.includes(st.tab)?'#ffd21f':'#ffffff',clean:'#ffffff',night:'#170b2c'}[skin()]}
 function render(){
+ if(acMust()&&!['account','privacy'].includes(st.tab)&&!(st.tab==='ob'&&!st.ob)){st.tab='account';st.ac=st.ac||{}}
  look();
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===st.tab||(st.tab==='verb'&&b.dataset.tab==='verbs')||(st.tab==='cards'&&b.dataset.tab==='hub')));
  document.body.classList.toggle('prac',st.tab==='practise');
  const NAV=['home','path','hub','cards','verbs','verb','progress'].includes(st.tab);document.getElementById('nav').hidden=!NAV;document.body.classList.toggle('hasnav',NAV);
  const VW={progress:vProgress,verbs:vList,verb:vVerb,practise:vPractise,path:vPath,cards:vCards,home:vHome,ob:vOnb,lesson:vLesson,picker:vPicker,privacy:vPrivacy,settings:vSettings,real:vReal,packs:vPacks,talk:vTalk,me:vMe,mini:vMini,hub:vHub,listen:vListen,speed:vSpeed,account:vAccount};
  app.innerHTML=(VW[st.tab]||vPath)();
- boldPlural(app);const tc=document.querySelector('.times button[aria-pressed=true]');if(tc)tc.parentNode.scrollLeft=tc.offsetLeft-tc.parentNode.offsetLeft-40;
+ boldPlural(app);if(st.tab==='account')acG();const tc=document.querySelector('.times button[aria-pressed=true]');if(tc)tc.parentNode.scrollLeft=tc.offsetLeft-tc.parentNode.offsetLeft-40;
 }
 
 /* ---------- events ---------- */
@@ -2859,6 +2880,7 @@ app.addEventListener('click',e=>{
  else if(a==='styes'||a==='stno'){setStats(a==='styes');st.stmsg='';if(val==='ob')st.ob=6;render();if(val==='ob')window.scrollTo(0,0)}
  else if(a==='stoff'){setStats(false);st.stmsg='Stats are off. Nothing more will be sent.';render()}
  else if(a==='stdel'){track('delete_request');setStats(false);st.stmsg='Stats are off, and we’ll delete what we have within 30 days.';render()}
+ else if(a==='obnext'&&!st.ob&&acMust()){st.ac={};go('account')}
  else if(a==='obnext'){if(st.ob===1){const i=document.getElementById('obname');st.obd.name=(i?i.value:'').trim().slice(0,30)}st.ob=(st.ob||0)+1;if(st.ob===2)st.ob=3;if(st.ob===5&&!statsReady())st.ob=6;render();window.scrollTo(0,0)}
  else if(a==='obback'){st.ob=st.ob===6&&!statsReady()?4:st.ob===3?1:Math.max(0,(st.ob||0)-1);render()}
  else if(a==='obset'){const k=b.dataset.k;if(k==='know')st.obd.know=val;else st.set[k]=+val;st.ob++;render();window.scrollTo(0,0)}
