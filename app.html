@@ -1414,7 +1414,7 @@ faltar|be missing|the passport~el pasaporte;a signature~una firma;the ticket~el 
 doler|hurt|head~la cabeza;back~la espalda;stomach~el estómago;throat~la garganta|feet~los pies;legs~las piernas;eyes~los ojos;arms~los brazos`;
 const SELFV=`levantarse|get up,got up,got up||w|early|temprano;p|late|tarde;s|at eight|a las ocho
 ducharse|have a shower,had a shower,had a shower||w|after work|después del trabajo;p|at home|en casa;p|quickly|rápido
-llamarse|be called||p=n|Alex|Alex
+llamarse|be called||p=n|Sam|Sam
 quedarse|stay,stayed,stayed||p|at home|en casa;t|in a hotel|en un hotel;s|here|aquí
 despertarse|wake up,woke up,woken up|ie|w|early|temprano;p|late|tarde;s|at seven|a las siete
 sentarse|sit down,sat down,sat down|ie|p|here|aquí;f|at the table|a la mesa;s|in the sun|al sol
@@ -2154,7 +2154,7 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30i';
+const APPVER='2026-12-30j';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
  if(q.has('from')&&(localStorage.getItem('verbiesta-acct')||!/verbiesta\.com$/.test(location.hostname))){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
