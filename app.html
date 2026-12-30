@@ -424,6 +424,7 @@ h1.big{font-size:2rem}h2.big{font-size:1.5rem}
 .node.done .ic,.node.mini.done .ic{background:#0b6e45}.node.cur .ic,.node.mini .ic{background:#f23a8a}
 .node.lock .ic{background:var(--ochre);border-color:var(--ochre)}[data-skin="clean"] .node.lock .ic{background:#c9c9d2;border-color:#c9c9d2}[data-skin="night"] .node.lock .ic{background:var(--line);border-color:var(--line)}
 [data-skin="clean"] .node .ring .ic{border:0}[data-skin="night"] .node:not(.lock) .ring .ic{border-color:#fff4dc}
+@media(max-width:345px){.node{width:170px}}
 .node b{font-size:1.05rem}.node small{font-size:.9rem;font-weight:500;color:var(--muted)}
 .node.stp.cur .ring{width:92px;height:92px}.node.stp.cur .ring .ic svg{width:42px;height:42px}.node.stp.cur b{font-size:1.2rem}
 .node.stp.cur small{background:var(--btn);color:var(--btnt);font-weight:800;padding:3px 10px;border-radius:3px}
@@ -455,7 +456,7 @@ h1.big{font-size:2rem}h2.big{font-size:1.5rem}
 <script>
 /* ---------- engine ---------- */
 const PRON=['yo','tú','él / ella','nosotros','vosotros','ellos / ellas'];
-const PEN=['I','you','he / she','we','you plural','they'];
+const PEN=['I','you','he / she / it','we','you plural','they'],PEH=PEN.map((x,i)=>i===2?'he / she':x);
 const TIMES=[
  {k:'now',label:'Now',what:'Things happening now, or things you do regularly.',ex:['Hablo un poco de español.','I speak a bit of Spanish.']},
  {k:'doing',label:'Doing now',what:'Something happening right now, at this very moment.',ex:['Estoy cocinando.','I am cooking.']},
@@ -536,7 +537,7 @@ function eng(v,t,p){
  if(v.it&&p===2)return eng(Object.assign({},v,{it:0}),t,p).replace('he / she','it');
  if(t==='cmd')return v.en[0]+(p===4?' (you plural)':' (you)');
  if(t==='wish')return '(that) '+eng(v,'now',p);
- if(v.i==='poder'&&t==='now')return PEN[p]+' can';
+ if(v.i==='poder'&&t==='now')return PEH[p]+' can';
  if(ENG[v.i]&&ENG[v.i][t]){const w=ENG[v.i][t];return eng({i:'',en:[w,w,w]},t,p)}
  const [b,pa,pp]=v.en;const be=b==='be'||b.startsWith('be ');const rest=be?b.slice(2):'';
  const BE=['am','are','is','are','are','are'];let s;
@@ -550,8 +551,9 @@ function eng(v,t,p){
   case 'will':s='will '+b;break;
   case 'would':s='would '+b;break;
  }
- return PEN[p]+' '+s;
+ return PEH[p]+' '+s;
 }
+function engL(v,t,p){const e=eng(v,t,p);return p===2&&!isSub(t)?e.replace('he / she ','he / she / it '):e}
 const S=x=>x.split(' ');
 const QU='In “I did” the c becomes qu so it keeps its hard sound: ';
 const VERBS=[
@@ -578,8 +580,8 @@ const VERBS=[
  {i:'encontrar',en:['find','found','found'],g:'m',now:S('encuentro encuentras encuentra encontramos encontráis encuentran'),n:'In Now the o becomes ue, except for “we” and “you plural”. Everything else is normal.'},
  {i:'pensar',en:['think','thought','thought'],h:'think, or plan to',g:'m',now:S('pienso piensas piensa pensamos pensáis piensan'),n:'In Now the e becomes ie, except for “we” and “you plural”.'},
  {i:'volver',en:['come back','came back','come back'],h:'come back, or go back',g:'m',now:S('vuelvo vuelves vuelve volvemos volvéis vuelven'),pp:'vuelto',n:'o becomes ue in Now (not “we” or “you plural”), and “have done” is he vuelto.'},
- {i:'dormir',en:['sleep','slept','slept'],g:'m',now:S('duermo duermes duerme dormimos dormís duermen'),did:S('dormí dormiste durmió dormimos dormisteis durmieron'),n:'o becomes ue in Now, and u for “he/she” and “they” in Did (durmió).'},
- {i:'sentir',en:['feel','felt','felt'],g:'m',now:S('siento sientes siente sentimos sentís sienten'),did:S('sentí sentiste sintió sentimos sentisteis sintieron'),n:'In Now the e becomes ie (not for “we” or “you plural”), and in Did it becomes i for “he/she” and “they”: sintió. Lo siento = I’m sorry. For “I feel better”, Spanish adds me: me siento mejor.'},
+ {i:'dormir',en:['sleep','slept','slept'],g:'m',now:S('duermo duermes duerme dormimos dormís duermen'),did:S('dormí dormiste durmió dormimos dormisteis durmieron'),n:'o becomes ue in Now, and u for “he / she / it” and “they” in Did (durmió).'},
+ {i:'sentir',en:['feel','felt','felt'],g:'m',now:S('siento sientes siente sentimos sentís sienten'),did:S('sentí sentiste sintió sentimos sentisteis sintieron'),n:'In Now the e becomes ie (not for “we” or “you plural”), and in Did it becomes i for “he / she / it” and “they”: sintió. Lo siento = I’m sorry. For “I feel better”, Spanish adds me: me siento mejor.'},
  {i:'pedir',en:['ask for','asked for','asked for'],h:'ask for, or order food',g:'m',now:S('pido pides pide pedimos pedís piden'),did:S('pedí pediste pidió pedimos pedisteis pidieron'),n:'The e becomes i in most forms. Use it to order: pido una caña.'},
  {i:'seguir',en:['carry on','carried on','carried on'],h:'carry on, or follow',g:'m',now:S('sigo sigues sigue seguimos seguís siguen'),did:S('seguí seguiste siguió seguimos seguisteis siguieron')},
  {i:'empezar',en:['start','started','started'],g:'m',now:S('empiezo empiezas empieza empezamos empezáis empiezan'),did:S('empecé empezaste empezó empezamos empezasteis empezaron'),n:'e becomes ie in Now. In “I did” the z becomes c: empecé.'},
@@ -589,7 +591,7 @@ const VERBS=[
  {i:'perder',en:['lose','lost','lost'],g:'m',now:S('pierdo pierdes pierde perdemos perdéis pierden'),n:'Also “miss” a bus or train: he perdido el tren.'},
  {i:'recordar',en:['remember','remembered','remembered'],g:'m',now:S('recuerdo recuerdas recuerda recordamos recordáis recuerdan')},
  {i:'conocer',en:['know','knew','known'],h:'people or places',g:'m',now:S('conozco conoces conoce conocemos conocéis conocen'),n:'Only “I” is odd: conozco. In Did it often means “met”: conocí a Ana = I met Ana.'},
- {i:'leer',en:['read','read','read'],g:'m',did:S('leí leíste leyó leímos leísteis leyeron'),pp:'leído',n:'In Did the i becomes y for “he/she” and “they”: leyó, leyeron.'},
+ {i:'leer',en:['read','read','read'],g:'m',did:S('leí leíste leyó leímos leísteis leyeron'),pp:'leído',n:'In Did the i becomes y for “he / she / it” and “they”: leyó, leyeron.'},
  {i:'creer',en:['believe','believed','believed'],h:'believe, or think so',g:'m',did:S('creí creíste creyó creímos creísteis creyeron'),pp:'creído',n:'Creo que sí = I think so. Creo que no = I don’t think so.'},
  {i:'llegar',en:['arrive','arrived','arrived'],g:'m',did:S('llegué llegaste llegó llegamos llegasteis llegaron'),n:'In “I did” it’s llegué. The u keeps the g sounding hard.'},
  {i:'pagar',en:['pay','paid','paid'],g:'m',did:S('pagué pagaste pagó pagamos pagasteis pagaron'),n:'In “I did” it’s pagué. The u keeps the g sounding hard.'},
@@ -754,6 +756,7 @@ const PARTX={cenar:1,viajar:1,hablar:1,vivir:1,salir:1,bailar:1,desayunar:1,corr
 const KIDX={jugar:['with the children','con los niños'],comer:['with the children','con los niños'],ayudar:['the children','a los niños'],cocinar:['for the children','para los niños'],escuchar:['to the children','a los niños'],viajar:['with the children','con los niños']};
 /* ---------- short extra lessons: which one? ---------- */
 const MINI={
+pron:{name:'Yo, tú, él…',after:'now',basic:1,slides:["<h2 class=\"big\">Yo, tú, él…</h2><p style=\"margin:0\">These are the Spanish words for “I”, “you”, “he” and so on.</p><div class=\"ptbl\"><div class=\"prow\"><span class=\"es\">yo</span><span class=\"muted\">I</span></div><div class=\"prow\"><span class=\"es\">tú</span><span class=\"muted\">you (one friend)</span></div><div class=\"prow\"><span class=\"es\">él</span><span class=\"muted\">he</span></div><div class=\"prow\"><span class=\"es\">ella</span><span class=\"muted\">she</span></div><div class=\"prow\"><span class=\"es\">nosotros / nosotras</span><span class=\"muted\">we</span></div><!--v--><div class=\"prow\"><span class=\"es\">vosotros / vosotras</span><span class=\"muted\">you plural (friends, in Spain)</span></div><!--/v--><div class=\"prow\"><span class=\"es\">ellos / ellas</span><span class=\"muted\">they</span></div></div>", "<h2 class=\"big\">You’ll mostly leave them out</h2><p style=\"margin:0\">The end of the verb usually says who it is, so people don’t normally say these words.</p><div class=\"ptbl\"><button class=\"prow\" data-a=\"say\" data-v=\"Hablo español.\" style=\"border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer\"><span class=\"es\">Hablo español.</span><span class=\"muted\">I speak Spanish.</span></button><button class=\"prow\" data-a=\"say\" data-v=\"Vivimos aquí.\" style=\"border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer\"><span class=\"es\">Vivimos aquí.</span><span class=\"muted\">We live here.</span></button></div><p style=\"margin:0\">In your other lessons you’ll leave them out too.</p>", "<h2 class=\"big\">When people do say them</h2><p style=\"margin:0\"><b>To be clear.</b> The verb is the same for “he” and “she”.</p><div class=\"ptbl\"><button class=\"prow\" data-a=\"say\" data-v=\"Él trabaja y ella estudia.\" style=\"border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer\"><span class=\"es\">Él trabaja y ella estudia.</span><span class=\"muted\">He works and she studies.</span></button></div><p style=\"margin:0\"><b>To compare two people.</b></p><div class=\"ptbl\"><button class=\"prow\" data-a=\"say\" data-v=\"Yo pago hoy y tú pagas mañana.\" style=\"border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer\"><span class=\"es\">Yo pago hoy y tú pagas mañana.</span><span class=\"muted\">I pay today and you pay tomorrow.</span></button></div><p style=\"margin:0\"><b>On their own.</b></p><div class=\"ptbl\"><button class=\"prow\" data-a=\"say\" data-v=\"¿Quién quiere café? — Yo.\" style=\"border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer\"><span class=\"es\">¿Quién quiere café? — Yo.</span><span class=\"muted\">Who wants coffee? — Me.</span></button></div>", "<h2 class=\"big\">Men, women and “it”</h2><p style=\"margin:0\">Use <b>nosotros</b><!--v-->, <b>vosotros</b><!--/v--> and <b>ellos</b> for men, or for men and women together. Use <b>nosotras</b><!--v-->, <b>vosotras</b><!--/v--> and <b>ellas</b> when everyone is a woman.</p><p style=\"margin:0\">For “it”, Spanish normally has no word at all. You just leave it out.</p><div class=\"ptbl\"><button class=\"prow\" data-a=\"say\" data-v=\"Es muy caro.\" style=\"border:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer\"><span class=\"es\">Es muy caro.</span><span class=\"muted\">It’s very expensive.</span></button></div><div class=\"rem nb\"><b>To be polite:</b> <b>usted</b> is “you” for one person and <b>ustedes</b> is for several.<!--l--> In Latin America, <b>ustedes</b> is “you plural” for friends too.<!--/l--></div>"],qs:[["¿Quién quiere café? — ___.", "Who wants coffee? — Me.", "Yo", "Tú", "On its own, “me” is “yo” here."], ["___ trabaja y ella estudia.", "He works and she studies.", "Él", "Ella", "“He” is él, with an accent. It’s there because the verb looks the same for “he” and “she”."], ["Él cocina y ___ friega.", "He cooks and she washes the dishes.", "ella", "él", "“She” is ella."], ["Yo pago hoy y ___ pagas mañana.", "I pay today and you pay tomorrow.", "tú", "yo", "One friend is tú. People say it here to compare two people."], ["Somos Ana y Eva. ___ vivimos aquí.", "We’re Ana and Eva. We live here.", "Nosotras", "Nosotros", "Everyone is a woman, so it’s nosotras."], ["Luis y Ana trabajan. ___ no trabajamos.", "Luis and Ana work. We don’t work.", "Nosotros", "Ellos", "“We” is nosotros, or nosotras if everyone is a woman."], ["Ana y Eva son hermanas. ___ viven en Málaga.", "Ana and Eva are sisters. They live in Málaga.", "Ellas", "Ellos", "Two women, so it’s ellas."], ["Pedro y Ana no quieren vino. ___ quieren agua.", "Pedro and Ana don’t want wine. They want water.", "Ellos", "Ellas", "A man and a woman together: ellos."], ["Nosotros vamos en coche. ¿Y ___?", "We’re going by car. What about you?", "vosotros", "ellos", "Several friends in Spain: vosotros.", "To a group of friends"], ["¿___ sois hermanas?", "Are you sisters?", "Vosotras", "Vosotros", "To women only, it’s vosotras.", "To two women"], ["¿___ es el señor López?", "Are you Mr. López?", "Usted", "Tú", "To be polite to one person, use usted.", "To a man you don’t know, politely"], ["¿___ hablan inglés?", "Do you speak English?", "Ustedes", "Usted", "To be polite to several people, use ustedes.", "To two older people, politely"], ["Me gusta el hotel, pero ___ caro.", "I like the hotel, but it’s expensive.", "es", "él es", "Spanish normally has no word for “it” here. Just leave it out."], ["¿Y ___? ¿Qué quieres?", "What about you? What do you want?", "tú", "tu", "With the accent, tú is “you”. Without it, tu is “your”.", "To a friend"]]},
 dont:{name:'Don’t…',after:'wish',slides:[`<h2 class="big">How to say “don’t”</h2><p style="margin:0">To tell a friend to do something, you use a command: <b>¡Habla!</b> To tell them <b>not</b> to, use <b>no</b> and the Wish form.</p><div class="ptbl"><div class="prow"><span class="es">¡Habla!</span><span class="muted">Speak!</span></div><div class="prow"><span class="es">¡No hables!</span><span class="muted">Don’t speak!</span></div></div>`,`<h2 class="big">So listen for the “no”</h2><div class="ptbl"><div class="prow"><span class="es">¡Ven!</span><span class="muted">Come!</span></div><div class="prow"><span class="es">¡No vengas!</span><span class="muted">Don’t come!</span></div></div><div class="rem nb">With <b>no</b>? Wish form. Without it? Command.</div>`],
  qs:[['¡No ___ tarde!','Don’t arrive late!','llegues','llega','There’s a “no”, so it’s the Wish form.'],['___ la ventana, por favor.','Open the window, please.','Abre','Abras','No “no” here, so it’s a command.'],['No ___ las llaves.','Don’t forget the keys.','olvides','olvida','There’s a “no”, so it’s the Wish form.'],['___ aquí un momento.','Come here a moment.','Ven','Vengas','No “no” here, so it’s a command.'],['No ___ el coche en la calle.','Don’t park the car in the street.','aparques','aparca','There’s a “no”, so it’s the Wish form.'],['No ___ tanto.','Don’t work so much.','trabajes','trabaja','There’s a “no”, so it’s the Wish form.'],['___ a tu madre.','Call your mother.','Llama','Llames','No “no” here, so it’s a command.'],['No ___ eso.','Don’t say that.','digas','di','There’s a “no”, so it’s the Wish form.'],['___ la mesa, por favor.','Set the table, please.','Pon','Pongas','No “no” here, so it’s a command.'],['No ___ la puerta.','Don’t close the door.','cierres','cierra','There’s a “no”, so it’s the Wish form.'],['No ___ con las manos.','Don’t eat with your hands.','comas','come','There’s a “no”, so it’s the Wish form.'],['___ más despacio, por favor.','Speak more slowly, please.','Habla','Hables','No “no” here, so it’s a command.'],['No ___ nada.','Don’t do anything.','hagas','haz','There’s a “no”, so it’s the Wish form.']]},
 serestar:{name:'Ser or estar?',after:'now',big:'Two ways to say “to be”',
@@ -763,8 +766,8 @@ serestar:{name:'Ser or estar?',after:'now',big:'Two ways to say “to be”',
  qs:[['Mi hermana ___ médica.','My sister is a doctor.','es','está','A job is what someone is: ser.'],['Hoy ___ muy cansado.','I’m very tired today.','estoy','soy','How you are right now: estar.'],['La playa ___ cerca.','The beach is nearby.','está','es','Where something is: estar.'],['El café ___ frío.','The coffee is cold.','está','es','How it is right now: estar.'],['___ de Inglaterra.','We’re from England.','Somos','Estamos','Where you’re from is part of who you are: ser.'],['Mis amigos ___ muy simpáticos.','My friends are very nice.','son','están','What they’re like as people: ser.'],['¿Dónde ___ el baño?','Where is the toilet?','está','es','Asking where: estar.'],['___ las tres.','It’s three o’clock.','Son','Están','For the time, use ser.'],['Ana ___ enferma esta semana.','Ana is ill this week.','está','es','How she is right now: estar.'],['La mesa ___ de madera.','The table is made of wood.','es','está','What something is made of: ser.'],['Ahora ___ en el trabajo.','I’m at work now.','estoy','soy','Where you are: estar.'],['La puerta ___ abierta.','The door is open.','está','es','How it is right now: estar.'],['Hoy ___ lunes.','Today is Monday.','es','está','For days and dates, use ser.'],['¿Cómo ___?','How are you?','estás','eres','Asking how someone is: estar.'],['___ muy contentos con el piso.','We’re very happy with the apartment.','Estamos','Somos','How you feel: estar.']]},
 usted:{name:'Being polite: usted',after:'now',big:'The polite “you”',
  slides:[`<h2 class="big">The polite “you”</h2><p style="margin:0">In Spain you say <b>tú</b> to most people, even in shops and bars. But with older people you don’t know, doctors or officials, it’s polite to say <b>usted</b>.</p>`,
- `<h2 class="big">The good news</h2><p style="margin:0">There’s nothing new to learn. <b>Usted</b> uses the “he / she” form you already know.</p><div class="ptbl"><div class="prow"><span class="es">¿Habla inglés?</span><span class="muted">Do you speak English? (polite)</span></div><div class="prow"><span class="es">¿Hablas inglés?</span><span class="muted">Do you speak English? (to a friend)</span></div></div><p style="margin:0">For several people it’s <b>ustedes</b>, with the “they” form: <span class="es">¿Hablan inglés?</span></p>`],
- qs:[['¿Cómo ___?','How are you?','está','estás','Polite, one person: the “he / she” form.','To an older neighbour'],['¿Cómo ___?','How are you?','estás','está','A friend is tú.','To a friend'],['¿___ una mesa para dos?','Do you have a table for two?','Tiene','Tienes','Polite, one person: the “he / she” form.','To a head waiter, politely'],['¿___ hambre?','Are you hungry?','Tienes','Tiene','Someone close to you is tú.','To your best friend'],['¿___ ayudarme?','Can you help me?','Puede','Puedes','Polite, one person: the “he / she” form.','To someone at the town hall, politely'],['¿___ un café?','Do you want a coffee?','Quieren','Queréis','Polite, several people: the “they” form.','To two older neighbours, politely'],['¿___ un café?','Do you want a coffee?','Queréis','Quieren','Several friends are “you plural”.','To two friends'],['¿___ hablar más despacio?','Can you speak more slowly?','Puede','Puedes','Polite, one person: the “he / she” form.','To a doctor, politely'],['¿Dónde ___?','Where are you?','estás','está','A friend is tú.','To a friend on the phone'],['¿De dónde ___?','Where are you from?','son','sois','Polite, several people: the “they” form.','To an elderly couple, politely'],['¿___ en este edificio?','Do you live in this building?','Vive','Vives','Polite, one person: the “he / she” form.','To an elderly man, politely'],['¿___ hoy?','Are you working today?','Trabajas','Trabaja','Someone you know well is tú.','To a colleague you know well'],['¿___ inglés?','Do you speak English?','Habla','Hablas','Polite, one person: the “he / she” form.','To a police officer, politely'],['¿Qué ___?','What do you want?','quieres','quiere','With a child, people normally use tú.','To a child']]},
+ `<h2 class="big">The good news</h2><p style="margin:0">There’s nothing new to learn. <b>Usted</b> uses the “he / she / it” form you already know.</p><div class="ptbl"><div class="prow"><span class="es">¿Habla inglés?</span><span class="muted">Do you speak English? (polite)</span></div><div class="prow"><span class="es">¿Hablas inglés?</span><span class="muted">Do you speak English? (to a friend)</span></div></div><p style="margin:0">For several people it’s <b>ustedes</b>, with the “they” form: <span class="es">¿Hablan inglés?</span></p>`],
+ qs:[['¿Cómo ___?','How are you?','está','estás','Polite, one person: the “he / she / it” form.','To an older neighbour'],['¿Cómo ___?','How are you?','estás','está','A friend is tú.','To a friend'],['¿___ una mesa para dos?','Do you have a table for two?','Tiene','Tienes','Polite, one person: the “he / she / it” form.','To a head waiter, politely'],['¿___ hambre?','Are you hungry?','Tienes','Tiene','Someone close to you is tú.','To your best friend'],['¿___ ayudarme?','Can you help me?','Puede','Puedes','Polite, one person: the “he / she / it” form.','To someone at the town hall, politely'],['¿___ un café?','Do you want a coffee?','Quieren','Queréis','Polite, several people: the “they” form.','To two older neighbours, politely'],['¿___ un café?','Do you want a coffee?','Queréis','Quieren','Several friends are “you plural”.','To two friends'],['¿___ hablar más despacio?','Can you speak more slowly?','Puede','Puedes','Polite, one person: the “he / she / it” form.','To a doctor, politely'],['¿Dónde ___?','Where are you?','estás','está','A friend is tú.','To a friend on the phone'],['¿De dónde ___?','Where are you from?','son','sois','Polite, several people: the “they” form.','To an elderly couple, politely'],['¿___ en este edificio?','Do you live in this building?','Vive','Vives','Polite, one person: the “he / she / it” form.','To an elderly man, politely'],['¿___ hoy?','Are you working today?','Trabajas','Trabaja','Someone you know well is tú.','To a colleague you know well'],['¿___ inglés?','Do you speak English?','Habla','Hablas','Polite, one person: the “he / she / it” form.','To a police officer, politely'],['¿Qué ___?','What do you want?','quieres','quiere','With a child, people normally use tú.','To a child']]},
 didhave:{name:'Did or Have done?',after:'have',big:'I ate, or I’ve eaten?',
  slides:[`<h2 class="big">I ate, or I’ve eaten?</h2><p style="margin:0">In Spain it depends on one thing: <b>is that bit of time finished?</b></p><div class="ptbl"><div class="prow"><span class="es">Ayer comí paella.</span><span class="muted">Yesterday is finished: Did.</span></div><div class="prow"><span class="es">Hoy he comido paella.</span><span class="muted">Today isn’t: Have done.</span></div></div>`,
  `<h2 class="big">Look for the clue</h2><div class="ptbl"><div class="prow"><span class="es">ayer, anoche, el lunes, la semana pasada, hace dos años</span><span class="muted">Did</span></div><div class="prow"><span class="es">hoy, esta mañana, esta semana, este año, ya, todavía no</span><span class="muted">Have done</span></div></div><div class="rem nb">Watch out: English says “I worked a lot today”. In Spain it’s <b>Hoy he trabajado mucho</b>.</div>`],
@@ -868,7 +871,7 @@ function patternText(v,t){
   const base=v.fut?`<span class="es">${v.fut}-</span> instead of the whole verb`:`the whole verb, <span class="es">${v.i}</span>`;
   return `<p>Keep ${base}, then add <span class="es">${E[t].join(', ')}</span>.${t==='would'?' Same endings as Used to for -er and -ir verbs.':''}</p>`;
  }
- if(t==='cmd')return `<p>To a friend, use the “he / she” form from Now. To several friends, swap the last <span class="es">r</span> for a <span class="es">d</span>.</p>`;
+ if(t==='cmd')return `<p>To a friend, use the “he / she / it” form from Now. To several friends, swap the last <span class="es">r</span> for a <span class="es">d</span>.</p>`;
  if(t==='wish')return `<p>Start from “I” in Now (<span class="es">${forms(v,'now',false)[0]}</span>), take off the -o, and add <span class="es">${E.wish[T].join(', ')}</span>.</p>`;
  if(t==='doing')return `<p>Use <span class="es">estoy, estás, está, estamos, estáis, están</span>, then the verb with <span class="es">-ando</span> (-ar verbs) or <span class="es">-iendo</span> (-er and -ir verbs).</p>`;
  if(t==='have'){
@@ -888,8 +891,8 @@ function vVerb(){
  <div class="times" role="group" aria-label="Choose a tense">${TIMES.filter(x=>v.lk?x.k==='like'||x.k==='likes':!x.sub).map(x=>`<button aria-pressed="${x.k===t}" data-a="time" data-v="${x.k}">${x.label}${tickHtml(v.i,x.k)}</button>`).join('')}</div>
  ${myTop(v)}${myBox(v,t)}
  <div class="explain"><p>${T.what}</p>${patternText(v,t)}${nocmd?'':`<p>For example: <span class="mkp">${mkM(exM(v,t,p0)[0])}</span> <span class="muted">${mkM(exM(v,t,p0)[1])}</span></p>`}</div>
- <div class="table">${nocmd?'<p class="muted" style="padding:12px 14px;margin:0">People don’t really use this verb this way.</p>':f.map((x,i)=>!x||!okQ(v,t,i)||(i===4&&!st.set.vos)?'':`<button class="row ${x!==r[i]?'odd':''}" data-a="rowsay" data-v="${v.i}|${t}|${i}"><span class="who"><b>${PRON[i]}</b><small>${esc(eng(v,t,i))}</small></span><span class="tile">${esc(x)}</span></button>`).join('')}</div>
- ${lvState().done.now&&t!=='cmd'?'<p class="key">Being polite? <b>usted</b> uses the “he / she” form, and <b>ustedes</b> uses “they”.</p>':''}
+ <div class="table">${nocmd?'<p class="muted" style="padding:12px 14px;margin:0">People don’t really use this verb this way.</p>':f.map((x,i)=>!x||!okQ(v,t,i)||(i===4&&!st.set.vos)?'':`<button class="row ${x!==r[i]?'odd':''}" data-a="rowsay" data-v="${v.i}|${t}|${i}"><span class="who"><b>${PRON[i]}</b><small>${esc(engL(v,t,i))}</small></span><span class="tile">${esc(x)}</span></button>`).join('')}</div>
+ ${lvState().done.now&&t!=='cmd'?'<p class="key">Being polite? <b>usted</b> uses the “he / she / it” form, and <b>ustedes</b> uses “they”.</p>':''}
  ${anyOdd&&!nocmd?'<p class="key"><i></i>Doesn’t follow the pattern. Learn these ones by heart.</p>':''}
  ${v.n?`<p class="note">${esc(v.n)}</p>`:''}
  <div class="btns"></div>`;
@@ -947,7 +950,7 @@ function check(){
   st.last=null;st.res={r,ans,ex:exEs(v,q.t,q.p,q),en:exEn(v,q.t,q.p,q),why:slipWhy(v,q,typed),head:'Check your spelling'};save();render();setTimeout(()=>sayA(hearIt(q)),0);const n=document.getElementById('next');if(n)n.focus();return}
  if(r!=='no'){
   st.right++;st.seen[q.k]=1;if(st.miss[q.k])st.miss[q.k]=Math.max(0,st.miss[q.k]-1);record(q,true,st.typed,null);save();
-  {const o=r==='accent'&&allForms(v).find(x=>x.f===a||clean(x.f)===a);st.last={r,ans,acc:r==='ok'&&ACC.test(ans),alt:o?`${a} on its own is “${eng(v,o.t,o.p)}”.`:'',ex:exEs(v,q.t,q.p,q)}}st.typed='';
+  {const o=r==='accent'&&allForms(v).find(x=>x.f===a||clean(x.f)===a);st.last={r,ans,acc:r==='ok'&&ACC.test(ans),alt:o?`${a} on its own is “${engL(v,o.t,o.p)}”.`:'',ex:exEs(v,q.t,q.p,q)}}st.typed='';
   if(sessDone()){finishSess();setTimeout(()=>sayA(hearIt(q)),0);return}
   st.q=pick(q.only);
   if(st.q&&(st.q.tap||!!st.q.help!==!!q.help)){render();if(!st.q.tap)focusAns();toQ();setTimeout(()=>sayA(hearIt(q)),0);return}
@@ -976,7 +979,7 @@ function cardTop0(q){const v=VERBS.find(x=>x.i===q.v),T=TL[q.t];
   <p class="exen" style="font-style:normal">${a.le?esc(a.le)+' ':''}<b>${esc(a.e)}</b>${a.oe?' '+esc(a.oe):''}.${a.tail}</p>
   <p class="hint">${hintFor(q)||`Fill the gap with the right form of <b>${v.i}</b>${v.h?` (${esc(v.h)})`:''}.`}${q.t==='cmd'||hintFor(q)?'':' The English shows you who, and when.'}</p>`}
  return `<div class="meta"><span class="chip">${PRON[q.p]}</span><span class="chip"><span class="es">${v.i}</span> (${esc(v.gl)})</span><span class="chip">${T.label}</span></div>
-  <p class="prompt">${esc(eng(v,q.t,q.p))}</p>
+  <p class="prompt">${esc(engL(v,q.t,q.p))}</p>
   <p class="exen">For example: ${esc(exEn(v,q.t,q.p,q))}</p>
   <p class="hint">${v.h?'Meaning here: '+esc(v.h)+'. ':''}${q.tap?'Pick the Spanish.':'Type it in Spanish. You don’t need the “yo”, “tú” bit.'}</p>`}
 function lastText(){if(!st.last)return'';return (st.last.r==='accent'?'Right, but mind the accents: ':st.last.acc?'<span class="accok">¡Perfecto!</span> You got the accent too: ':'Right: ')+'<span class="es">'+esc(st.last.ans)+'</span>'+(st.last.ex?'<span class="exes">'+esc(st.last.alt||st.last.ex)+'</span>':'')}
@@ -1125,7 +1128,7 @@ function memoryTip(v,t,p,kind,generic){
   if(pr.includes('ser')&&pr.includes('ir'))return `Ser and ir share the same Did forms. Go by the meaning.`;
   return null}
  if(c==='time'||c==='timeperson'){const pr=[kind.mt,t],has=x=>pr.includes(x);
-  if(has('cmd')&&(has('now')||kind.mt==='cmd'))return `A command to a friend is the “he / she” form: ${es('habla')}, ${es('come')}.`;
+  if(has('cmd')&&(has('now')||kind.mt==='cmd'))return `A command to a friend is the “he / she / it” form: ${es('habla')}, ${es('come')}.`;
   if(has('wish'))return `The Wish form swaps the vowel: ${es('habla')} → ${es('hable')}, ${es('come')} → ${es('coma')}.`;
   if(has('did')&&has('was'))return `One finished thing? Usually Did. Went on for a while? Usually Used to: ${es('-aba')} / ${es('-ía')}.`;
   if(has('will')&&has('would'))return `The Would tense has ${es('-ía')}: ${es('hablaría')}.`;
@@ -1145,8 +1148,8 @@ function memoryTip(v,t,p,kind,generic){
   if(t==='did'&&UV.includes(v.i))return `estar, tener and andar go ${es('-uv-')} in Did: ${es('estuve')}, ${es('tuve')}.`;
   if(t==='did'&&(v.i==='ser'||v.i==='ir'))return `Ser and ir share one set in Did: ${es('fui')}, ${es('fue')}, ${es('fueron')}.`;
   if(t==='did'&&DIDSTEM.includes(v.i))return `In the Did tense, these have no accent on the end: ${es('hice')}, ${es('hizo')}.`;
-  if(t==='did'&&DIDVOWEL.includes(v.i))return `In the Did tense, only “he / she” and “they” change with this one: ${es(fs[2])}, ${es(fs[5])}.`;
-  if(t==='did'&&DIDY.includes(v.i))return `In the Did tense, for “he / she” and “they”, the i turns into a y: ${es(fs[2])}.`;
+  if(t==='did'&&DIDVOWEL.includes(v.i))return `In the Did tense, only “he / she / it” and “they” change with this one: ${es(fs[2])}, ${es(fs[5])}.`;
+  if(t==='did'&&DIDY.includes(v.i))return `In the Did tense, for “he / she / it” and “they”, the i turns into a y: ${es(fs[2])}.`;
   if(t==='did'&&DIDSPELL.includes(v.i))return `In the Did tense, only “I” changes here, to keep the sound: ${es(fs[0])}.`;
   if(t==='now'&&p===0&&GO.includes(v.i))return `In the Now tense, only “I” gets the -go with these: ${es('tengo')}, ${es('hago')}, ${es('pongo')}.`;
   if(t==='now'&&BOOT.includes(v.i)&&p!==3&&p!==4)return `In the Now tense, this one changes in the middle for everyone except “we” and “you plural”: ${es(fs[3])}.`;
@@ -1210,7 +1213,7 @@ function vSummary(){
 function vWeakDone(){
  const cl=[...new Set(st.sess.cleared)];
  return `<div class="card rep"><h3>All weak spots cleared ✓</h3>${st.sess.fixed?stepBanner(0,10):''}${st.sess.fromRound?goalBanner(0):''}<p>You got each one right twice in a row.</p>
- <ul class="plist">${cl.map(k=>{const [vi,t,p]=k.split('|'),v=VERBS.find(x=>x.i===vi);return v?`<li><span>${es(forms(v,t,false)[+p])} <span class="muted">${esc(eng(v,t,+p))}</span></span><small>${TL[t].label}</small></li>`:''}).join('')}</ul>
+ <ul class="plist">${cl.map(k=>{const [vi,t,p]=k.split('|'),v=VERBS.find(x=>x.i===vi);return v?`<li><span>${es(forms(v,t,false)[+p])} <span class="muted">${esc(engL(v,t,+p))}</span></span><small>${TL[t].label}</small></li>`:''}).join('')}</ul>
  ${st.sess.step?stepBtns(0):`<div class="btns"><button class="primary" data-a="newround">New round of ${rsz()}</button><button class="ghost" data-a="exit">Back to my path</button></div>`}</div>`;
 }
 
@@ -1694,7 +1697,7 @@ function seForms(v,t,reg){const B=v._b||(v._b=Object.assign({},V_(v.b)||{},v,{i:
 const LIKEN={gustar:['I like','you like','he / she likes','we like','you plural like','they like'],encantar:['I love','you love','he / she loves','we love','you plural love','they love'],interesar:['I’m interested in','you’re interested in','he / she is interested in','we’re interested in','you plural are interested in','they’re interested in'],importar:['I care about','you care about','he / she cares about','we care about','you plural care about','they care about'],faltar:['I’m missing','you’re missing','he / she is missing','we’re missing','you plural are missing','they’re missing']};
 const POSS=['my','your','his / her','our','your (plural)','their'];
 const LISTEN={escuchar:' to',esperar:' for'};
-function subEng(v,t,p){const b=v.en[0],w=PEN[p],be=/^be( |$)/.test(b);
+function subEng(v,t,p){const b=v.en[0],w=PEH[p],be=/^be( |$)/.test(b);
  switch(t){case 'must':return w+(p===2?' has to ':' have to ')+b;case 'want':return w+(p===2?' wants to ':' want to ')+b;case 'can':return w+' can '+b;case 'should':return w+' should '+b;case 'just':return w+(p===2?' has just ':' have just ')+(be?'been'+b.slice(2):v.en[2]||v.en[1])}
  if(t==='like'||t==='likes')return v.i==='doler'?POSS[p]+(t==='like'?' … hurts':' … hurt'):LIKEN[v.i][p]+(t==='like'?' (one thing)':' (several things)');
  const it={olo:'it',ola:'it',olos:'them',olas:'them',glo:'it',gla:'it'}[t];if(it)return eng(v,t[0]==='g'?'going':'now',p)+(LISTEN[v.i]||'')+' '+it;
@@ -1722,7 +1725,7 @@ mid:{name:'Now, part 2',what:'Everyday verbs that change a little in the middle,
 help:{name:'Have to, want to, can',what:'Say what you have to do, want to do or can do, with any verb.',steps:[
  {name:'I have to',ts:['must'],vs:HV,ps:AL,sl:()=>[H2('One small phrase, any verb')+PP('Take <b>tengo</b> (I have), add <b>que</b>, then the “to” form. That’s “I have to”.')+RW([['<b class="endh">tengo que</b> pagar','I have to pay'],['<b class="endh">tienes que</b> llamar','you have to call'],['<b class="endh">tenemos que</b> salir','we have to go out']])+TIP('The second verb stays in its “to” form. And don’t forget the <b>que</b>.'),H2('See it in a sentence')+SAYS('{Tengo que ir} al médico.','{I have to go} to the doctor.')+SAYS('Hoy {tenemos que hacer} la compra.','Today {we have to do} the shopping.')]},
  {name:'I want to, I can',ts:['want','can'],vs:HV,ps:AL,sl:()=>[H2('Even easier: no “que”')+RM('You know <b>quiero</b> and <b>puedo</b>.')+PP('Put the “to” form straight after them. Nothing in between.')+RW([['<b class="endh">quiero</b> comer','I want to eat'],['<b class="endh">quieres</b> venir','you want to come'],['<b class="endh">puedo</b> pagar','I can pay'],['<b class="endh">podemos</b> esperar','we can wait']]),H2('Turn it into a question')+PP('Just say it like a question. You don’t need any extra words.')+SAYS('¿{Puedo pagar} con tarjeta?','{Can I pay} by card?')+SAYS('¿{Quieres comer} algo?','{Do you want to eat} something?')]},
- {name:'I should',ts:['should'],vs:HV,ps:AL,sl:()=>[H2('Giving advice')+PP('<b>Debería</b> means “should”. Add the “to” form, and you’re done.')+RW([['<b class="endh">debería</b> dormir','I should sleep'],['<b class="endh">deberías</b> llamar','you should call'],['<b class="endh">deberíamos</b> volver','we should come back']])+TIP('For “should”, “I” and “he / she” use the same word: debería.')+SAYS('Creo que {deberías descansar}.','I think {you should rest}.')]},
+ {name:'I should',ts:['should'],vs:HV,ps:AL,sl:()=>[H2('Giving advice')+PP('<b>Debería</b> means “should”. Add the “to” form, and you’re done.')+RW([['<b class="endh">debería</b> dormir','I should sleep'],['<b class="endh">deberías</b> llamar','you should call'],['<b class="endh">deberíamos</b> volver','we should come back']])+TIP('For “should”, “I” and “he / she / it” use the same word: debería.')+SAYS('Creo que {deberías descansar}.','I think {you should rest}.')]},
  {name:'I have just…',ts:['just'],vs:['comer','comprar','salir','llamar','volver','pagar','hablar','cenar'],ps:AL,sl:()=>[H2('Something you did a moment ago')+PP('Use <b>acabo de</b> and the “to” form. It means “I have just…”.')+RW([['<b class="endh">acabo de</b> comer','I have just eaten'],['<b class="endh">acabas de</b> salir','you have just gone out'],['<b class="endh">acaban de</b> llamar','they have just called']])+TIP('Remember the <b>de</b>. In the Now tense, acabar follows the usual -ar pattern.')]}]},
 like:{name:'Likes and aches',what:'Say what you like, love or need, and what hurts.',steps:[
  {name:'I like, you like',ts:['like'],vs:['gustar','encantar','interesar'],ps:[0,1],sl:()=>[H2('Spanish says it backwards')+PP('You don’t say “I like the beach”. You say “the beach <b>pleases me</b>”.')+SAYS('{Me gusta} la playa.','{I like} the beach.')+TIP('So there’s no “yo gusto”. It’s <b>me gusta</b>.'),H2('Me, or you?')+RW([['<b class="endh">me</b> gusta','I like'],['<b class="endh">te</b> gusta','you like'],['<b class="endh">me</b> encanta','I love'],['<b class="endh">me</b> interesa','I’m interested in']])+PP('Only the little word changes. <b>Gusta</b> stays the same.')+SAYS('¿{Te gusta} el café?','{Do you like} coffee?')]},
@@ -2036,16 +2039,16 @@ for(const k in SCN){const C=SCN[k],L=C.l.map(x=>({w:x[0],es:gapOf(x[1])?gapOf(x[
  MINI['sc_'+k]={name:C.name,after:C.after,scn:k,lines:L,slides:[H2(C.name)+PP('Read it, and tap a line to hear it.')+`<div class="chat">${L.slice(0,h).map(bub).join('')}</div>`,`<div class="chat">${L.slice(h).map(bub).join('')}</div>`+TIP(C.tip)],
  qs:C.l.map((x,i)=>{const g=gapOf(x[1]);return g&&[g.gap,x[2],g.o[0],g.o[1],x[3],x[0]==='T'?'You say':C.who+' says',g.o.slice(2),i?L[i-1]:null]}).filter(Boolean),order:1}}
 for(const k in JOBS){const J=JOBS[k];MINI['jb_'+k]={name:J.name,after:J.after,job:1,slides:[H2(J.name)+PP(J.intro)+RW(J.show),H2('More of its jobs')+RW(J.show2)+TIP(J.tip)],qs:J.q.map(x=>{const g=gapOf(x[0]);return [g.gap,x[1],g.o[0],g.o[1],x[2],'',g.o.slice(2)]})}}
-const kindOf=M=>M.scn?'Real life':M.job?'One verb, many jobs':M.ph?'Things people say':M.pack?'Extra verbs':'Which one?';
+const kindOf=M=>M.basic?'I, you, he, she':M.scn?'Real life':M.job?'One verb, many jobs':M.ph?'Things people say':M.pack?'Extra verbs':'Which one?';
 /* everything that belongs after a unit, in a sensible order */
 const extrasOf=k=>Object.keys(MINI).filter(i=>MINI[i].after===k).sort((a,b)=>rk(MINI[a])-rk(MINI[b]));
-const rk=M=>M.scn?0:M.ph?1:M.job?2:3;
+const rk=M=>M.basic?-1:M.scn?0:M.ph?1:M.job?2:3;
 for(const k in EXL)if(!EXA[k]){EXA[k]=EXP(EXL[k])}
 function lvVerbs(k){if(lvVerbs[k])return lvVerbs[k];if(CU[k])return lvVerbs[k]={pv:[...new Set(CU[k].steps.flatMap(x=>x.vs))],bv:[]};const ok=v=>!(k==='doing'&&NODOING.includes(v.i));
  const P=NEWV[k]?['hablar',...NEWV[k],'comer','vivir']:PATV,B=k==='cmd'?Object.keys(CMD8):COMMON;
  return lvVerbs[k]={pv:P.filter(i=>ok(V_(i))&&!isIrr(V_(i),k)),bv:B.map(V_).filter(v=>v&&ok(v)&&isIrr(v,k)).slice(0,8).map(v=>v.i)}}
 function lvState(){if(!st.lvl)st.lvl={done:{},seen:{}};if(!st.lvl.sd)st.lvl.sd={};return st.lvl}
-const PNM=['I','you','he / she','we','you plural','they'],PCAP=x=>x.charAt(0).toUpperCase()+x.slice(1);
+const PNM=['I','you','he / she / it','we','you plural','they'],PCAP=x=>x.charAt(0).toUpperCase()+x.slice(1);
 function unitSteps(k){if(CU[k])return cuSteps(k);const vos=persons().includes(4),bv=lvVerbs(k).bv;
  let g=k==='cmd'?[[1],[4]]:k==='now'?[[0],[1],[2],[3],[5],[4]]:[[0,1],[2],[3,5],[4]];if(!vos)g=g.filter(x=>!x.includes(4));
  const S=g.map(ps=>({id:k+'.'+ps.join(''),kind:'learn',ps}));
@@ -2082,11 +2085,11 @@ function startLvCheck(k){const all=unitKeys(k,false);
 function openLv(k){setTimeout(vozMore,50);openStep(curStep(k).id)}
 
 function stepBanner(right,n){const x=stepById(st.sess.step);if(!x)return'';const nx=nextStep(x),need=Math.ceil(n*.8);
- if(st.sess.stepPass)return `<div class="gban"><b>Step done ✓</b> ${nx?`Next up: <b>${esc(stepName(nx))}</b>.`:''}${st.sess.goalNow?' It counts for today.':''}</div>`;
+ if(st.sess.stepPass)return `<div class="gban"><b>Step done ✓</b> ${nx?`Next up: <b>${x.k==='now'&&x.id===pronAt().id&&!st.minis.pron?'Yo, tú, él…':esc(stepName(nx))}</b>.`:''}${st.sess.goalNow?' It counts for today.':''}</div>`;
  const nf=new Set(st.sess.items.filter(x=>!x.ok).map(x=>x.k)).size;return `<div class="toast"><b>${right>=n*.6?'Nearly!':'Not there yet.'}</b> Get your ${nf>1?nf+' weak spots':'weak spot'} right twice each and you can move on.</div>`}
 function stepBtns(nw){const x=stepById(st.sess.step);if(!x)return'';const nx=nextStep(x);
  if(nw&&!st.sess.stepPass)return `<div class="btns"><button class="primary" data-a="weakgo">Practise my weak spots</button><button class="ghost" data-a="stepgo" data-v="${x.id}">Do the 10 questions again</button><button class="ghost" data-a="exit">Back to my path</button></div>`;
- const go1=st.sess.stepPass&&nx?`<button class="primary" data-a="openstep" data-v="${nx.id}">${nx.kind==='check'?'Take the unit check':'Next step'}</button>`:`<button class="primary" data-a="stepgo" data-v="${x.id}">${st.sess.stepPass?'Practise this step again':'Try again'}</button>`;
+ const go1=st.sess.stepPass&&x.k==='now'&&x.id===pronAt().id&&!st.minis.pron?`<button class="primary" data-a="mini" data-v="pron">Next: yo, tú, él…</button>`:st.sess.stepPass&&nx?`<button class="primary" data-a="openstep" data-v="${nx.id}">${nx.kind==='check'?'Take the unit check':'Next step'}</button>`:`<button class="primary" data-a="stepgo" data-v="${x.id}">${st.sess.stepPass?'Practise this step again':'Try again'}</button>`;
  return `<div class="btns">${go1}${nw?'<button class="ghost" data-a="weakgo">Practise my weak spots</button>':''}<button class="ghost" data-a="exit">Back to my path</button></div>`}
 function lvBanner(right,n){const S=st.sess,k=S.lvcheck,need=Math.ceil(n*.85);
  if(!S.pass&&S.early){const c=curStep(k);return `<div class="gban">You got <b>${right} of ${n}</b>, and you need ${need} to skip this unit. No problem: the steps teach it one bit at a time.<div class="btns"><button class="primary" data-a="openlv" data-v="${k}">${c.i?'Continue with':'Start with'} “${esc(stepName(c))}”</button><button class="ghost" data-a="exit">Back to my path</button></div></div>`}
@@ -2150,10 +2153,10 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30c';
+const APPVER='2026-12-30d';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
- if(q.has('from')){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
+ if(q.has('from')&&(localStorage.getItem('verbiesta-acct')||!/verbiesta\.com$/.test(location.hostname))){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
 function statsReady(){return STATS_MODE==='test'||!!(PH_TOKEN&&OWNER&&CONTACT)}
 function statsOn(){return statsReady()&&!!(st.set.stats&&st.set.stats.on&&st.set.stats.id)}
 function newId(){try{return crypto.randomUUID()}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)}}
@@ -2169,7 +2172,7 @@ function privBox(){if(!statsReady())return '';const on=statsOn();
  <div class="btns" style="margin-top:12px">${on?'<button class="ghost" data-a="stoff">Turn off</button><button class="ghost" data-a="stdel">Turn off and delete my stats</button>':'<button class="ghost" data-a="styes" data-v="prog">Turn on</button>'}<button class="link" data-a="privacy">What we collect</button></div></section>`}
 function vPrivacy(){const own=OWNER||'[your name]',c=CONTACT||'[contact email]';
  return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="privback" aria-label="Back">‹</button><b>Privacy</b></div>
- <div class="pg"><h3>What we keep</h3><p>Your email address, first name, answers, progress and settings. We need them to sign you in and save your place on any device. If you sign in with Google, we also get your full name and a link to your profile picture. We only email you news if you ask for it.</p></div>
+ <div class="pg"><h3>What we keep</h3><p>Your email address, first name, answers, progress and settings. We need them to sign you in and save your place on any device. We also keep which website or link first brought you here, so we know where people hear about us. If you sign in with Google, we also get your full name and a link to your profile picture. We only email you news if you ask for it.</p></div>
  <div class="pg"><h3>What stays on your device</h3><p>Anything you add in “Make it yours”, like your town.</p></div>
  <div class="pg"><h3>Usage stats, if you say yes</h3><p>When you open the app, which lessons you do and how they go, which verb forms you get wrong, how many days a week you chose, and which website or link first brought you here. They’re linked to a random code, not to your name. We use them to improve Verbiesta, and you can turn them off in Settings.</p></div>
  <div class="pg"><h3>Who stores it</h3><p>Supabase stores accounts and PostHog stores usage stats, both on servers in Germany. Resend sends the sign-in emails, and Google handles sign-in if you choose it. The website is hosted by GitHub, which sees your internet address when you visit. Feedback goes through a Google form. These are US companies.</p></div>
@@ -2187,7 +2190,7 @@ function acKeep(x){AC=x;try{x?localStorage.setItem(AK,JSON.stringify(x)):localSt
 async function acReq(path,o){o=o||{};const h={apikey:SB_KEY,'Content-Type':'application/json'};if(o.auth)h.Authorization='Bearer '+await acToken();if(o.prefer)h.Prefer=o.prefer;
  const r=await fetch(SB_URL+path,{method:o.m||'POST',headers:h,body:o.b===undefined?undefined:JSON.stringify(o.b),keepalive:!!o.last&&JSON.stringify(o.b||'').length<60000}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const e=new Error((j&&(j.error_code||j.code||j.msg||j.message))||'http '+r.status);e.status=r.status;throw e}return j}
-function acSet(j){acKeep({t:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,e:(j.user&&j.user.email)||(AC&&AC.e)||'',id:(j.user&&j.user.id)||(AC&&AC.id)||'',at:(AC&&AC.at)||0,u:(AC&&AC.u)||'',d:(AC&&AC.d)||0,news:AC?AC.news:undefined})}
+function acSet(j){acKeep({t:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,e:(j.user&&j.user.email)||(AC&&AC.e)||'',id:(j.user&&j.user.id)||(AC&&AC.id)||'',from:(AC&&AC.from)||undefined,at:(AC&&AC.at)||0,u:(AC&&AC.u)||'',d:(AC&&AC.d)||0,news:AC?AC.news:undefined})}
 let acRef=null;async function acToken(){if(AC.x-Date.now()>60000)return AC.t;
  if(!acRef)acRef=acReq('/auth/v1/token?grant_type=refresh_token',{b:{refresh_token:AC.r}}).then(acSet).catch(e=>{if(e.status===400||e.status===401||e.status===403){acKeep(null);st.ac={msg:'You’ve been signed out. Sign in again to keep saving.'}}throw e}).finally(()=>{acRef=null});
  await acRef;return AC.t}
@@ -2207,8 +2210,8 @@ let acQuiet=0;
 async function acSync(last){if(!acIn()||acBusy||!acOn())return false;acBusy=true;let ok=false;
  try{const id=encodeURIComponent(AC.id),q='/rest/v1/progress?user_id=eq.'+id+'&select=',h=await acReq(q+'updated_at,news',{m:'GET',auth:1}),row=h&&h[0];
   if(row&&AC.news===undefined)AC.news=row.news;
-  if(row&&row.updated_at!==AC.u){const f=await acReq(q+'data',{m:'GET',auth:1});if(f&&f[0]&&f[0].data)acApply(acMerge(acData(),f[0].data));AC.d=1}
-  if(!row||AC.d){AC.d=0;const b={user_id:AC.id,data:acData(),updated_at:new Date().toISOString()};if(AC.news!==undefined&&(!row||AC.news!==row.news)){b.news=!!AC.news;b.news_at=AC.news?b.updated_at:null}
+  if(row&&row.updated_at!==AC.u){const f=await acReq(q+'data',{m:'GET',auth:1});if(f&&f[0]&&f[0].data&&f[0].data.from)AC.from=f[0].data.from;if(f&&f[0]&&f[0].data)acApply(acMerge(acData(),f[0].data));AC.d=1}
+  if(!row||AC.d){AC.d=0;if(!row)AC.from=SRC;const b={user_id:AC.id,data:Object.assign(acData(),AC.from?{from:AC.from}:{}),updated_at:new Date().toISOString()};if(AC.news!==undefined&&(!row||AC.news!==row.news)){b.news=!!AC.news;b.news_at=AC.news?b.updated_at:null}
    try{const w=await acReq('/rest/v1/progress?on_conflict=user_id&select=updated_at',{auth:1,last,prefer:'resolution=merge-duplicates,return=representation',b});AC.u=w&&w[0]?w[0].updated_at:''}catch(e){if(AC)AC.d=1;throw e}}
   AC.at=Date.now();ok=true}catch(e){}
  if(AC)acKeep(AC);acBusy=false;if(ok&&st.tab==='ob'&&st.set.prof)go('home');else if(st.tab==='account'||st.tab==='home')render();return ok}
@@ -2423,8 +2426,8 @@ function vListen(){const L=st.ls;if(!L)return vHub();const n=L.it.length;
  ${d?`<button class="bigbtn pri" data-a="lsnext">${L.i+1<n?'Next':'See how I did'}</button>`:L.show?'':`<button class="link" style="align-self:center;padding:10px" data-a="lsshow">Can’t listen now? Show the words</button>`}</div>`}
 /* ---------- speed round ---------- */
 function speedKeys(){return mixKeys().filter(k=>st.lok[k]>0&&!isSub(k.split('|')[1]))}
-function spQ(){const S=st.sp,K=S.K;for(let n=0;n<60;n++){const k=K[Math.floor(Math.random()*K.length)];if(S.last.includes(k))continue;const [vi,t,ps]=k.split('|'),p=+ps,v=V_(vi),a=forms(v,t,false)[p],e=eng(v,t,p),c=[a],es_=[e];
-  const add=z=>{if(c.length>2)return;const [i2,t2,p2]=z.split('|');if((t==='did'&&t2==='was')||(t==='was'&&t2==='did'))return;const w=V_(i2),f=forms(w,t2,false)[+p2],g=eng(w,t2,+p2);if(!f||c.some(y=>plain(y)===plain(f))||es_.includes(g)||(i2!==vi&&['ser','estar'].includes(i2)&&['ser','estar'].includes(vi)))return;c.push(f);es_.push(g)};
+function spQ(){const S=st.sp,K=S.K;for(let n=0;n<60;n++){const k=K[Math.floor(Math.random()*K.length)];if(S.last.includes(k))continue;const [vi,t,ps]=k.split('|'),p=+ps,v=V_(vi),a=forms(v,t,false)[p],e=engL(v,t,p),c=[a],es_=[e];
+  const add=z=>{if(c.length>2)return;const [i2,t2,p2]=z.split('|');if((t==='did'&&t2==='was')||(t==='was'&&t2==='did'))return;const w=V_(i2),f=forms(w,t2,false)[+p2],g=engL(w,t2,+p2);if(!f||c.some(y=>plain(y)===plain(f))||es_.includes(g)||(i2!==vi&&['ser','estar'].includes(i2)&&['ser','estar'].includes(vi)))return;c.push(f);es_.push(g)};
   const all=S.A.slice().sort(()=>Math.random()-.5);all.filter(z=>z.startsWith(vi+'|')).forEach(add);all.filter(z=>z.split('|')[1]===t).forEach(add);if(c.length<3)continue;
   S.last=S.last.concat(k).slice(-Math.min(8,K.length-3));return{k,e,a,o:c.sort(()=>Math.random()-.5),lab:TL[t].label}}return null}
 function openSpeed(){st.sp={ph:'ready'};go('speed')}
@@ -2475,12 +2478,16 @@ const spk=()=>st.set.spk||(st.set.spk={l:0,up:0,dn:0});
 function spkAns(ok){const S=spk();if(ok){S.dn=0;if(++S.up>=5&&S.l<2){S.l++;S.up=0}}else{S.up=0;if(++S.dn>=2&&S.l>0){S.l--;S.dn=0}}}
 const firstBit=x=>{const w=x.split(' ');return w.slice(0,w.length>4?2:1).join(' ')+'…'};
 /* ---------- path ---------- */
+const pronAt=()=>{const L=unitSteps('now').filter(x=>x.kind==='learn');return L[L.length-1]};
+const pronOpen=()=>lvState().done.now||stepDone(pronAt());
+function pronNode(){const d=st.minis.pron,on=pronOpen(),w='<svg class="trail'+(d?'':' off')+'" viewBox="0 0 260 30" aria-hidden="true"><path d="M130 2V28"/></svg>';
+ return `<button class="node mini ${d?'done':on?'':'lock'}" data-a="${on?'mini':'pronlock'}" data-v="pron" aria-label="Lesson: yo, tú, él"><span class="ring"><span class="ic">${d?PIC.tick:on?PIC.star:PIC.lock}</span></span><b>Yo, tú, él…</b><small>${d?'Done · tap to do again':on?'Short lesson':''}</small></button>`+w}
 function extraNode(k){const X=extrasOf(k).filter(i=>!MINI[i].hide);if(!X.length)return '';const nx=X.find(i=>!st.minis[i]),d=X.filter(i=>st.minis[i]).length,id=nx||X[0],M=MINI[id];
  return `<button class="node mini${nx?'':' done'}" style="transform:translateX(60px)" data-a="${nx?'mini':'real'}" data-v="${id}"><span class="ring"><span class="ic">${nx?(M.scn?PIC.chat:PIC.star):PIC.tick}</span></span><b>${nx?M.name:'Real Spanish'}</b><small>${nx?`${kindOf(M)} · ${d+1} of ${X.length}`:`All ${X.length} done · see them`}</small></button>`}
 /* everything outside the main path, in one place */
-function vReal(){const u=LEVELS.filter(l=>lvState().done[l.k]).map(l=>l.k),sec=[['Real life','Short conversations, then you say your side.',M=>M.scn],['One verb, many jobs','Everyday verbs that do much more than you’d think.',M=>M.job],['Things people say','Learn these whole and you’ll sound like a local.',M=>M.ph],['Which one?','Pairs that are easy to mix up.',M=>!M.scn&&!M.job&&!M.ph&&!M.pack]];
+function vReal(){const u=LEVELS.filter(l=>lvState().done[l.k]).map(l=>l.k),sec=[['I, you, he, she','The Spanish words for them, and when to say them.',M=>M.basic],['Real life','Short conversations, then you say your side.',M=>M.scn],['One verb, many jobs','Everyday verbs that do much more than you’d think.',M=>M.job],['Things people say','Learn these whole and you’ll sound like a local.',M=>M.ph],['Which one?','Pairs that are easy to mix up.',M=>!M.scn&&!M.job&&!M.ph&&!M.pack&&!M.basic]];
  return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="exit" aria-label="Back">‹</button><b>Real Spanish</b></div><p style="margin:0">What people really say. More opens as you finish each unit.</p>
- ${sec.map(([h,d,f])=>{const X=LEVELS.flatMap(l=>extrasOf(l.k)).filter(i=>f(MINI[i])),o=X.filter(i=>u.includes(MINI[i].after)),n=X.filter(i=>st.minis[i]).length;return `<section class="pg"><h3>${h}</h3><p class="muted" style="margin:4px 0 10px">${d} ${n} of ${X.length} done.</p><div class="tops">${X.map(i=>{const M=MINI[i],on=u.includes(M.after);return `<button data-a="mini" data-v="${i}" ${on?'':'disabled style="opacity:.5"'}><span>${M.name}${on?'':`<small>After unit ${lvNum(M.after)}</small>`}</span><span class="tk">${st.minis[i]?'✓':''}</span></button>`}).join('')}</div></section>`}).join('')}</div>`}
+ ${sec.map(([h,d,f])=>{const X=LEVELS.flatMap(l=>extrasOf(l.k)).filter(i=>f(MINI[i])),o=X.filter(i=>u.includes(MINI[i].after)),n=X.filter(i=>st.minis[i]).length;return `<section class="pg"><h3>${h}</h3><p class="muted" style="margin:4px 0 10px">${d} ${n} of ${X.length} done.</p><div class="tops">${X.map(i=>{const M=MINI[i],on=u.includes(M.after)||(M.basic&&pronOpen());return `<button data-a="mini" data-v="${i}" ${on?'':'disabled style="opacity:.5"'}><span>${M.name}${on?'':`<small>After unit ${lvNum(M.after)}</small>`}</span><span class="tk">${st.minis[i]?'✓':''}</span></button>`}).join('')}</div></section>`}).join('')}</div>`}
 const nextReal=()=>{for(const l of LEVELS)if(lvState().done[l.k])for(const i of extrasOf(l.k))if(!st.minis[i])return i;return null};
 function vPath(){const ci=lvIndex(),wp=weakPool(),t=st.toast;st.toast='';
  return `<div class="scr"><div class="htop"><h2 class="big" style="flex:1">Your path</h2><div class="dots small">${dots()}</div></div>
@@ -2490,7 +2497,7 @@ function vPath(){const ci=lvIndex(),wp=weakPool(),t=st.toast;st.toast='';
  <div class="path">${LEVELS.map((l,i)=>{const I=l.soon?null:lvInfo(l.k),st_=l.soon?'lock':I.done?'done':i===ci?'cur':'lock';
   if(st_==='cur'){const S=unitSteps(l.k),c=curStep(l.k);
    return `<div class="unith"><span class="ring sm">${ring(I.pct,'var(--pica)')}<span class="ic">${PIC[l.ic]}</span></span><span><span class="chip">Unit ${i+1}</span><b>${lvName(l.k)}</b><small>${S.filter(stepDone).length} of ${S.length} steps done</small></span></div>`+S.map((x,j)=>{const d=stepDone(x),cur=x.id===c.id,off=[0,70,0,-70][j%4],nx=[0,70,0,-70][(j+1)%4],cls=d?'done':cur?'cur':'lock';
-    return `<button class="node stp ${cls}" style="--x:${off}px;transform:translateX(var(--x))" data-a="${d?'stepgo':cur?'openstep':'lockstep'}" data-v="${x.id}" aria-label="Step ${j+1}: ${esc(stepName(x))}"><span class="ring">${cls==='lock'?'':ring(d?100:0,d?'var(--olive)':'var(--sunny)')}<span class="ic">${d?PIC.tick:cls==='lock'?PIC.lock:x.kind==='check'?PIC.star:PIC[l.ic]}</span></span><b>${esc(stepName(x))}</b><small>${d?'Done · tap to practise':cur?(x.kind==='check'?'20 questions to finish the unit':'Start here'):''}</small></button>`+(j<S.length-1?`<svg class="trail${d?'':' off'}" viewBox="0 0 260 30" aria-hidden="true"><path d="M${130+off} 2C${130+off} 18 ${130+nx} 12 ${130+nx} 28"/></svg>`:'')}).join('')}
+    return `<button class="node stp ${cls}" style="--x:${off}px;transform:translateX(var(--x))" data-a="${d?'stepgo':cur?'openstep':'lockstep'}" data-v="${x.id}" aria-label="Step ${j+1}: ${esc(stepName(x))}"><span class="ring">${cls==='lock'?'':ring(d?100:0,d?'var(--olive)':'var(--sunny)')}<span class="ic">${d?PIC.tick:cls==='lock'?PIC.lock:x.kind==='check'?PIC.star:PIC[l.ic]}</span></span><b>${esc(stepName(x))}</b><small>${d?'Done · tap to practise':cur?(x.kind==='check'?'20 questions to finish the unit':'Start here'):''}</small></button>`+(j<S.length-1?`<svg class="trail${d?'':' off'}" viewBox="0 0 260 30" aria-hidden="true"><path d="M${130+off} 2C${130+off} 18 ${130+nx} 12 ${130+nx} 28"/></svg>`:'')+(l.k==='now'&&x.id===pronAt().id?pronNode():'')}).join('')}
   const sub=l.soon?'Coming soon':st_==='done'?'Done · tap to practise':esc(CU[l.k]?CU[l.k].what:TL[l.k].ex[0]);
   return `<button class="node ${st_}" data-a="${l.soon?'soon':st_==='done'?'lvround':'locked'}" data-v="${l.k}" aria-label="Unit ${i+1}: ${lvName(l.k)}"><span class="ring">${st_==='lock'?'':ring(I.pct,'var(--olive)')}<span class="ic">${st_==='done'?PIC.tick:st_==='lock'?PIC.lock:PIC[l.ic]}</span></span><b>Unit ${i+1} · ${lvName(l.k)}</b><small>${sub}</small></button>`+(I&&I.done?extraNode(l.k):'')}).join('')}</div>
  ${unlocked().length>1||lvInfo('now').done?'<button class="bigbtn sec" data-a="free">Practise my unlocked tenses</button>':''}
@@ -2527,7 +2534,7 @@ have:{t:'What you’ve done (in Spain, usually anything from today or this week)
 was:{t:'How things used to be, or what you did again and again',ex:[['{Vivía} en Manchester.','{I used to live} in Manchester.'],['Siempre comíamos tarde.','We always used to eat late.'],['Llovía mucho.','It was raining a lot.'],['Cuando era pequeño, jugaba al fútbol.','When I was little, I used to play football.']],
  rem:'Back to the trick you know from hablo and hablé: take off the -ar. This time, add <b style="white-space:nowrap">-aba</b>.',mk:[['hablar','ar','habl','aba','hablaba','I used to speak']],how:'Use it for things that went on for a while, or kept happening: “I used to…” or “I was …ing”.',
  try:{q:'comer means “to eat”. How do you say “I used to eat”?',a:'comía',o:['comaba','comía','comí'],why:'-er and -ir verbs take -ía instead of -aba: com + ía = comía.'},
- tbl:'Good news: “I” and “he” or “she” are the same here. Hablaba means both “I used to speak” and “she used to speak”.'},
+ tbl:'Good news: “I” and “he”, “she” or “it” are the same here. Hablaba means both “I used to speak” and “she used to speak”.'},
 will:{t:'What will happen',ex:[['{Te llamaré} luego.','{I’ll call you} later.'],['Mañana lloverá.','It will rain tomorrow.'],['¿Vendrás?','Will you come?'],['Viajaremos en verano.','We’ll travel in the summer.']],
  rem:'Until now you’ve mostly taken the -ar off. This time is different: <b>keep the whole “to” form</b>, hablar, and add to the end.',mk:[['hablar','','hablar','é','hablaré','I will speak']],how:'Keep hablar as it is, and add <b style="white-space:nowrap">-é</b>: hablar<b>é</b> means “I will speak”.',
  try:{q:'comer means “to eat”. How do you say “I will eat”?',a:'comeré',o:['comé','comeré','comí'],why:'Keep the whole of comer and add -é: comer + é = comeré. The same endings for -ar, -er and -ir verbs.'},
@@ -2537,7 +2544,7 @@ would:{t:'What you would do, and being polite',ex:[['{Me gustaría} un café.','
  try:{q:'comer means “to eat”. How do you say “I would eat”?',a:'comería',o:['comía','comería','comeré'],why:'Keep the whole of comer and add -ía: comer + ía = comería. (Comía, without the r, is “I used to eat”.)'},
  tbl:'If you know “I used to” (hablaba, comía), notice: comía is “I used to eat”, comería is “I would eat”. The r makes the difference.'},
 cmd:{t:'Telling a friend to do something',ex:[['¡{Espera} un momento!','{Wait} a moment!']],
- rem:'Remember <b>habla</b> (he or she speaks)? You already know this one.',mk:[['hablar','ar','habl','a','habla','speak!']],how:'It’s the same as the “he / she” form in Now. On its own, it tells a friend what to do: <b>¡Habla!</b>',tbl:''},
+ rem:'Remember <b>habla</b> (he / she / it speaks)? You already know this one.',mk:[['hablar','ar','habl','a','habla','speak!']],how:'It’s the same as the “he / she / it” form in Now. On its own, it tells a friend what to do: <b>¡Habla!</b>',tbl:''},
 wish:{t:'Hopes, wishes and things that matter',ex:[['Ojalá {venga} Ana.','I hope Ana {comes}.']],
  rem:'Remember <b>hablo</b> (I speak)? Take off the -o, then swap the vowel.',mk:[['hablo','o','habl','e','hable','(that) I speak']],how:'-ar verbs get an <b>e</b>. -er and -ir verbs get an <b>a</b>: como becomes <b>coma</b>. You’ll see it after words like <b>ojalá</b> (I hope) and <b>es importante que</b>.',tbl:''}};
 function lesTbl(k){const d=LES[k],ws=['hablar','comer','vivir'],w=(st.lesson&&st.lesson.w)||'hablar',v=V_(w);
@@ -2545,16 +2552,16 @@ function lesTbl(k){const d=LES[k],ws=['hablar','comer','vivir'],w=(st.lesson&&st
  const hi=(f)=>{const base=w.slice(0,-2);if(k==='going'){const i=f.indexOf(' a ');return '<b class="endh">'+esc(f.slice(0,i))+'</b>'+esc(f.slice(i))}if(k==='will'||k==='would'){const i=f.indexOf(w);return i>=0?esc(f.slice(0,i+w.length))+'<b class="endh">'+esc(f.slice(i+w.length))+'</b>':esc(f)}
   const i=f.lastIndexOf(base);return i>=0?esc(f.slice(0,i+base.length))+'<b class="endh">'+esc(f.slice(i+base.length))+'</b>':esc(f)};
  return `<h2 class="big">Now everyone else</h2><div class="wtabs">${ws.map(x=>`<button class="wt${x===w?' on':''}" data-a="lesw" data-v="${x}">${x}</button>`).join('')}</div>
- <div class="ptbl">${persons(k).map(p=>`<div class="prow"><span class="es">${hi(F[p])}</span><span class="muted">${esc(eng(v,k,p))}</span></div>`).join('')}</div><p style="margin:2px 0 0">${d.tbl}</p>`}
+ <div class="ptbl">${persons(k).map(p=>`<div class="prow"><span class="es">${hi(F[p])}</span><span class="muted">${esc(engL(v,k,p))}</span></div>`).join('')}</div><p style="margin:2px 0 0">${d.tbl}</p>`}
 function hashSort(a,seed){const h=x=>{let n=0;for(const c of seed+x)n=(n*31+c.charCodeAt(0))|0;return n};return a.slice().sort((x,y)=>h(x)-h(y))}
 const KINDS=['hablar','comer','vivir'];
 function endOf(w,k,p){const f=forms(V_(w),k,false)[p];if(k==='will'||k==='would')return f.slice(w.length);const l=f.split(' ').pop();return k==='going'?'':l.slice(w.length-2)}
 function kinds(k,p){return `<div class="ptbl">${KINDS.map(w=>{const v=V_(w),f=forms(v,k,false)[p],e=endOf(w,k,p),cut=w.slice(-2),aux=f.includes(' ')?f.split(' ')[0]:'';
   const how=k==='going'?`Put <b>${esc(aux)} a</b> in front`:k==='will'||k==='would'?`Keep it all, add <b>-${esc(e)}</b>`:`Take off -${cut}, add <b>-${esc(e)}</b>${aux?`, put <b>${esc(aux)}</b> in front`:''}`;
   const from=k==='going'||k==='will'||k==='would'?w:`${w.slice(0,-2)}<s>${cut}</s>`;
-  return `<div class="kind"><span class="tag">-${cut}</span><span class="ln"><span class="es">${from}</span> → ${hiAns(v,k,p)}</span><span class="do">${how} · ${esc(eng(v,k,p))}</span></div>`}).join('')}</div>`}
+  return `<div class="kind"><span class="tag">-${cut}</span><span class="ln"><span class="es">${from}</span> → ${hiAns(v,k,p)}</span><span class="do">${how} · ${esc(engL(v,k,p))}</span></div>`}).join('')}</div>`}
 function kindNote(k,p){const e=KINDS.map(w=>endOf(w,k,p)),fs=KINDS.map(w=>forms(V_(w),k,false)),all=x=>e.every(y=>plain(y).endsWith(x)),o=[],b=x=>`<b style="white-space:nowrap">-${x}</b>`,
- who=['“I”','“you”','“he” or “she”','“we”','“you plural”','“they”'][p],lead=k==='cmd'?`When you’re telling ${p===1?'one friend':'several people'} to do something, `:`When you’re talking about ${who} in the ${TL[k].label}${k==='wish'?'':' tense'}, `;
+ who=['“I”','“you”','“he”, “she” or “it”','“we”','“you plural”','“they”'][p],lead=k==='cmd'?`When you’re telling ${p===1?'one friend':'several people'} to do something, `:`When you’re talking about ${who} in the ${TL[k].label}${k==='wish'?'':' tense'}, `;
  if(k==='going')return lead+'all three kinds work the same way. The verb at the end stays in its “to” form.';
  if(k==='doing'||k==='have')return p===0?`In the ${TL[k].label} tense, -er and -ir verbs normally share an ending: ${b(e[1])}.`:`Only the first word changes for ${who}. In the ${TL[k].label} tense, the second word is the same for everyone.`;
  if(e[0]===e[1]&&e[1]===e[2])o.push(lead+`all three kinds normally get the same ending: ${b(e[0])}.`);
@@ -2571,12 +2578,12 @@ function lesTry(x){const k=x.k;
   return L.T={id:x.id,q:`Fill the gap for “${(a.le?a.le+' ':'')+a.e+(a.oe?' '+a.oe:'')}”: ${(a.ls?a.ls+' ':'')+(a.who?a.who+' ':'')}___${a.os?' '+a.os:''}`,a:an,o,why:`It’s ${an}${a.os?' '+a.os:''}.`}}
  if(x.kind==='odd'){const vi=x.vs[0],v=V_(vi),fs=forms(v,k,false),rg=forms(v,k,true);let p=taughtP(k).find(q=>fs[q]!==rg[q]);if(p==null)p=0;
   const a=fs[p],o=[a,rg[p],fs[p===0?2:0],forms(v,'now',false)[2],vi].filter((y,i,A)=>y&&y!=='sí'&&A.indexOf(y)===i).slice(0,3);
-  return{q:`${vi} means “${v.gl.split(' / ').map(z=>'to '+z).join(' / ')}”. How do you say “${eng(v,k,p)}”?`,a,o:hashSort(o,x.id),why:`It’s a rule-breaker: ${a}, not ${rg[p]}.`}}
+  return{q:`${vi} means “${v.gl.split(' / ').map(z=>'to '+z).join(' / ')}”. How do you say “${engL(v,k,p)}”?`,a,o:hashSort(o,x.id),why:`It’s a rule-breaker: ${a}, not ${rg[p]}.`}}
  const p=x.ps[x.ps.length>1?1:0],v=V_('beber'),a=forms(v,k,false)[p],h=forms(V_('hablar'),k,false)[p];
  let wrongEnd;if(a.includes(' '))wrongEnd=a.split(' ')[0]+' '+(k==='doing'?'bebando':k==='have'?'bebado':'bebo');else{const hs=(k==='will'||k==='would')?'hablar':'habl',cs='beb';wrongEnd=cs+h.slice(hs.length)}
  const o=[a,wrongEnd,forms(v,k,false)[p===0?2:0],'beber'].filter((y,i,A)=>y&&A.indexOf(y)===i).slice(0,3);
  const why=a.includes(' ')?`It’s ${a}.`:(k==='will'||k==='would')?`Keep the whole of beber, then add the ending: ${a}.`:(a.slice(3)!==h.slice(4)?`It’s an -er verb: beb + ${a.slice(3)} = ${a}.`:`Same ending for every kind: beb + ${a.slice(3)} = ${a}.`);
- return{q:`beber means “to drink”. How do you say “${eng(v,k,p)}”?`,a,o:hashSort(o,x.id),why}}
+ return{q:`beber means “to drink”. How do you say “${engL(v,k,p)}”?`,a,o:hashSort(o,x.id),why}}
 function vLesson(){const L=st.lesson||{k:'now',slide:0},k=L.k,d=LES[k],n=L.slide;
  const x=(L.step&&stepById(L.step))||unitSteps(k)[0];if(!L.step)L.step=x.id;
  const ex=exRow;
@@ -2594,7 +2601,7 @@ function vLesson(){const L=st.lesson||{k:'now',slide:0},k=L.k,d=LES[k],n=L.slide
   const H=V_('hablar'),used=['trabajar','beber','vivir'].map(w=>{const inU=lvVerbs(k).pv.filter(i=>i.slice(-2)===w.slice(-2)&&!['hablar','comer','vivir'].includes(i)&&!(k==='doing'&&NODOING.includes(i)));return V_(inU[0]||w)});
   if(first)sl.push(`<h2 class="big">${d.first?'Make “I speak”':'How it works'}</h2>${d.rem?`<div class="rem">${d.rem}</div>`:''}${d.mk.map(mk).join('')}<p style="margin:0">${d.how}</p>`);
   x.ps.forEach((p,j)=>{const know=first&&!j?null:j?x.ps[j-1]:(q=>q&&q[q.length-1])(unitSteps(k).filter(y=>y.kind==='learn'&&y.i<x.i).map(y=>y.ps).pop()),pf=know==null?null:forms(H,k,false)[know];
-   const intro=pf?`<div class="rem">You know <b>${esc(pf)}</b> (${esc(k==='cmd'?'speak!':eng(H,k,know).replace('(that) ',''))}). For “${PNM[p]}”, ${pf.includes(' ')?'change the first word':'change the ending'}:</div>`:`<p style="margin:0">Spanish has three kinds of verb. Here’s what each one does ${k==='cmd'?`when you tell ${p===1?'one friend':'several people'} to do something`:`for “${esc(PNM[p])}” in the ${TL[k].label}${k==='wish'?'':' tense'}`}:</p>`;
+   const intro=pf?`<div class="rem">You know <b>${esc(pf)}</b> (${esc(k==='cmd'?'speak!':engL(H,k,know).replace('(that) ',''))}). For “${PNM[p]}”, ${pf.includes(' ')?'change the first word':'change the ending'}:</div>`:`<p style="margin:0">Spanish has three kinds of verb. Here’s what each one does ${k==='cmd'?`when you tell ${p===1?'one friend':'several people'} to do something`:`for “${esc(PNM[p])}” in the ${TL[k].label}${k==='wish'?'':' tense'}`}:</p>`;
    sl.push(`<h2 class="big">${lvName(k)}: “${esc(PNM[p])}”</h2>${intro}${kinds(k,p)}<div class="rem nb">${kindNote(k,p)}</div>`)});
   {const p=x.ps[x.ps.length-1];sl.push(`<h2 class="big">See it in a sentence</h2><p class="muted" style="margin:0">One of each kind. <b class="vb">The verb</b> is in pink. Tap to hear it.</p>${used.map(v=>ex(...exM(v,k,p))).join('')}<div class="rem nb">${kindNote(k,p)}</div>`)}
  } else {
@@ -2609,7 +2616,7 @@ function vLesson(){const L=st.lesson||{k:'now',slide:0},k=L.k,d=LES[k],n=L.slide
 
 /* ---------- which one? ---------- */
 function startMini(id){need('mini');if(MINI[id].pack&&(!packsOpen()||(MINI[id].pack>1&&!packDone(MINI[id].pack-1)))){go('packs');return}
- const M=MINI[id],bad=x=>!st.set.vos&&/^(sois|queréis)$/i.test([x[2],x[3]].find(y=>/^(sois|queréis)$/i.test(y))||'');
+ const M=MINI[id],bad=x=>!st.set.vos&&[x[2],x[3]].some(y=>/^(sois|queréis|vosotr[oa]s)$/i.test(y));
  if(id==='')return;let qq=M.qs.filter(x=>!bad(x));if(!M.order)qq=qq.sort(()=>Math.random()-.5).slice(0,10);const qs=qq.map(x=>({x,o:[x[2],x[3]].concat(x[6]||[]).sort(()=>Math.random()-.5),pick:null}));
  st.mn={id,s:0,n:M.slides.length,qs,first:qs.length};track('extra_start',{lesson:id});go('mini')}
 function fitA(h,a){a=a.replace(/…\??$/,'');return /[^.—¿¡?!\s]\s*$/.test(h)?a.charAt(0).toLowerCase()+a.slice(1):a}
@@ -2622,6 +2629,7 @@ function miniPick(o){const m=st.mn,q=m.qs[m.s-m.n];if(q.pick)return;q.pick=o;con
 function miniNext(){const m=st.mn;m.s++;if(m.s-m.n>=m.qs.length&&!m.done){m.done=true;const r=m.qs.filter(q=>!q.again&&q.pick===q.x[2]).length;st.minis[m.id]=Date.now();const k=dayKey(Date.now());st.rounds[k]=(st.rounds[k]||0)+1;track('extra_done',{lesson:m.id,right:r,of:m.first});save()}render();window.scrollTo(0,0)}
 function miniNextBtns(id,M){if(M.scn)return `<button class="bigbtn pri" data-a="talk" data-v="${id}">Now say it out loud</button><button class="bigbtn sec" data-a="exit">Back to my path</button><button class="link" style="align-self:center" data-a="mini" data-v="${id}">Do it again</button>`;
  if(M.pack)return `<button class="bigbtn pri" data-a="packgo" data-v="${M.pack}">Use them in sentences</button><button class="bigbtn sec" data-a="packs">Back to extra verbs</button>`;
+ if(M.basic&&!lvState().done.now)return `<button class="bigbtn pri" data-a="openlv" data-v="now">Next: ${esc(stepName(curStep('now')))}</button><button class="bigbtn sec" data-a="exit">Back to my path</button><button class="link" style="align-self:center" data-a="mini" data-v="${id}">Do it again</button>`;
  const nx=M.after&&extrasOf(M.after).find(i=>!st.minis[i]);return `${nx?`<button class="bigbtn pri" data-a="mini" data-v="${nx}">Next: ${MINI[nx].name}</button><button class="bigbtn sec" data-a="exit">Back to my path</button>`:'<button class="bigbtn pri" data-a="exit">Back to my path</button>'}<button class="link" style="align-self:center" data-a="mini" data-v="${id}">Do it again</button>`}
 /* say your side of the conversation */
 function startTalk(id){st.tk={id,i:0,open:false};go('talk');talkOn()}
@@ -2633,7 +2641,7 @@ function vTalk(){const t=st.tk;if(!t||!MINI[t.id])return vPath();const M=MINI[t.
  ${end?'<div class="gban"><b>¡Muy bien!</b> You’ve just had a whole conversation in Spanish.</div><button class="bigbtn pri" data-a="talkagain">Do it again, faster</button><button class="bigbtn sec" data-a="exit">Back to my path</button>':t.open?'<button class="bigbtn pri" data-a="talknext">Next</button>':`<button class="bigbtn pri" data-a="talkshow">I’ve said it. Show me</button>${t.hint===t.i?`<p class="starth" style="text-align:center">It starts like this: <b>${esc(firstBit(l.es))}</b></p>`:'<button class="link" style="align-self:center;padding:10px" data-a="talkhint">Give me a hint</button>'}`}</div>`}
 function vMini(){const m=st.mn;if(!m)return vPath();const M=MINI[m.id],tot=m.n+m.qs.length;
  const top=`<div class="ptop"><button class="xbtn" data-a="${m.s&&!m.done?'miniback':'exit'}" aria-label="${m.s&&!m.done?'Back':'Close'}">${m.s&&!m.done?'‹':'✕'}</button><div class="pbar"><i style="width:${Math.min(100,(m.s+1)/tot*100).toFixed(0)}%"></i></div>${m.s&&!m.done?'<button class="xbtn" data-a="exit" aria-label="Close">✕</button>':''}</div>`;
- if(m.s<m.n)return `<div class="scr">${top}<div class="slide">${m.s?'':`<span class="chip" style="align-self:flex-start">Extra lesson · ${M.name}</span>`}${M.slides[m.s]}</div><button class="bigbtn pri" data-a="mininext">${m.s===m.n-1?`Start: ${m.first} questions`:'Next'}</button></div>`;
+ if(m.s<m.n)return `<div class="scr">${top}<div class="slide">${m.s||M.basic?'':`<span class="chip" style="align-self:flex-start">Extra lesson · ${M.name}</span>`}${M.basic?M.slides[m.s].replace(st.set.vos?/<!--l-->.*?<!--\/l-->/g:/<!--v-->.*?<!--\/v-->/g,''):M.slides[m.s]}</div><button class="bigbtn pri" data-a="mininext">${m.s===m.n-1?`Start: ${m.first} questions`:'Next'}</button></div>`;
  const i=m.s-m.n;
  if(i>=m.qs.length){const r=m.qs.filter(q=>!q.again&&q.pick===q.x[2]).length;return `<div class="scr">${top}<div style="text-align:center;padding:20px 0"><div class="okcircle">${PIC.tick}</div><h2 class="big">Lesson done ✓</h2><p style="margin:8px 0 0">${r} of ${m.first} right first time${r<m.first?', and you went over the rest':''}. It counts for today.</p></div><div class="grow"></div>${miniNextBtns(m.id,M)}</div>`}
  const q=m.qs[i],[es_,en,a,,why,to,,pv]=q.x,h=es_.split('___'),ok=q.pick===a,fit=o=>M.ph&&es_!=='___'?fitA(h[0],o):o,exa=miniEx(m.id,q.x);
@@ -2685,7 +2693,7 @@ function newCard(){const ks=openUnits().flatMap(k=>unitKeys(k,true));
  if(!ks.length){st.cd=null;return null}
  const k=ks[Math.floor(Math.random()*ks.length)];st.cd={k,flip:false};if(st.set.cmode==='say'){const L=spk().l,kn=ks.filter(z=>stage(z)>=1),z=L<2&&kn.length>8?kn[Math.floor(Math.random()*kn.length)]:k,[vi,t,p]=z.split('|');st.cd.k=z;st.cd.lv=L;st.cd.q=dress(useHouse({v:vi,t,p:+p,k:z}));if(L===1&&!isSub(t)&&t!=='cmd'&&t!=='wish')st.cd.q.ld=['','']}return st.cd}
 function vCards(){const say_=st.set.cmode==='say',cd=st.cd&&!!st.cd.q===say_?st.cd:newCard();if(!cd)return `<div class="scr"><h2 class="big">Speak</h2><div class="empty">Finish your first step and your cards appear here.</div><button class="bigbtn pri" data-a="openlv" data-v="now">Go to step 1</button></div>`;const [vi,t,p]=cd.k.split('|'),v=V_(vi),n=(st.cardsDay||{})[dayKey(Date.now())]||0;
- const wd=!say_||cd.lv===0,front=wd?eng(v,t,+p):exEn(v,t,+p,cd.q),back=wd?forms(v,t,false)[+p]:exEs(v,t,+p,cd.q);
+ const wd=!say_||cd.lv===0,front=wd?engL(v,t,+p):exEn(v,t,+p,cd.q),back=wd?forms(v,t,false)[+p]:exEs(v,t,+p,cd.q);
  return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="hub" aria-label="Back">‹</button><b>Practise</b></div><div class="htop"><h2 class="big" style="flex:1">${say_?'Say it out loud':'Flashcards'}</h2><span class="chip">${n} today</span></div>
  <p class="muted" style="margin:0">${say_?SPK[cd.lv||0]+' Say it, then tap to hear it. Nothing is recorded.':'Quick practice when you have a minute. Say it in your head, flip it, and be honest.'}</p>
  <div class="flip"><button class="fc${cd.flip?' f':''}${say_?' long':''}" data-a="flip" aria-label="Flip the card"><span class="fr"><span class="fsm">${say_?'Say it in Spanish':esc(isSub(t)?'Say it in Spanish':TL[t].label+' · say it in Spanish')}</span><span class="fq">${esc(front)}</span><span class="fsm">${say_?'Said it? Tap to check':'Tap to flip'}</span></span><span class="bk"><span class="fq">${esc(back)}</span><span class="fsm">Did you get it?</span></span></button></div>
@@ -2768,6 +2776,7 @@ app.addEventListener('click',e=>{
  else if(a==='sppick')spPick(+val);
  else if(a==='spfix')spFix();
  else if(a==='mini')startMini(val);
+ else if(a==='pronlock'){st.toast='That opens when you’ve done the steps above it.';render();window.scrollTo(0,0)}
  else if(a==='real')go('real');
  else if(a==='packs')go('packs');
  else if(a==='packgo')startPackRound(+val);
