@@ -1851,7 +1851,7 @@ bus:{after:'help',name:'Taking the bus',who:'Driver',tip:'In Spain you <b>coger<
 book:{after:'help',name:'I have a booking',who:'Receptionist',tip:'A table or a room is <b>una reserva</b>. A doctor, a hairdresser or the town hall is <b>una cita</b>. You “have” both: tengo.',l:[
 ['T','Buenas noches. {Tengo|Hago|Soy} una reserva para dos.','Good evening. I have a booking for two.','You have a booking: tengo una reserva.'],
 ['A','¿A nombre de quién?','What name is it under?'],
-['T','A nombre de Alex. {Es|Está|Son} a las nueve.','Under Alex. It’s at nine.','When something happens: ser.'],
+['T','A nombre de Sam. {Es|Está|Son} a las nueve.','Under Sam. It’s at nine.','When something happens: ser.'],
 ['A','Perfecto. ¿{Prefieres|Prefieren|Prefiero} dentro o en la terraza?','Perfect. Do you prefer inside or on the terrace?','Speaking to you: prefieres.'],
 ['T','En la terraza, si {puede|puedo|poder} ser.','On the terrace, if possible.','Si puede ser: “if it can be”. Very polite, very Spanish.'],
 ['A','Tenéis que {esperar|esperáis|espera} cinco minutos.','You have to wait five minutes.','After tenéis que, the “to” form.'],
@@ -1892,9 +1892,9 @@ news:{after:'did',name:'How was your weekend?',who:'Colleague',tip:'Good listene
 ['T','No, Ana {condujo|conduje|condujeron}. Tardamos dos horas.','No, Ana drove. It took us two hours.','Ana, so “she”: condujo. Tardar is how long you take.'],
 ['A','¡Qué guay! Yo me {quedé|quedó|quedaste} en casa.','How cool! I stayed at home.','“I stayed”: me quedé.'],
 ['T','A veces también hace falta.','Sometimes you need that too.']]},
-phone:{after:'doing',name:'On the phone',who:'Ana',tip:'Answer with <b>¿Sí?</b> or <b>¿Dígame?</b> To say who’s calling, it’s <b>soy Alex</b>, not “estoy”.',l:[
+phone:{after:'doing',name:'On the phone',who:'Ana',tip:'Answer with <b>¿Sí?</b> or <b>¿Dígame?</b> To say who’s calling, it’s <b>soy Sam</b>, not “estoy”.',l:[
 ['A','¿Sí?','Hello?'],
-['T','Hola, Ana. {Soy|Estoy|Es} Alex. ¿Te pillo bien?','Hi Ana, it’s Alex. Is this a good time?','Who you are: soy.'],
+['T','Hola, Ana. {Soy|Estoy|Es} Sam. ¿Te pillo bien?','Hi Ana, it’s Sam. Is this a good time?','Who you are: soy.'],
 ['A','Sí, {estoy|soy|está} cocinando. Dime.','Yes, I’m cooking. Go ahead.','Doing it right now: estoy cocinando.'],
 ['T','¿Qué {estás|eres|está} haciendo mañana por la tarde?','What are you doing tomorrow afternoon?','Estás + haciendo.'],
 ['A','Nada. ¿Por qué?','Nothing. Why?'],
@@ -2154,7 +2154,7 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30h';
+const APPVER='2026-12-30i';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
  if(q.has('from')&&(localStorage.getItem('verbiesta-acct')||!/verbiesta\.com$/.test(location.hostname))){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
