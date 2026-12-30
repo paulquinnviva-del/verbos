@@ -324,7 +324,8 @@ h1.big{font-size:2.1rem}h2.big{font-size:1.75rem}
 .stars{display:flex;justify-content:center;gap:6px;margin:4px 0 6px}
 .star{font-size:2.2rem;line-height:1;color:var(--sunny);background:none;border:0;padding:4px;text-decoration:none;cursor:pointer;transition:transform .1s}
 .star:hover,.star:focus-visible{transform:scale(1.15)}
-.stars:hover .star{color:var(--sunny)}.stars .star:hover~.star{color:var(--line)}
+.stars .star{color:var(--starx);min-width:48px;min-height:48px}.stars .star.on{color:var(--staron)}:root{--starx:#cfc6da;--staron:#ff7a1a}[data-skin=night]{--starx:#6b5a8c;--staron:#ffd21f}
+.fbl{display:block;text-align:left;margin:12px 0 6px}.fbl .ans{margin-top:6px;font-size:1.05rem}.bktxt.fbtxt{min-height:96px;font-size:1rem;padding:12px}.fbck{display:flex;gap:12px;align-items:flex-start;text-align:left;margin-top:12px}.fbck input{accent-color:#c8175f;width:24px;height:24px;flex:none;margin-top:2px}#fbq[hidden],#fbnw[hidden]{display:none}
 .bktxt{width:100%;box-sizing:border-box;min-height:90px;font:inherit;font-size:.8rem;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--card,#fff);color:inherit}
 .btnlink{display:inline-block;text-decoration:none}
 
@@ -1094,7 +1095,7 @@ function goalLine0(){const c=weekCount(Date.now()),T=wkTarget(),{cur}=streakInfo
  return `<div class="goal"><span class="dots">${dots()}</span><span>${c>=T?`<span class="done">Week done ✓</span>`:`<b>${c} of ${T}</b> days this week`}${td?' · today ✓':''}</span><span>${cur?`<b>${cur}</b> week${cur>1?'s':''} in a row`:'Streak starts this week'}</span></div>`}
 let kept=false;function keepSafe(){if(kept)return;kept=true;try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}}
 function finishSess(){const S=st.sess;
- if(S.mode==='test'){S.test=true;if(S.lvcheck){const r=S.items.filter(x=>x.ok).length;S.pass=r>=Math.ceil(S.items.length*.85);if(S.pass){lvState().done[S.lvcheck]=Date.now();const n=Object.keys(lvState().done).length;if((n===1||n===3)&&!st.fb.asked[n]){st.fb.asked[n]=Date.now();S.askFb=n}}}else st.tests[wkKey(Date.now())]=S.items.filter(x=>x.ok).length+'/'+S.items.length}
+ if(S.mode==='test'){S.test=true;if(S.lvcheck){const r=S.items.filter(x=>x.ok).length;S.pass=r>=Math.ceil(S.items.length*.85);if(S.pass){lvState().done[S.lvcheck]=Date.now()}}else st.tests[wkKey(Date.now())]=S.items.filter(x=>x.ok).length+'/'+S.items.length}
  if(S.mode==='round'&&S.step){const r=S.items.filter(x=>x.ok).length;S.stepPass=r>=Math.ceil(S.items.length*.8);const F=lvState().fix||(lvState().fix={});if(S.stepPass){lvState().sd[S.step]=Date.now();delete F[S.step]}else if(!stepDone(stepById(S.step)))F[S.step]=[...new Set(S.items.filter(x=>!x.ok).map(x=>x.k))]}
  if(S.mode==='weak'){const F=lvState().fix||{};for(const id of Object.keys(F)){F[id]=F[id].filter(k=>!S.cleared.includes(k));if(!F[id].length){delete F[id];if(stepById(id)){lvState().sd[id]=Date.now();S.step=id;S.stepPass=true;S.fixed=true}}}}
  if((S.mode==='round'&&(S.step?S.stepPass:S.rev?true:S.mix?S.items.filter(x=>x.ok).length>=Math.ceil(S.items.length*.8):S.items.every(x=>x.ok)))||(S.mode==='weak'&&S.fromRound)){
@@ -1102,6 +1103,7 @@ function finishSess(){const S=st.sess;
   const dow=(new Date(now).getDay()+6)%7,lw=new Date(wkStart(now));lw.setDate(lw.getDate()-7);
   if(st.rounds[k]>=2&&dow<=1&&weekCount(lw.getTime())<wkTarget()&&weekCount(lw.getTime())>0){const lk=wkKey(lw.getTime());st.credit[lk]=(st.credit[lk]||0)+1;S.saved=weekMet(lw.getTime())?'saved':'closer'}
  }
+ if((S.stepPass||S.pass)&&!fbAsked()&&(S.pass||Object.keys(lvState().sd).length>1)){st.fb.asked.once=Date.now();S.askFb=1;st.fbd=null}
  if(S.mix&&!S.pack&&!S.my)st.mixDay=dayKey(Date.now());keepSafe();
  {const n=S.items.length,r=S.items.filter(x=>x.ok).length;if(S.lvcheck)track('check_result',{unit:S.lvcheck,right:r,of:n,passed:!!S.pass,early:!!S.early});else if(S.mode==='round'&&S.step)track('step_result',{step:S.step,right:r,of:n,passed:!!S.stepPass});else if(S.mode==='weak')track('weak_cleared',{cleared:S.cleared.length,step:S.fixed?S.step:null});else track(S.rev?'review_done':S.mix?'mix_done':'round_done',{right:r,of:n})}
  st.sess.mode=(st.sess.mode==='round'||st.sess.mode==='test')?'summary':'weakdone';st.q=null;st.res=null;st.last=null;st.typed='';save();render();window.scrollTo(0,0)}
@@ -1203,7 +1205,7 @@ function vSummary(){
   return `<div class="rgrp"><h4>${es(g.vi)} in ${TL[g.t].label}${g.n>1?` <small class="muted">(${g.n} mistakes)</small>`:''}</h4><ul>${lines}</ul>${tip?`<div class="tipbox">💡 ${tip}</div>`:''}</div>`});
  return `<div class="card rep">
   <h3>${st.sess.lvcheck?'Unit check':st.sess.step?esc(stepName(stepById(st.sess.step)||{kind:'learn',ps:[0]})):st.sess.test?'Weekly check-up':st.sess.pack?'Extra verbs '+st.sess.pack:st.sess.my?'My verbs':st.sess.rev?'Review':st.sess.mix?'Daily mix':'Round done'}: ${right} of ${items.length} right</h3>
-  ${st.sess.step?stepBanner(right,items.length):''}${st.sess.step?'':st.sess.lvcheck?lvBanner(right,items.length):st.sess.test?`<div class="gban">Every one of these was a mistake earlier this week. You’ve now got <b>${right} of ${items.length}</b> right.${wrong.length?' Practise the rest to lock them in.':' All fixed.'}</div>`:goalBanner(st.sess.goalNow?0:wrong.length)}
+  ${st.sess.step?stepBanner(right,items.length):''}${st.sess.step?'':st.sess.lvcheck?lvBanner(right,items.length):st.sess.test?`<div class="gban">Every one of these was a mistake earlier this week. You’ve now got <b>${right} of ${items.length}</b> right.${wrong.length?' Practise the rest to lock them in.':' All fixed.'}</div>`:goalBanner(st.sess.goalNow?0:wrong.length)}${fbAsk()}
   ${readyBanner()}${st.sess.rev?`<p class="muted" style="margin:8px 0 0">${wrong.length===items.length?'':'The ones you got right will stay away for longer now. '}${wrong.length?'The ones you missed come back tomorrow.':''}</p>`:''}
   ${st.sess.lvcheck&&st.sess.early&&!st.sess.pass?'':!wrong.length?'<p>A perfect round. Nothing to fix.</p>':wrong.length<3?'':`<div class="main">Your main trouble ${st.sess.lvcheck?'in the check':st.sess.test?'in the check-up':'this round'}: <b>${CAT[top[0]]}</b> (${top[1]} of ${wrong.length} mistake${wrong.length>1?'s':''}).</div>`}
   ${strong.length?`<p style="margin:12px 0 6px"><b>Strong:</b> you got all of these right</p><div>${strong.map(k=>{const [vi,t]=k.split('|');return `<span class="okchip">✓ ${es(vi)} ${TL[t].label}</span>`}).join('')}</div>`:''}
@@ -1213,7 +1215,7 @@ function vSummary(){
 }
 function vWeakDone(){
  const cl=[...new Set(st.sess.cleared)];
- return `<div class="card rep"><h3>All weak spots cleared ✓</h3>${st.sess.fixed?stepBanner(0,10):''}${st.sess.fromRound?goalBanner(0):''}<p>You got each one right twice in a row.</p>
+ return `<div class="card rep"><h3>All weak spots cleared ✓</h3>${st.sess.fixed?stepBanner(0,10):''}${fbAsk()}${st.sess.fromRound?goalBanner(0):''}<p>You got each one right twice in a row.</p>
  <ul class="plist">${cl.map(k=>{const [vi,t,p]=k.split('|'),v=VERBS.find(x=>x.i===vi);return v?`<li><span>${es(forms(v,t,false)[+p])} <span class="muted">${esc(engL(v,t,+p))}</span></span><small>${TL[t].label}</small></li>`:''}).join('')}</ul>
  ${st.sess.step?stepBtns(0):`<div class="btns"><button class="primary" data-a="newround">New round of ${rsz()}</button><button class="ghost" data-a="exit">Back to my path</button></div>`}</div>`;
 }
@@ -2094,7 +2096,7 @@ function stepBtns(nw){const x=stepById(st.sess.step);if(!x)return'';const nx=nex
  return `<div class="btns">${go1}${nw?'<button class="ghost" data-a="weakgo">Practise my weak spots</button>':''}<button class="ghost" data-a="exit">Back to my path</button></div>`}
 function lvBanner(right,n){const S=st.sess,k=S.lvcheck,need=Math.ceil(n*.85);
  if(!S.pass&&S.early){const c=curStep(k);return `<div class="gban">You got <b>${right} of ${n}</b>, and you need ${need} to skip this unit. No problem: the steps teach it one bit at a time.<div class="btns"><button class="primary" data-a="openlv" data-v="${k}">${c.i?'Continue with':'Start with'} “${esc(stepName(c))}”</button><button class="ghost" data-a="exit">Back to my path</button></div></div>`}
- if(S.pass){const nx=curLv();return `<div class="gban"><b>Unit ${lvNum(k)} done ✓</b> You got ${right} of ${n}.${nx&&!nx.soon&&nx.k!==k?` Unit ${lvNum(nx.k)} · ${lvName(nx.k)} is unlocked.`:allDone()?' That’s the whole path. ¡Enhorabuena! Keep it all fresh with your daily mix.':''}${nx&&!nx.soon&&nx.k!==k?`<div class="btns"><button class="primary" data-a="openlv" data-v="${nx.k}">Start unit ${lvNum(nx.k)}</button></div>`:''}</div>${fbAsk()}`}
+ if(S.pass){const nx=curLv();return `<div class="gban"><b>Unit ${lvNum(k)} done ✓</b> You got ${right} of ${n}.${nx&&!nx.soon&&nx.k!==k?` Unit ${lvNum(nx.k)} · ${lvName(nx.k)} is unlocked.`:allDone()?' That’s the whole path. ¡Enhorabuena! Keep it all fresh with your daily mix.':''}${nx&&!nx.soon&&nx.k!==k?`<div class="btns"><button class="primary" data-a="openlv" data-v="${nx.k}">Start unit ${lvNum(nx.k)}</button></div>`:''}</div>`}
  return `<div class="gban">So close: ${right} of ${n}. You need ${need} to pass. Practise a bit more, then try again.<div class="btns"><button class="primary" data-a="lvround" data-v="${k}">Practise this unit</button><button class="ghost" data-a="lvcheck" data-v="${k}">Try the check again</button></div></div>`}
 function readyBanner(){return '';const k=st.sess.lv;if(!k||st.sess.lvcheck)return'';const I=lvInfo(k);if(I.stage!==3)return'';return `<div class="gban"><b>Ready for the level check</b> You’ve got every verb in this level. Pass a 20-question check to unlock the next one.<div class="btns"><button class="primary" data-a="lvcheck" data-v="${k}">Take the level check</button></div></div>`}
 
@@ -2154,7 +2156,7 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30k';
+const APPVER='2026-12-30l';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
  if(q.has('from')&&(localStorage.getItem('verbiesta-acct')||!/verbiesta\.com$/.test(location.hostname))){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
@@ -2174,9 +2176,10 @@ function privBox(){if(!statsReady())return '';const on=statsOn();
 function vPrivacy(){const own=OWNER||'[your name]',c=CONTACT||'[contact email]';
  return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="privback" aria-label="Back">‹</button><b>Privacy</b></div>
  <div class="pg"><h3>What we keep</h3><p>Your email address, first name, answers, progress and settings. We need them to sign you in and save your place on any device. We also keep which website or link first brought you here, so we know where people hear about us. If you sign in with Google, we also get your full name and a link to your profile picture. We look at totals too, like how many people finish a unit, to improve Verbiesta. We only send you the weekly Spanish hack or news if you ask for them.</p></div>
+ <div class="pg"><h3>Feedback, if you give it</h3><p>Your score and anything you write, saved with your account. We only share your words with other people if you tick the box to say we can, with the name you choose. You can change your mind in Settings, and we’ll take them down.</p></div>
  <div class="pg"><h3>What stays on your device</h3><p>Anything you add in “Make it yours”, like your town.</p></div>
  <div class="pg"><h3>Usage stats, if you say yes</h3><p>When you open the app, which lessons you do and how they go, which verb forms you get wrong, how many days a week you chose, and which website or link first brought you here. They’re linked to a random code, not to your name. We use them to improve Verbiesta, and you can turn them off in Settings.</p></div>
- <div class="pg"><h3>Who stores it</h3><p>Supabase stores accounts and PostHog stores usage stats, both on servers in Germany. Resend sends our emails, and Google handles sign-in if you choose it. The website is hosted by GitHub, which sees your internet address when you visit. Feedback goes through a Google form. These are US companies.</p></div>
+ <div class="pg"><h3>Who stores it</h3><p>Supabase stores accounts and PostHog stores usage stats, both on servers in Germany. Resend sends our emails, and Google handles sign-in if you choose it. The website is hosted by GitHub, which sees your internet address when you visit. These are US companies.</p></div>
  <div class="pg"><h3>How long, and how to delete it</h3><p>We keep your account until you delete it. You can do that in Settings, and it takes effect straight away. We keep usage stats for up to a year. If you ask us to delete them in Settings, we do it within 30 days.</p></div>
  <div class="pg"><h3>Your rights</h3><p>You can ask for a copy of what we hold about you, or ask us to correct or delete it, at <b>${esc(c)}</b>. You can also complain to your data protection authority. In Spain that’s the AEPD (aepd.es). If you’re under 16, please ask a parent before you sign up.</p><p class="muted">Verbiesta is run by ${esc(own)}.</p><p style="margin:0"><a class="link" href="https://verbiesta.com/terms.html" target="_blank" rel="noopener">Terms</a> &nbsp; <a class="link" href="https://verbiesta.com/credits.html" target="_blank" rel="noopener">Credits</a></p></div></div>`}
 
@@ -2191,7 +2194,7 @@ function acKeep(x){AC=x;try{x?localStorage.setItem(AK,JSON.stringify(x)):localSt
 async function acReq(path,o){o=o||{};const h={apikey:SB_KEY,'Content-Type':'application/json'};if(o.auth)h.Authorization='Bearer '+await acToken();if(o.prefer)h.Prefer=o.prefer;
  const r=await fetch(SB_URL+path,{method:o.m||'POST',headers:h,body:o.b===undefined?undefined:JSON.stringify(o.b),keepalive:!!o.last&&JSON.stringify(o.b||'').length<60000}),t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}
  if(!r.ok){const e=new Error((j&&(j.error_code||j.code||j.msg||j.message))||'http '+r.status);e.status=r.status;throw e}return j}
-function acSet(j){acKeep({t:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,e:(j.user&&j.user.email)||(AC&&AC.e)||'',id:(j.user&&j.user.id)||(AC&&AC.id)||'',from:(AC&&AC.from)||undefined,at:(AC&&AC.at)||0,u:(AC&&AC.u)||'',d:(AC&&AC.d)||0,news:AC?AC.news:undefined,rem:AC?AC.rem:undefined,remD:AC?AC.remD:undefined,remSeen:AC?AC.remSeen:undefined})}
+function acSet(j){acKeep({t:j.access_token,r:j.refresh_token,x:Date.now()+(j.expires_in||3600)*1000,e:(j.user&&j.user.email)||(AC&&AC.e)||'',id:(j.user&&j.user.id)||(AC&&AC.id)||'',from:(AC&&AC.from)||undefined,at:(AC&&AC.at)||0,u:(AC&&AC.u)||'',d:(AC&&AC.d)||0,news:AC?AC.news:undefined,rem:AC?AC.rem:undefined,remD:AC?AC.remD:undefined,remSeen:AC?AC.remSeen:undefined,qs:AC?AC.qs:undefined})}
 let acRef=null;async function acToken(){if(AC.x-Date.now()>60000)return AC.t;
  if(!acRef)acRef=acReq('/auth/v1/token?grant_type=refresh_token',{b:{refresh_token:AC.r}}).then(acSet).catch(e=>{if(e.status===400||e.status===401||e.status===403){acKeep(null);st.ac={msg:'You’ve been signed out. Sign in again to keep saving.'}}throw e}).finally(()=>{acRef=null});
  await acRef;return AC.t}
@@ -2215,7 +2218,7 @@ async function acSync(last){if(!acIn()||acBusy||!acOn())return false;acBusy=true
   if(!row||AC.d){AC.d=0;if(!row)AC.from=SRC;const b={user_id:AC.id,data:Object.assign(acData(),AC.from?{from:AC.from}:{}),updated_at:new Date().toISOString()};if(AC.news!==undefined&&(!row||AC.news!==row.news)){b.news=!!AC.news;b.news_at=AC.news?b.updated_at:null}
    try{const w=await acReq('/rest/v1/progress?on_conflict=user_id&select=updated_at',{auth:1,last,prefer:'resolution=merge-duplicates,return=representation',b});AC.u=w&&w[0]?w[0].updated_at:''}catch(e){if(AC)AC.d=1;throw e}}
   AC.at=Date.now();ok=true}catch(e){}
- if(AC)acKeep(AC);acBusy=false;if(ok)remSync();if(ok&&st.tab==='ob'&&st.set.prof)go('home');else if(st.tab==='account'||st.tab==='home')render();return ok}
+ if(AC)acKeep(AC);acBusy=false;if(ok){remSync();fbSend()}if(ok&&st.tab==='ob'&&st.set.prof)go('home');else if(st.tab==='account'||st.tab==='home')render();return ok}
 const remVal=()=>acOn()?(acIn()?AC.rem:undefined):st.set.rem;
 function setRem(on){if(acOn()){if(!acIn())return;AC.rem=on;AC.remD=1;acKeep(AC);remSync()}else{st.set.rem=on;save()}}
 async function remSync(){if(!acOn()||!acIn())return;try{if(AC.remD){const v=!!AC.rem;await acReq('/rest/v1/rpc/set_reminder',{auth:1,b:{p_on:v}});if(AC&&!!AC.rem===v){AC.remD=0;acKeep(AC)}}
@@ -2254,7 +2257,7 @@ async function acCheck(){const c=(document.getElementById('accode')||{}).value||
  try{const j=await acReq('/auth/v1/verify',{b:{type:'email',email:st.ac.mail,token:k}});acSet(j);if(st.ac.news){AC.news=true;acKeep(AC)}track('account_signed_in',{how:'email'});await acMeet()}
  catch(x){st.ac.wait=0;st.ac.msg=x.status===429?'That’s a lot of tries. Wait a minute, then try again.':x.status?'That code isn’t right, or it’s too old. Check it, or ask for a new one.':'We couldn’t connect. Check your internet and try again.';render()}}
 async function acOut(){if(AC.d)await acSync();if(AC&&!AC.d)try{localStorage.setItem(LK,AC.id)}catch(e){}try{await acReq('/auth/v1/logout',{auth:1})}catch(e){}acKeep(null);st.ac={msg:'Signed out. Your progress is still on this device.'};render()}
-async function acDelete(){st.ac.wait=1;render();try{await acReq('/rest/v1/rpc/delete_my_account',{auth:1,b:{}});acKeep(null);st.ac={msg:'Your account and everything saved with it have been deleted. Your progress is still on this device.'}}catch(e){st.ac={step:'ok',msg:'Sorry, that didn’t work. Try again, or email '+CONTACT+'.'}}render()}
+async function acDelete(){st.ac.wait=1;render();try{await acReq('/rest/v1/rpc/delete_my_account',{auth:1,b:{}});fbPut([]);acKeep(null);st.ac={msg:'Your account and everything saved with it have been deleted. Your progress is still on this device.'}}catch(e){st.ac={step:'ok',msg:'Sorry, that didn’t work. Try again, or email '+CONTACT+'.'}}render()}
 const acAgo=t=>{const m=Math.round((Date.now()-t)/60000);return !t?'not yet':m<1?'just now':m<60?m+' minute'+(m>1?'s':'')+' ago':m<1440?Math.round(m/60)+' hour'+(m>89?'s':'')+' ago':new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
 function vAccount(){const s=st.ac||(st.ac={}),top=`<div class="ptop">${acMust()&&st.set.prof?'':'<button class="xbtn" data-a="acback" aria-label="Back">‹</button>'}<b>${acIn()?'Your account':'verbiesta'}</b></div>`,msg=s.msg?`<div class="toast" role="status">${s.msg}</div>`:'';
  if(acIn())return `<div class="scr">${top}<h2 class="big">${s.step==='ok'?'Your progress is saved':'You’re signed in'}</h2>${msg}<p style="margin:0">Signed in as <b>${esc(AC.e)}</b>. Sign in with the same email on another phone or computer and your progress comes with you.</p><p class="muted" style="margin:0">Last saved: ${acAgo(AC.at)}.</p>${s.step==='ok'?'<button class="bigbtn pri" data-a="acback">Continue</button>':''}
@@ -2272,7 +2275,7 @@ function vAccount(){const s=st.ac||(st.ac={}),top=`<div class="ptop">${acMust()&
 
 function acBox(){return acOn()?`<section class="pg"><h3>Your account</h3><p class="muted" style="margin:6px 0 0">${acIn()?`Signed in as ${esc(AC.e)}. Your progress is saved.`:'Save your progress with your email. No password. Then you can continue from any phone or computer.'}</p><div class="btns" style="margin-top:12px"><button class="${acIn()?'ghost':'primary'}" data-a="acopen">${acIn()?'Manage':'Save my progress'}</button></div></section>`:''}
 function acLeave(){const f=st.acfrom;st.ac=null;if(!st.set.prof){st.ob=0;go('ob')}else go(f&&f!=='ob'?f:'home')}
-app.addEventListener('change',e=>{if(e.target.id==='acnews2'&&acIn()){AC.news=e.target.checked;AC.d=1;acKeep(AC);acSync()}if(e.target.id==='acnews'&&st.ac)st.ac.news=e.target.checked});
+app.addEventListener('change',e=>{if(e.target.id==='fbok'&&st.fbd){st.fbd.quote=e.target.checked;const n=document.getElementById('fbnw');if(n)n.hidden=!e.target.checked}if(e.target.id==='acnews2'&&acIn()){AC.news=e.target.checked;AC.d=1;acKeep(AC);acSync()}if(e.target.id==='acnews'&&st.ac)st.ac.news=e.target.checked});
 app.addEventListener('input',e=>{if(e.target.id==='acmail'&&st.ac)st.ac.mail=e.target.value});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&(e.target.id==='acmail'||e.target.id==='accode')){e.preventDefault();e.target.id==='acmail'?acSend():acCheck()}});
 
@@ -2727,23 +2730,36 @@ function an(key){st.an=st.an||{};st.an[key]=(st.an[key]||0)+1}
 
 
 /* ---------- feedback + backup ---------- */
-const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLScUkwUrGutncCixl7KQE1QMJaEcQ1GtLEOGcbyYbwWVX4tKhg/viewform';          // Google Form link, e.g. https://docs.google.com/forms/d/e/XXXX/viewform
-const FORM_RATING='entry.1636881967';       // the form's rating question id, e.g. entry.123456
-function formLink(r){if(!FORM_URL)return '';let u=FORM_URL+(FORM_URL.includes('?')?'&':'?')+'usp=pp_url';if(r&&FORM_RATING)u+='&'+FORM_RATING+'='+r;return u}
+const fbAsked=()=>!!(st.fb.at||Object.keys(st.fb.asked||(st.fb.asked={})).length);
+const FBK='verbiesta-fb';   // feedback waiting to be sent, for example when there's no signal
+const fbNew=()=>({id:newUuid(),stars:0,words:'',quote:false,name:''});
+function newUuid(){try{return crypto.randomUUID()}catch(e){return 'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>Math.floor(Math.random()*16).toString(16))}}
+const fbQ=()=>{try{return JSON.parse(localStorage.getItem(FBK)||'[]')}catch(e){return []}},fbPut=q=>{try{q.length?localStorage.setItem(FBK,JSON.stringify(q.slice(-10))):localStorage.removeItem(FBK)}catch(e){}};
+function fbSave(all){const d=st.fbd;if(!d||!acOn()||!acIn())return;const q=fbQ().filter(x=>x.id!==d.id),w=all?d.words.trim():'';if(!d.stars&&!w)return;q.push({u:AC.id,id:d.id,stars:d.stars||null,words:w,quote:!!(d.quote&&w&&d.stars>3),name:d.name.trim(),n:Date.now()+Math.random()});fbPut(q);fbSend()}
+let fbBusy=0;async function fbSend(){if(fbBusy||!acOn()||!acIn())return;fbBusy=1;
+ try{for(let i=0;i<12;i++){const x=fbQ().find(x=>AC&&x.u===AC.id);if(!x)break;let gone=1;
+  try{await acReq('/rest/v1/rpc/send_feedback',{auth:1,b:{p_id:x.id,p_stars:x.stars,p_words:x.words,p_quote:x.quote,p_name:x.name,p_ver:APPVER}});if(x.quote&&AC)AC.qs=1}catch(e){gone=e.status===400}
+  if(!gone)break;fbPut(fbQ().filter(y=>y.n!==x.n))}}catch(e){}fbBusy=0}
+async function fbQuotes(){if(!acOn()||!acIn())return;try{const r=await acReq('/rest/v1/feedback?select=id&can_quote=is.true&limit=1',{m:'GET',auth:1}),v=r&&r.length?1:0;if(AC&&AC.qs!==v){AC.qs=v;acKeep(AC);if(st.tab==='settings')render()}}catch(e){}}
+const FBQ=n=>!n?'What would you like to tell us?':n<4?'What would make it better?':'What do you like, or what’s missing?';
+function fbForm(w){const d=st.fbd||(st.fbd=fbNew());
+ return `<div class="stars" role="group" aria-label="Your score">${[1,2,3,4,5].map(i=>`<button class="star${i<=d.stars?' on':''}" data-a="fbstar" data-v="${i}" aria-pressed="${i===d.stars}" aria-label="${i} out of 5">★</button>`).join('')}</div>
+ ${d.stars||w==='set'?`<label for="fbtxt" class="fbl"><b>${FBQ(d.stars)}</b> <span class="muted">(optional)</span></label><textarea id="fbtxt" class="bktxt fbtxt" maxlength="2000" placeholder="Type here">${esc(d.words)}</textarea>
+ ${d.stars>3?`<div id="fbq"${d.words.trim()?'':' hidden'}><label class="fbck"><input type="checkbox" id="fbok" ${d.quote?'checked':''}><span>You can share my words on the Verbiesta website, in the app and in posts, to help other learners. <span class="muted">(optional)</span></span></label><label class="fbl" id="fbnw"${d.quote?'':' hidden'}>Name to show, if you like<input class="ans" id="fbname" maxlength="30" autocomplete="off" placeholder="Just a first name is fine" value="${esc(d.name)}"></label></div>`:''}`:''}`}
 function fbAsk(){const S=st.sess;if(!S.askFb)return '';
- if(S.fbDone)return `<div class="fbask">${S.fbDone==='no'?'<b>No problem.</b> You can share ideas any time in Settings.':'<b>Thank you!</b> Press Submit on the form to send it.'}</div>`;
- const star=i=>FORM_URL?`<a class="star" href="${formLink(i)}" target="_blank" rel="noopener" data-a="fbstar" data-v="${i}" aria-label="${i} out of 5">★</a>`:`<button class="star" data-a="fbstar" data-v="${i}" aria-label="${i} out of 5">★</button>`;
- return `<div class="fbask"><b>How are you finding Verbiesta?</b><p>Tap a star. We’d love a line on what would make it better, but it’s up to you.</p><div class="stars">${[1,2,3,4,5].map(star).join('')}</div><button class="link" data-a="fbno">Not now</button></div>`}
+ if(S.fbDone)return `<div class="fbask" role="status">${S.fbDone==='no'?'<b>No problem.</b> You can tell us what you think any time in Settings.':'<b>Thank you!</b> It really helps us make Verbiesta better.'}</div>`;
+ const d=st.fbd||(st.fbd=fbNew());
+ return `<div class="fbask" id="fbcard"><b>How are you finding Verbiesta?</b><p role="status">${d.stars?'Thanks, we’ve got your score.':'Tap a star. It’s up to you.'}</p>${fbForm('end')}${d.stars?'<div class="btns" style="margin-top:12px"><button class="primary" data-a="fbdone">Send</button></div>':'<button class="link" style="padding:10px" data-a="fbno">Skip</button>'}</div>`}
+function vFb(){return `<div class="scr"><div class="ptop"><button class="xbtn" data-a="fbback" aria-label="Back">‹</button><b>Tell us what you think</b></div>${st.fbsent?`<div class="fbask" role="status"><b>Thank you!</b><p>It really helps us make Verbiesta better.</p><button class="link" style="padding:10px" data-a="fbback">Back to Settings</button></div>`:`<p style="margin:0">Ideas, problems or anything you like. Stars, words or both.</p><div class="fbask">${fbForm('set')}${st.fbmsg?`<p role="status"><b>${st.fbmsg}</b></p>`:''}<div class="btns" style="margin-top:12px"><button class="primary" data-a="fbsend">Send</button></div></div><p class="muted" style="margin:0;font-size:.92rem">If you’d like a reply, email <b>${CONTACT}</b>.</p>`}</div>`}
 function extras(){const b=st.bk||'';
- const idea=FORM_URL?`<a class="ghost btnlink" href="${formLink()}" target="_blank" rel="noopener">Suggest a feature</a>`:`<button class="ghost" data-a="fbidea">Suggest a feature</button>`;
- return `<section class="pg"><h3>Ideas or problems?</h3><p class="muted" style="margin:6px 0 0">Tell us what would make Verbiesta better. It takes a minute.</p><div class="btns" style="margin-top:12px">${idea}</div>${st.fbmsg?`<p class="muted" style="margin:8px 0 0">${st.fbmsg}</p>`:''}</section>
+ return `<section class="pg"><h3>Ideas or problems?</h3><p class="muted" style="margin:6px 0 0">Give Verbiesta a score, or tell us what would make it better.</p><div class="btns" style="margin-top:12px"><button class="ghost" data-a="fbopen">Tell us</button></div>${acIn()&&AC.qs?`<p class="muted" style="margin:12px 0 0">You said we can share your words to help other learners.</p><div class="btns" style="margin-top:8px"><button class="ghost" data-a="fbstop">Stop sharing them</button></div>`:''}${st.fbst?`<p class="muted" role="status" style="margin:8px 0 0">${st.fbst}</p>`:''}</section>
  ${acOn()&&!st.bkOpen&&!b?'<button class="link" style="align-self:center;padding:10px" data-a="bkopen">Save or restore a backup file</button>':`<section class="pg" id="bkbox"><h3>${acOn()?'Save a copy yourself':'Keep your progress safe'}</h3><p class="muted" style="margin:6px 0 0">${acOn()?'You can also keep a copy of your progress as a file.':'Your progress is only saved on this phone. Save a backup to keep it safe, or to move it to another phone.'}</p>
  ${b==='text'?`<p style="margin:10px 0 4px">Copy all of this and keep it somewhere safe, like an email to yourself:</p><textarea class="bktxt" readonly>${backupText().replace(/&/g,'&amp;').replace(/</g,'&lt;')}</textarea><div class="btns" style="margin-top:8px"><button class="ghost" data-a="bkcopy">Copy</button><button class="link" data-a="bkclose">Done</button></div>`
  :b==='paste'?`<p style="margin:10px 0 4px">Paste your backup here:</p><textarea class="bktxt" id="rstxt" placeholder="Paste here"></textarea><div class="btns" style="margin-top:8px"><button class="primary" data-a="rspaste">Restore</button><button class="link" data-a="bkclose">Cancel</button></div>`
  :b==='confirm'?`<div class="toast" style="margin-top:10px"><b>Replace the progress on this phone?</b> The backup is from ${st.rsDate}. Whatever is on this phone now will be replaced.<div class="btns" style="margin-top:10px"><button class="primary" data-a="rsgo">Yes, restore it</button><button class="link" data-a="bkclose">Cancel</button></div></div>`
  :`<div class="btns" style="margin-top:12px"><button class="primary" data-a="bk">Save a backup</button><button class="ghost" data-a="rs">Restore a backup</button></div><input type="file" id="rsfile" accept=".json,.txt,application/json,text/plain" hidden><p class="muted" style="font-size:.85rem;margin:8px 0 0">Save didn’t work? <button class="link" data-a="bktext">Copy it as text instead</button>. Restoring from text? <button class="link" data-a="bkpaste">Paste it here</button>.</p>`}
  ${st.bkmsg?`<p class="muted" style="margin:8px 0 0">${st.bkmsg}</p>`:''}</section>`}${privBox()}`}
-function openSettings(){st.setfrom=['settings','me','privacy'].includes(st.tab)?st.setfrom:st.tab;st.wipe=false;st.shmsg='';st.bkOpen=0;go('settings')}
+function openSettings(){st.setfrom=['settings','me','privacy','fb'].includes(st.tab)?st.setfrom:st.tab;st.wipe=false;st.shmsg='';st.fbst='';st.bkOpen=0;go('settings');fbQuotes()}
 function backupText(){save();return JSON.stringify({app:'verbos',v:1,date:new Date().toISOString(),data:JSON.parse(localStorage.getItem(KEY)||'{}')})}
 function readBackup(t){try{const o=JSON.parse(t.trim());if(o&&o.app==='verbos'&&o.data&&typeof o.data==='object'){st.rsData=o.data;st.rsDate=new Date(o.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});st.bk='confirm';st.bkmsg=''}else throw 0}catch(e){st.bkmsg='That doesn’t look like a Verbiesta backup. Check you picked the right file.'}render()}
 let DL=null;try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
@@ -2763,7 +2779,7 @@ function render(){
  document.querySelectorAll('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===st.tab||(st.tab==='verb'&&b.dataset.tab==='verbs')||(st.tab==='cards'&&b.dataset.tab==='hub')));
  document.body.classList.toggle('prac',st.tab==='practise');
  const NAV=['home','path','hub','cards','verbs','verb','progress'].includes(st.tab);document.getElementById('nav').hidden=!NAV;document.body.classList.toggle('hasnav',NAV);
- const VW={progress:vProgress,verbs:vList,verb:vVerb,practise:vPractise,path:vPath,cards:vCards,home:vHome,ob:vOnb,lesson:vLesson,picker:vPicker,privacy:vPrivacy,settings:vSettings,real:vReal,packs:vPacks,talk:vTalk,me:vMe,mini:vMini,hub:vHub,listen:vListen,speed:vSpeed,account:vAccount,pol:vPol,hack:vHack};
+ const VW={progress:vProgress,verbs:vList,verb:vVerb,practise:vPractise,path:vPath,cards:vCards,home:vHome,ob:vOnb,lesson:vLesson,picker:vPicker,privacy:vPrivacy,settings:vSettings,real:vReal,packs:vPacks,talk:vTalk,me:vMe,mini:vMini,hub:vHub,listen:vListen,speed:vSpeed,account:vAccount,pol:vPol,hack:vHack,fb:vFb};
  app.innerHTML=(VW[st.tab]||vPath)();
  boldPlural(app);if(st.tab==='account')acG();const tc=document.querySelector('.times button[aria-pressed=true]');if(tc)tc.parentNode.scrollLeft=tc.offsetLeft-tc.parentNode.offsetLeft-40;
 }
@@ -2775,9 +2791,13 @@ function showCur(){const c=document.querySelector('.node.cur'),n=document.getEle
 app.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,val=b.dataset.v;
  if(a==='tab')go(val);
- else if(a==='fbstar'){st.fb.rating=+val;st.fb.at=Date.now();st.sess.fbDone='y';save();setTimeout(render,50)}
+ else if(a==='fbstar'){const d=st.fbd||(st.fbd=fbNew());d.stars=+val;if(st.tab!=='fb'){st.fb.at=Date.now();save();fbSave()}st.fbmsg='';render();const c=document.getElementById('fbcard');if(c&&c.getBoundingClientRect().bottom>innerHeight)c.scrollIntoView({block:'end'})}
+ else if(a==='fbdone'){fbSave(1);st.fbd=null;st.sess.fbDone='y';save();render()}
+ else if(a==='fbopen'){st.fbd=null;st.fbsent=0;st.fbmsg='';st.fbst='';go('fb')}
+ else if(a==='fbback'){st.fbd=null;st.fbsent=0;go('settings');fbQuotes()}
+ else if(a==='fbsend'){const d=st.fbd;if(!d||!d.stars&&!d.words.trim()){st.fbmsg='Tap a star or type something first.';render();return}st.fb.at=Date.now();save();fbSave(1);st.fbd=null;st.fbsent=1;render();window.scrollTo(0,0)}
+ else if(a==='fbstop'){acReq('/rest/v1/rpc/stop_quotes',{auth:1,b:{}}).then(()=>{if(AC){AC.qs=0;acKeep(AC)}st.fbst='Done. We’ll stop sharing your words and take down any we’ve used.'},()=>{st.fbst='Sorry, that didn’t work. Check your internet and try again.'}).then(render)}
  else if(a==='fbno'){st.sess.fbDone='no';save();render()}
- else if(a==='fbidea'){st.fbmsg='The feedback form is coming soon.';render()}
  else if(a==='mix')startMix();
  else if(a==='skin'){st.set.skin=val;track('look',{v:val});save();render()}
  else if(a==='talkhint'){st.tk.hint=st.tk.i;render()}
@@ -2926,9 +2946,11 @@ app.addEventListener('click',e=>{
 });
 function mineChanged(){st.openSet=true;newRound(null,{free:true});st.q=pick(null);save();render()}
 app.addEventListener('change',e=>{if(e.target.id==='rsfile'&&e.target.files[0]){const fr=new FileReader();fr.onload=()=>readBackup(String(fr.result));fr.readAsText(e.target.files[0])}});
-for(const el of [app,document.getElementById('nav')])el.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if(!b)return;if(['qback','lesback','obback','exit','blive','setback','mback','miniback','privback','acback','polback','hackx'].includes(b.dataset.a)){lastKey=scrKey();return}pushScr()});
+for(const el of [app,document.getElementById('nav')])el.addEventListener('click',e=>{const b=e.target.closest('button,[data-a]');if(!b)return;if(['qback','lesback','obback','exit','blive','setback','mback','miniback','privback','acback','polback','hackx','fbback'].includes(b.dataset.a)){lastKey=scrKey();return}pushScr()});
 app.addEventListener('mousedown',e=>{if(e.target.closest('[data-a="check"],[data-a="acc"]'))e.preventDefault()});
 app.addEventListener('input',e=>{
+ if(e.target.id==='fbtxt'&&st.fbd){st.fbd.words=e.target.value;const q=document.getElementById('fbq');if(q)q.hidden=!e.target.value.trim()}
+ if(e.target.id==='fbname'&&st.fbd)st.fbd.name=e.target.value;
  if(e.target.id==='setname'){st.set.prof=Object.assign({},st.set.prof,{name:e.target.value.trim().slice(0,30)});save()}
  if(e.target.id==='search'){st.filter=e.target.value;const pos=e.target.selectionStart;render();const s=document.getElementById('search');s.focus();s.setSelectionRange(pos,pos)}
  if(e.target.id==='ans')st.typed=e.target.value;
