@@ -215,7 +215,12 @@ details.how[open] summary{margin-bottom:10px}
 .plist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
 .plist li:last-child{border-bottom:0}
 .plist small{color:var(--muted);white-space:nowrap}
-.last{min-height:1.5em;margin:0 0 6px;font-weight:700;color:var(--olive)}
+.last{margin:0;font-weight:700;color:var(--olive)}
+.last:not(:empty){background:var(--olive-soft);border-radius:3px;padding:9px 12px;margin:0 0 18px;font-size:.95rem;line-height:1.4}
+.last:not(:empty):not(.tryw)::before{content:"✓ ";font-weight:900}.last .es{color:inherit}.last .exes{color:var(--ink);font-size:.92rem}
+.last.acc:not(:empty),.last.tryw:not(:empty){background:var(--ochre-soft);border:1px solid var(--ochre)}
+.ans::placeholder{font-size:.82em}
+#qtop .chip:has(>.es){font-size:1.3rem;padding:4px 14px}
 .last.acc{color:var(--ink)}
 .stats{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:var(--muted);font-size:.95rem}
 .link{background:none;border:0;color:var(--cobalt);text-decoration:underline;padding:0}
@@ -940,28 +945,35 @@ function onlyEnd(a,b,v){if(b.includes(' ')||a.includes(' ')||a.length>3||a.lengt
  if(b.endsWith(a))return `<b>“${esc(a)}” is the right ending.</b> Now type the whole word.`;
  const e=b.slice(-a.length);if(plain(e)===plain(a))return `<b>Nearly: the ending is “${esc(e)}”</b>, ${plain(e)===e?'with no accent':'with an accent'}. Now type the whole word.`;
  return b.startsWith(a)||!allForms(v).some(x=>plain(clean(x.f)).endsWith(plain(a)))?'':'Type the <b>whole word</b>, not just the ending.'}
+/* someone typed the sentence around the gap too: keep only their words for the gap. The rest is never marked. */
+function gapTyped(v,q,typed){const n=clean(forms(v,q.t,false)[q.p]||'').split(' ').length,tk=x=>clean(x||'').replace(/[,;:"“”«»()]/g,' ').trim().split(/\s+/).filter(Boolean);let W=tk(typed);if(W.length<=n)return typed;
+ const a=parts(v,q.t,q.p,q),near=(x,y)=>{x=plain(x);y=plain(y);return x===y||y.length>3&&lev(x,y)<=(y.length>7?2:1)},same=(A,B)=>A.every((x,i)=>near(x,B[i]));
+ for(const L of [tk((a.ls||'')+' '+(a.who||'')),tk(a.ls),tk(a.who)])if(L.length&&W.length>L.length&&same(L,W)){W=tk(W.slice(L.length).join(' '));break}
+ const O=tk('x '+(a.os||'')).slice(1);for(let k=Math.min(O.length,W.length-1);k>0&&W.length>n;k--)if(same(O.slice(0,k),W.slice(-k))){W=W.slice(0,-k);break}
+ return W.join(' ')||typed}
+const ansPh=q=>/ /.test(forms(V_(q.v),q.t,false)[q.p]||'')?(q.s==='sent'?'Just the missing words':'Type your answer'):q.s==='sent'?'Just the missing word':'Type the whole word';
 function check(){
  if(st.back){if(!st.back.res)backAnswer(st.typed);return}
  const q=st.q,v=VERBS.find(x=>x.i===q.v),ans=forms(v,q.t,false)[q.p];
- const a=clean(st.typed),b=clean(ans);
+ const mine=gapTyped(v,q,st.typed),more=clean(mine)!==clean(st.typed),a=clean(mine),b=clean(ans);
  if(!a)return;
  {const m=!q.nud&&onlyEnd(a,b,v);if(m){q.nud=1;const L=document.getElementById('last');if(L){L.className='last tryw';L.innerHTML=m}const I=document.getElementById('ans');if(I)I.focus();return}}
  let r;
- if(a===b)r='ok';else if(plain(a)===plain(b))r='accent';else r=slipOK(v,q,st.typed)?'spell':'no';
- if(r==='spell'){const typed=st.typed;st.right++;an('slips');st.seen[q.k]=1;if(st.miss[q.k])st.miss[q.k]=Math.max(0,st.miss[q.k]-1);record(q,true,typed,null);
+ if(a===b)r='ok';else if(plain(a)===plain(b))r='accent';else r=slipOK(v,q,mine)?'spell':'no';
+ if(r==='spell'){const typed=mine;st.right++;an('slips');st.seen[q.k]=1;if(st.miss[q.k])st.miss[q.k]=Math.max(0,st.miss[q.k]-1);record(q,true,typed,null);
   st.last=null;st.res={r,ans,ex:exEs(v,q.t,q.p,q),en:exEn(v,q.t,q.p,q),why:slipWhy(v,q,typed),head:'Check your spelling'};save();render();setTimeout(()=>sayA(hearIt(q)),0);const n=document.getElementById('next');if(n)n.focus();return}
  if(r!=='no'){
-  st.right++;st.seen[q.k]=1;if(st.miss[q.k])st.miss[q.k]=Math.max(0,st.miss[q.k]-1);record(q,true,st.typed,null);save();
-  {const o=r==='accent'&&allForms(v).find(x=>x.f===a||clean(x.f)===a);st.last={r,ans,acc:r==='ok'&&ACC.test(ans),alt:o?`${a} on its own is “${engL(v,o.t,o.p)}”.`:'',ex:exEs(v,q.t,q.p,q)}}st.typed='';
+  st.right++;st.seen[q.k]=1;if(st.miss[q.k])st.miss[q.k]=Math.max(0,st.miss[q.k]-1);record(q,true,mine,null);save();
+  {const o=r==='accent'&&allForms(v).find(x=>x.f===a||clean(x.f)===a);st.last={r,ans,more,acc:r==='ok'&&ACC.test(ans),alt:o?`${a} on its own is “${engL(v,o.t,o.p)}”.`:'',ex:exEs(v,q.t,q.p,q)}}st.typed='';
   if(sessDone()){finishSess();setTimeout(()=>sayA(hearIt(q)),0);return}
   st.q=pick(q.only);
   if(st.q&&(st.q.tap||!!st.q.help!==!!q.help)){render();if(!st.q.tap)focusAns();toQ();setTimeout(()=>sayA(hearIt(q)),0);return}
   const L=document.getElementById('last'),Q=document.getElementById('qtop'),I=document.getElementById('ans'),Sc=document.getElementById('score');
-  L.className='last'+(r==='accent'?' acc':'');L.innerHTML=lastText();Q.innerHTML=cardTop(st.q);Sc.innerHTML=scoreText();boldPlural(Q);const tb=document.querySelector('.ptop');if(tb)tb.outerHTML=topBar();const Pg=document.getElementById('prog');if(Pg)Pg.innerHTML=progText();I.value='';I.focus({preventScroll:true});toQ();setTimeout(toQ,200);
+  L.className='last'+(r==='accent'?' acc':'');L.innerHTML=lastText();Q.innerHTML=cardTop(st.q);Sc.innerHTML=scoreText();boldPlural(Q);const tb=document.querySelector('.ptop');if(tb)tb.outerHTML=topBar();const Pg=document.getElementById('prog');if(Pg)Pg.innerHTML=progText();I.value='';I.placeholder=ansPh(st.q);I.focus({preventScroll:true});toQ();setTimeout(toQ,200);
   setTimeout(()=>sayA(hearIt(q)),0);return;
  }
- const why=diagnose(v,q,st.typed),tip=memoryTip(v,q.t,q.p,why.kind,false);if(tip)why.push('💡 '+tip);
- st.last=null;st.res={r,ans,ex:exEs(v,q.t,q.p,q),en:exEn(v,q.t,q.p,q),why,head:'Where it went wrong'};st.wrong++;st.miss[q.k]=(st.miss[q.k]||0)+1;record(q,false,st.typed,why.kind);
+ const why=diagnose(v,q,mine),tip=memoryTip(v,q.t,q.p,why.kind,false);if(tip)why.push('💡 '+tip);
+ st.last=null;st.res={r,ans,ex:exEs(v,q.t,q.p,q),en:exEn(v,q.t,q.p,q),why,head:'Where it went wrong'};st.wrong++;st.miss[q.k]=(st.miss[q.k]||0)+1;record(q,false,mine,why.kind);
  save();render();setTimeout(()=>sayA(hearIt(q)),0);
  const n=document.getElementById('next');if(n)n.focus();
 }
@@ -984,7 +996,7 @@ function cardTop0(q){const v=VERBS.find(x=>x.i===q.v),T=TL[q.t];
   <p class="prompt">${esc(engL(v,q.t,q.p))}</p>
   <p class="exen">For example: ${esc(exEn(v,q.t,q.p,q))}</p>
   <p class="hint">${v.h?'Meaning here: '+esc(v.h)+'. ':''}${q.tap?'Pick the Spanish.':'Type it in Spanish. You don’t need the “yo”, “tú” bit.'}</p>`}
-function lastText(){if(!st.last)return'';return (st.last.r==='accent'?'Right, but mind the accents: ':st.last.acc?'<span class="accok">¡Perfecto!</span> You got the accent too: ':'Right: ')+'<span class="es">'+esc(st.last.ans)+'</span>'+(st.last.ex?'<span class="exes">'+esc(st.last.alt||st.last.ex)+'</span>':'')}
+function lastText(){if(!st.last)return'';return (st.last.r==='accent'?'Right, but mind the accents: ':st.last.acc?'<span class="accok">¡Perfecto!</span> You got the accent too: ':'Right: ')+'<span class="es">'+esc(st.last.ans)+'</span>'+(st.last.ex?'<span class="exes">'+esc(st.last.alt||st.last.ex)+'</span>':'')+(st.last.more?'<span class="exes">You can type just the part in the gap.</span>':'')}
 function scoreText(){return `Right: ${st.right}&nbsp;&nbsp; Wrong: ${st.wrong}`}
 /* ---------- where it went wrong ---------- */
 let FM=null;function formMap(){if(FM)return FM;FM=new Map();for(const w of VERBS)for(const T of TIMES)if(!T.sub)forms(w,T.k,false).forEach((f,p)=>{if(f){const n=norm(f);if(!FM.has(n))FM.set(n,{w,t:T.k,p,f})}});return FM}
@@ -1328,7 +1340,7 @@ function vPractise(){
  ${!st.q?'<div class="empty">Add at least one verb to “My verbs” above, then practice will start here.</div>':`<div class="card">
   <p class="last${st.last&&st.last.r==='accent'?' acc':''}" id="last" aria-live="polite">${lastText()}</p>
   <div id="qtop">${cardTop(q)}</div>
-  ${q.tap?mcHtml(q,res):`<input class="ans" id="ans" value="${esc(st.typed)}" autocomplete="off" autocapitalize="none" lang="es" inputmode="text" placeholder="${/ /.test(forms(V_(q.v),q.t,false)[q.p]||'')?'Type your answer':'Type the whole word'}" aria-label="Your answer" ${res?'readonly':''}>
+  ${q.tap?mcHtml(q,res):`<input class="ans" id="ans" value="${esc(st.typed)}" autocomplete="off" autocapitalize="none" lang="es" inputmode="text" placeholder="${ansPh(q)}" aria-label="Your answer" ${res?'readonly':''}>
   ${res?'':`${accRow()}
   <div class="btns" style="margin-top:0"><button class="primary" data-a="check">Check</button>${q.help?'':'<button class="ghost" data-a="hint">Hint</button>'}<button class="ghost" data-a="skip">Show me</button></div>`}`}
   ${fb}
@@ -2156,7 +2168,7 @@ const STATS_MODE='live';     // the test copy sets this to 'test': shows what wo
 const PH_TOKEN='phc_BMqJEEooe7HyyCG6Rqq7GPmJ64nomcybi65vPHfB3p6h';           // PostHog project token (write-only, made to be public)
 const PH_HOST='https://eu.i.posthog.com';
 const OWNER='Paul Quinn',CONTACT='hello@verbiesta.com';   // shown on the privacy page
-const APPVER='2026-12-30l';
+const APPVER='2026-12-31b';
 /* where this visit came from: held in memory only, and kept only if the person says yes to stats */
 const SRC=(()=>{try{const q=new URLSearchParams(location.search);let v=q.get('from')||q.get('utm_source')||'';if(!v&&document.referrer){const h=new URL(document.referrer).hostname;if(h!==location.hostname)v=h.replace(/^www\./,'')}
  if(q.has('from')&&(localStorage.getItem('verbiesta-acct')||!/verbiesta\.com$/.test(location.hostname))){q.delete('from');history.replaceState(history.state,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}return v.toLowerCase().replace(/[^a-z0-9._-]/g,'').slice(0,40)||'unknown'}catch(e){return 'unknown'}})();
@@ -2291,7 +2303,7 @@ function stepBack(){const i=st.back?st.back.i-1:hist().length-1;if(i>=0){backTo(
  if(st.sess.mode==='weak'&&st.prevSess){st.sess=st.prevSess;st.prevSess=null;st.q=null;st.res=null;st.typed='';save();render();window.scrollTo(0,0);return}
  const f=st.qfrom&&st.qfrom!=='practise'?st.qfrom:'path';st.q=null;st.res=null;st.typed='';go(f)}
 function backNext(){const i=st.back.i+1;if(i<hist().length)backTo(i);else backLive()}
-function backAnswer(typed){const q=hist()[st.back.i].q,v=V_(q.v),ans=forms(v,q.t,false)[q.p],a=clean(typed);if(!a)return;
+function backAnswer(typed){const q=hist()[st.back.i].q,v=V_(q.v),ans=forms(v,q.t,false)[q.p];if(!q.opts)typed=gapTyped(v,q,typed);const a=clean(typed);if(!a)return;
  const good=a===clean(ans),acc=!good&&plain(a)===plain(clean(ans));let why=null;
  const slip=!good&&!acc&&slipOK(v,q,typed);if(slip)why=slipWhy(v,q,typed);
  if(!good&&!acc&&!slip){why=diagnose(v,q,typed);const tip=memoryTip(v,q.t,q.p,why.kind,false);if(tip)why.push('💡 '+tip)}
@@ -2300,7 +2312,7 @@ function vBack(){const B=st.back,h=hist()[B.i],q=h.q,res=B.res,last=B.i===hist()
  return `${topBar()}<p class="prog" id="prog"><span>Going back: question <b>${B.i+1}</b></span><button class="link" data-a="blive">${st.q||st.res?'Back to where I was':'Back to my results'}</button></p>
  <div class="card"><div class="rem nb">${h.ok?'You got this right first time.':h.typed?'You missed this one first time.':'You tapped “Show me” first time.'} Try it again. It won’t change your score.</div><div id="qtop">${cardTop(q)}</div>
  ${q.tap?`<div class="mc">${q.opts.map((o,i)=>`<button class="mcopt${res&&res.picked===i&&res.r==='no'?' bad':''}${res&&o===res.ans?' good':''}" data-a="pick" data-v="${i}" ${res?'disabled':''}>${esc(o)}</button>`).join('')}</div>`
- :`<input class="ans" id="ans" value="${esc(st.typed)}" autocomplete="off" autocapitalize="none" lang="es" inputmode="text" placeholder="${/ /.test(forms(V_(q.v),q.t,false)[q.p]||'')?'Type your answer':'Type the whole word'}" aria-label="Your answer" ${res?'readonly':''}>${res?'':`${accRow()}<div class="btns" style="margin-top:0"><button class="primary" data-a="check">Check</button><button class="ghost" data-a="next">Skip</button></div>`}`}
+ :`<input class="ans" id="ans" value="${esc(st.typed)}" autocomplete="off" autocapitalize="none" lang="es" inputmode="text" placeholder="${ansPh(q)}" aria-label="Your answer" ${res?'readonly':''}>${res?'':`${accRow()}<div class="btns" style="margin-top:0"><button class="primary" data-a="check">Check</button><button class="ghost" data-a="next">Skip</button></div>`}`}
  ${res?`<div class="fb ${res.r==='no'?'no':'ok'}" role="status"><p style="margin:0">${res.r==='ok'?'<b>Right.</b>':res.r==='spell'?'<b>Right</b>, just a small spelling mistake:':res.r==='accent'?'<b>Right</b>, but mind the accents:':'<b>Not quite.</b> It’s'} <span class="es">${esc(res.ans)}</span></p><p style="margin:6px 0 0"><span class="fbx">${mkM(exM(V_(q.v),q.t,q.p,q)[0])}</span><br><span class="muted">${mkM(exM(V_(q.v),q.t,q.p,q)[1])}</span></p>${res.why?`<div class="why"><h4>${res.head}</h4>${res.why.map(x=>`<p>${x}</p>`).join('')}</div>`:''}<div class="btns"><button class="primary" id="next" data-a="next">${last?(st.q||st.res?'Continue':'Back to my results'):'Next'}</button></div></div>`:''}</div>`}
 /* one screen back, used by the phone's own back button */
 function canBack(){return !!st.set.prof?st.tab!=='home':(st.ob||0)>0||st.tab==='account'}
