@@ -1,0 +1,12 @@
+{
+  "appId": "com.verbiesta.app",
+  "appName": "Verbiesta",
+  "webDir": "www",
+  "backgroundColor": "#f23a8a",
+  "ios": {"contentInset": "never", "backgroundColor": "#f23a8a", "scheme": "Verbiesta"},
+  "android": {"backgroundColor": "#f23a8a"},
+  "plugins": {
+    "SplashScreen": {"launchShowDuration": 600, "backgroundColor": "#f23a8a", "showSpinner": false},
+    "LocalNotifications": {"iconColor": "#f23a8a"}
+  }
+}
