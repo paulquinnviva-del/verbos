@@ -1,4 +1,6 @@
 name: Build the phone apps
+permissions:
+  contents: write
 on:
   push:
     branches: [app-build]
@@ -27,9 +29,14 @@ jobs:
           target: google_apis
           profile: pixel_6
           script: bash ci/android-shots.sh
-      - uses: actions/upload-artifact@v4
+      - name: Save the screenshots to a branch
         if: always()
-        with: {name: android, path: out/}
+        run: |
+          cd out
+          git init -q -b shots-android
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "screens android" || true
+          git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} shots-android
   ios:
     runs-on: macos-15
     timeout-minutes: 45
@@ -41,6 +48,11 @@ jobs:
       - run: npx cap sync ios
       - run: xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO build | tail -40
       - run: bash ci/ios-shots.sh
-      - uses: actions/upload-artifact@v4
+      - name: Save the screenshots to a branch
         if: always()
-        with: {name: ios, path: out/}
+        run: |
+          cd out
+          git init -q -b shots-ios
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "screens ios" || true
+          git push -f -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} shots-ios
