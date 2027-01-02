@@ -244,7 +244,7 @@ body.hasnav main{padding-bottom:110px}
 .opts button{font-weight:800}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;padding:6px 0 max(8px,env(safe-area-inset-bottom))}
 .tabbar[hidden]{display:none}
-html.inapp body{padding-top:env(safe-area-inset-top)}
+html.inapp .scr{min-height:calc(100vh - 78px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
 .tabbar .in{display:flex;max-width:620px;width:100%}
 #nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:.8rem;font-weight:800;color:var(--muted);background:none;border:0;border-radius:0}
 #nav button svg{width:28px;height:28px}
