@@ -1,0 +1,73 @@
+01-02 17:17:17.234     0     0 I Command line: 8250.nr_uarts=1 clocksource=pit no_timer_check console=0 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on bootconfig mac80211_hwsim.radios=0
+01-02 17:17:17.245     0     0 I         : Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure bootconfig 8250.nr_uarts=1 clocksource=pit no_timer_check console=0 loop.max_part=7 ramoops.mem_address=0xff018000 ramoops.mem_size=0x10000 memmap=0x10000$0xff018000 printk.devkmsg=on bootconfig mac80211_hwsim.radios=0
+01-02 17:17:17.444     0     0 I printk  : console [ttyS0] enabled
+01-02 17:17:17.772     0     0 I printk  : console [ramoops-1] enabled
+01-02 17:17:18.573     0     0 I printk  : console [ttynull0] enabled
+01-02 17:17:19.751     0     0 I init    : Loading module /lib/modules/virtio_console.ko with args ''
+01-02 17:17:19.752     0     0 I init    : Loaded kernel module /lib/modules/virtio_console.ko
+01-02 17:17:23.398     0     0 I init    : starting service 'console'...
+01-02 17:17:23.401     0     0 I init    : ... started service 'console' has pid 142
+01-02 17:17:28.128     0     0 I init    : service 'console' requested start, but it is already running (flags: 2196)
+01-02 17:17:30.572   337   337 D nativeloader: InitDefaultPublicLibraries for_preload=0: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libclang_rt.hwasan-aarch64-android.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+01-02 17:17:48.591   960   960 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-02 17:17:57.454  1749  2271 W chromium: [0102/171757.454308:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+01-02 17:18:00.158   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 17:18:00.158   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 17:18:00.158   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 17:18:01.235   521   551 I ActivityManager: Start proc 2705:com.android.chrome/u0a149 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+01-02 17:18:03.235   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 17:18:03.235   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 17:18:03.235   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 17:18:03.255   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-02 17:18:03.255   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-02 17:18:03.255   521   549 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-02 17:18:05.788   521   551 I ActivityManager: Start proc 3015:com.google.android.webview:webview_service/u0a134 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-02 17:18:11.275   521   551 I ActivityManager: Start proc 3428:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.verbiesta.app/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 17:18:11.612  3158  3408 W chromium: [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-02 17:18:11.821  3428  3428 I cr_WebViewApkApp: Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-02 17:18:12.895  3158  3158 D Capacitor: Starting BridgeActivity
+01-02 17:18:12.949   521   551 I ActivityManager: Start proc 3534:com.google.android.webview:webview_apk/u0a134 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+01-02 17:18:13.066  3158  3158 D Capacitor: Registering plugin instance: CapacitorCookies
+01-02 17:18:13.084  3158  3158 D Capacitor: Registering plugin instance: WebView
+01-02 17:18:13.140  3158  3158 D Capacitor: Registering plugin instance: CapacitorHttp
+01-02 17:18:13.143  3158  3158 D Capacitor: Registering plugin instance: SystemBars
+01-02 17:18:13.147  3158  3158 D Capacitor: Registering plugin instance: App
+01-02 17:18:13.150  3158  3158 D Capacitor: Registering plugin instance: Browser
+01-02 17:18:13.153  3158  3158 D Capacitor: Registering plugin instance: LocalNotifications
+01-02 17:18:13.253  3158  3158 D Capacitor: Registering plugin instance: SplashScreen
+01-02 17:18:13.272  3158  3158 D Capacitor: Registering plugin instance: StatusBar
+01-02 17:18:13.309  3158  3158 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+01-02 17:18:13.309  3158  3158 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+01-02 17:18:13.321  3158  3158 V Capacitor/StatusBarPlugin: Notifying listeners for event statusBarOverlayChanged
+01-02 17:18:13.321  3158  3158 D Capacitor/StatusBarPlugin: No listeners found for event statusBarOverlayChanged
+01-02 17:18:13.534  3158  3158 W Capacitor: Unable to read file at path public/plugins
+01-02 17:18:13.649  3158  3158 D Capacitor: Loading app at https://localhost
+01-02 17:18:13.850  3158  3158 D Capacitor: App started
+01-02 17:18:13.864  3158  3158 D Capacitor/AppPlugin: Firing change: true
+01-02 17:18:13.865  3158  3158 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+01-02 17:18:13.865  3158  3158 D Capacitor/AppPlugin: No listeners found for event appStateChange
+01-02 17:18:13.886  3158  3158 D Capacitor: App resumed
+01-02 17:18:13.966  3158  3401 D Capacitor: Handling local request: https://localhost/
+01-02 17:18:14.064  3534  3586 W cr_AWNetworkFetcherTask: 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:48)
+01-02 17:18:14.535  3158  3406 D Capacitor: Handling local request: https://localhost/voz-hb.js
+01-02 17:18:14.564  3158  3407 D Capacitor: Handling local request: https://localhost/voz.js
+01-02 17:18:16.041  3158  3158 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 17:18:16.047  3158  3158 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19393413, pluginId: App, methodName: addListener
+01-02 17:18:16.049  3158  3158 V Capacitor: callback: 19393413, pluginId: App, methodName: addListener, methodData: {"eventName":"backButton"}
+01-02 17:18:16.380  3158  3401 D Capacitor: Handling local request: https://localhost/voz-now.js
+01-02 17:18:38.084  3158  3158 V Capacitor/AppPlugin: Notifying listeners for event backButton
+01-02 17:18:38.125  3158  3158 I Capacitor/Console: File:  - Line 323 - Msg: {"canGoBack":false}
+01-02 17:18:38.130  3158  3158 I Capacitor/Console: File:  - Line 339 - Msg: [object Object]
+01-02 17:18:38.131  3158  3158 V Capacitor/Plugin: To native (Capacitor plugin): callbackId: 19393414, pluginId: App, methodName: minimizeApp
+01-02 17:18:38.132  3158  3158 V Capacitor: callback: 19393414, pluginId: App, methodName: minimizeApp, methodData: {}
+01-02 17:18:38.171  3158  3158 V Capacitor/AppPlugin: Notifying listeners for event pause
+01-02 17:18:38.171  3158  3158 D Capacitor/AppPlugin: No listeners found for event pause
+01-02 17:18:38.172  3158  3158 D Capacitor: App paused
+01-02 17:18:38.172  3158  3158 I Capacitor/Console: File:  - Line 323 - Msg: undefined
+01-02 17:18:39.689  3158  3158 D Capacitor/AppPlugin: Firing change: true
+01-02 17:18:39.689  3158  3158 V Capacitor/AppPlugin: Notifying listeners for event appStateChange
+01-02 17:18:39.689  3158  3158 D Capacitor/AppPlugin: No listeners found for event appStateChange
+01-02 17:18:39.689  3158  3158 V Capacitor/AppPlugin: Notifying listeners for event resume
+01-02 17:18:39.689  3158  3158 D Capacitor/AppPlugin: No listeners found for event resume
+01-02 17:18:39.718  3158  3158 D Capacitor: App resumed
+01-02 17:18:45.622  4633  5162 I cr_CronetUrlRequestContext: destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@afec8d6
